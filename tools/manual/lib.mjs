@@ -19,6 +19,32 @@ export function writeSure(file, data) {
 export const root = path.resolve(here, '../..');
 export const outDir = path.join(root, 'docs', 'manual');
 export const imgDir = path.join(outDir, 'img');
+/** `BS_MANUAL_LANG=zh` switches the running heads and the CJK font fallback. */
+export const LANG = process.env.BS_MANUAL_LANG === 'zh' ? 'zh' : 'en';
+
+/** Labels the helpers print around the chapter authors' text. */
+const H = LANG === 'zh' ? {
+  note: '注意', tip: '提示', caution: '小心', warning: '警告',
+  shouldSee: '应看到', ifSee: '如果看到', ifMismatch: '如果屏幕与描述不符',
+  ifSeeHead: '你看到', doThis: '怎么做', tryIt: '试一试',
+  before: '开始之前', result: '结果', ifNot: '如果不工作', seeAlso: '另见',
+  paramHead: ['参数', '键', '单位', '默认值', '范围', '取值来源', '作用'],
+  fieldHead: ['字段', '取值', '默认值', '作用'],
+  pkey: '键：电路文件中的名称，也用于参数扫描（<code>R1.r</code>）和 AI 代理。范围：超出范围的值会被拒绝，并给出 <code>E_PARAM</code>。取值来源：可以设置该值的位置。所有参数标签页和 AI 代理都可以设置每个参数。',
+  or: '或',
+} : {
+  note: 'note', tip: 'tip', caution: 'caution', warning: 'warning',
+  shouldSee: 'You should see', ifSee: 'If you see', ifMismatch: 'If your screen does not match',
+  ifSeeHead: 'If you see', doThis: 'Do this', tryIt: 'Try it',
+  before: 'Before you start', result: 'Result', ifNot: 'If it does not work', seeAlso: 'See also',
+  paramHead: ['Parameter', 'Key', 'Unit', 'Default', 'Range', 'Value comes from', 'What it does'],
+  fieldHead: ['Field', 'Values', 'Default', 'What it does'],
+  pkey: 'Key: the name in the circuit file, in a parameter step (<code>R1.r</code>) and for AI agents. Range: a value outside it is refused with <code>E_PARAM</code>. Value comes from: where you can set it. The All parameters tab and agents can set every parameter.',
+  or: ' or ',
+};
+const TXT = LANG === 'zh'
+  ? { manual: 'BetterSPICE  ·  用户手册', version: '版本', fontExtra: ', "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif' }
+  : { manual: 'BetterSPICE  ·  User manual', version: 'Version', fontExtra: ', sans-serif' };
 export const meta = existsSync(path.join(imgDir, 'meta.json')) ? JSON.parse(readFileSync(path.join(imgDir, 'meta.json'), 'utf8')) : {};
 // the Barlow .woff2 and .ttf files: the `manual_fonts` folder in the git-ignored local-tests.txt at the repo root
 export const FONTDIR = (() => {
@@ -36,7 +62,7 @@ const attr = s => esc(s).replace(/"/g, '&quot;');
 // Figures are numbered per chapter ("Figure 11.3"), so adding a picture never renumbers the book.
 let figN = 0, chapNum = '';
 export const resetFigures = (num = '') => { figN = 0; chapNum = String(num).replace(/^0/, ''); };
-const nextFig = () => `Figure ${chapNum ? chapNum + '.' : ''}${++figN}`;
+const nextFig = () => `${LANG === 'zh' ? '图' : 'Figure'} ${chapNum ? chapNum + '.' : ''}${++figN}`;
 export const has = name => existsSync(path.join(imgDir, name + '.jpg'));
 /** Crops requested by fig(..., { crop }) during assembly; build.mjs writes them to img/crop before rendering. */
 export const CROPS = new Map();
@@ -100,27 +126,27 @@ export const k = s => String(s).split(' / ').map(x => {
   if (GESTURE.test(x)) return act(x);
   const parts = x === '+' ? ['+'] : x.split(/\+(?=.)/);
   return `<span class="chord">${parts.map(p => `<kbd>${esc(p)}</kbd>`).join('<span class="plus">+</span>')}</span>`;
-}).join(' or ');
+}).join(H.or);
 /** A mouse gesture: Right-click, Double-click, Drag from a pin. */
 export const act = s => `<span class="act">${esc(s)}</span>`;
 /** A menu path: m('File', 'Save as') prints File › Save as. */
 export const m = (...p) => `<span class="menu">${p.map(x => `<b>${x}</b>`).join('<span class="sep">›</span>')}</span>`;
 /** Callouts. level: note (worth noticing), tip (saves time), caution (wrong result or lost work), warning (hardware). */
-export const adm = (level, title, body) => `<div class="adm ${level}"><span class="sig">${level}</span>${title ? `<span class="t">${title}</span> ` : ''}${body}</div>`;
+export const adm = (level, title, body) => `<div class="adm ${level}"><span class="sig">${H[level] ?? level}</span>${title ? `<span class="t">${title}</span> ` : ''}${body}</div>`;
 export const note = (title, body) => adm('note', title, body);
 export const tip = (title, body) => adm('tip', title, body);
 export const caution = (title, body) => adm('caution', title, body);
 /** "You should see" line inside a step. */
-export const see = s => `<span class="see"><span class="lbl">You should see</span><span>${s}</span></span>`;
+export const see = s => `<span class="see"><span class="lbl">${H.shouldSee}</span><span>${s}</span></span>`;
 /** "If you see" recovery line inside a step. */
-export const ifsee = (what, fix) => `<span class="ifsee"><span class="lbl">If you see</span><span><b>${what}</b> ${fix}</span></span>`;
+export const ifsee = (what, fix) => `<span class="ifsee"><span class="lbl">${H.ifSee}</span><span><b>${what}</b> ${fix}</span></span>`;
 export const steps = items => `<ol class="steps">${items.map(i => `<li>${i}</li>`).join('')}</ol>`;
 export const bullets = items => `<ul class="bul">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 export const code = s => `<pre class="code">${esc(String(s).replace(/^\n+|\s+$/g, ''))}</pre>`;
 /** A table of "If your screen does not match" rows: [[what you see, what to do], ...]. */
-export const recover = (rows, title = 'If your screen does not match') => `<div class="recover"><div class="rh">${title}</div>${tbl(['If you see', 'Do this'], rows, 'rec')}</div>`;
+export const recover = (rows, title = H.ifMismatch) => `<div class="recover"><div class="rh">${title}</div>${tbl([H.ifSeeHead, H.doThis], rows, 'rec')}</div>`;
 /** A worked example: a title, the steps, and what you should see. */
-export const example = (title, stepsList, result) => `<div class="ex"><div class="exhead">Try it</div><div class="extitle">${title}</div>${steps(stepsList)}${result ? `<p class="exres"><span class="lbl">You should see</span>${result}</p>` : ''}</div>`;
+export const example = (title, stepsList, result) => `<div class="ex"><div class="exhead">${H.tryIt}</div><div class="extitle">${title}</div>${steps(stepsList)}${result ? `<p class="exres"><span class="lbl">${H.shouldSee}</span>${result}</p>` : ''}</div>`;
 /**
  * A task page (Part How do I...?): a goal title, one line on the result, a "Before you start" line, numbered steps,
  * the result, "If it does not work" rows and "See also" links.
@@ -128,19 +154,19 @@ export const example = (title, stepsList, result) => `<div class="ex"><div class
 export const task = (title, { goal, before, steps: st, result, ifNot, seeAlso, extra = '' }) => `<div class="task">
 <h3>${title}</h3>
 ${goal ? `<p class="goal">${goal}</p>` : ''}
-${before ? `<p class="before"><span class="lbl">Before you start</span>${before}</p>` : ''}
+${before ? `<p class="before"><span class="lbl">${H.before}</span>${before}</p>` : ''}
 ${st ? steps(st) : ''}
-${result ? `<p class="result"><span class="lbl">Result</span>${result}</p>` : ''}
+${result ? `<p class="result"><span class="lbl">${H.result}</span>${result}</p>` : ''}
 ${extra}
-${ifNot?.length ? `<div class="ifnot"><div class="rh">If it does not work</div>${tbl(['If you see', 'Do this'], ifNot, 'rec')}</div>` : ''}
-${seeAlso ? `<p class="seealso"><span class="lbl">See also</span>${seeAlso}</p>` : ''}
+${ifNot?.length ? `<div class="ifnot"><div class="rh">${H.ifNot}</div>${tbl([H.ifSeeHead, H.doThis], ifNot, 'rec')}</div>` : ''}
+${seeAlso ? `<p class="seealso"><span class="lbl">${H.seeAlso}</span>${seeAlso}</p>` : ''}
 </div>`;
-const PKEY = 'Key: the name in the circuit file, in a parameter step (<code>R1.r</code>) and for AI agents. Range: a value outside it is refused with <code>E_PARAM</code>. Value comes from: where you can set it. The All parameters tab and agents can set every parameter.';
+const PKEY = H.pkey;
 /** Parameter table: rows of [label, key, unit, default, range, source, meaning] (any may be empty), with a column key under it. */
-export const params = rows => tbl(['Parameter', 'Key', 'Unit', 'Default', 'Range', 'Value comes from', 'What it does'],
+export const params = rows => tbl(H.paramHead,
   rows.map(([l, key, u, d, r, src, mm]) => [`<b>${l}</b>`, key ? `<code class="pk">${esc(key)}</code>` : '', u ?? '', d ?? '', r ?? '', src ?? '', mm ?? '']), 'params') + `<p class="tkey">${PKEY}</p>`;
 /** Field table for a dialog: rows of [field, type or choices, default, what it does]. */
-export const fields = rows => tbl(['Field', 'Values', 'Default', 'What it does'], rows.map(([f, v, d, mm]) => [`<b>${f}</b>`, v ?? '', d ?? '', mm ?? '']), 'fields');
+export const fields = rows => tbl(H.fieldHead, rows.map(([f, v, d, mm]) => [`<b>${f}</b>`, v ?? '', d ?? '', mm ?? '']), 'fields');
 /** A cross-reference to a chapter key, or "key#Section title": a link with the page number, resolved at build time. */
 export const ref = (key, label) => `{{ref:${key}${label ? '|' + label : ''}}}`;
 /** Only the page number of a target, as a link. */
@@ -171,8 +197,8 @@ ${FONTS}
   --measure:116mm;
 }
 @page { size:A4; margin:22mm 18mm 20mm 18mm;
-  @top-left { content:"BetterSPICE  ·  User manual"; font:600 7.4pt/1 Barlow; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); vertical-align:bottom; padding-bottom:2.2mm; border-bottom:.5pt solid var(--rule); }
-  @bottom-left { content:"Version ${'${VERSION}'}  ·  ${'${DATE}'}"; font:600 7.4pt/1 Barlow; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); vertical-align:top; padding-top:3mm; }
+  @top-left { content:"${TXT.manual}"; font:600 7.4pt/1 Barlow${TXT.fontExtra}; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); vertical-align:bottom; padding-bottom:2.2mm; border-bottom:.5pt solid var(--rule); }
+  @bottom-left { content:"${TXT.version} ${'${VERSION}'}  ·  ${'${DATE}'}"; font:600 7.4pt/1 Barlow${TXT.fontExtra}; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); vertical-align:top; padding-top:3mm; }
   @bottom-right { content:counter(page); font:700 9pt/1 Barlow; color:var(--black); vertical-align:top; padding-top:2.6mm; border-top:1.2mm solid var(--accent); width:10mm; text-align:right; }
 }
 @page cover { margin:0; @top-left{content:none;border:none} @bottom-left{content:none} @bottom-right{content:none;border:none} }
@@ -365,6 +391,10 @@ dl.gloss .gref { color:var(--muted); font-size:.92em; }
 .covfoot div:first-child { color:var(--on-dark); font-weight:600; }
 .back { break-before:page; }
 .backfoot { margin-top:5mm; padding-top:2.4mm; border-top:2px solid var(--accent); font-size:8.2pt; color:var(--muted); }
+${LANG === 'zh' ? `
+body, body * { font-family: Barlow, "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", sans-serif !important; }
+pre, pre *, code, code * { font-family: "Cascadia Mono", Consolas, "Noto Sans Mono CJK SC", "Noto Sans CJK SC", monospace !important; }
+` : ''}
 `;
 
 /** Text from data files (example descriptions, datasheet hints) in the document voice: no semicolons, no em dashes. */

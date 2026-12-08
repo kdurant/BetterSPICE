@@ -8,14 +8,90 @@
 // build checks every internal link and that the tag tree survived.
 //   node tools/manual/build.mjs
 import { createRequire } from 'node:module';
-import { writeFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { writeFileSync, existsSync, mkdirSync, readFileSync, statSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 import { emitGuide } from './guide.mjs';
 import { root, outDir, imgDir, esc, has, CSS, MARK, resetFigures, CROPS, FONTDIR, writeSure } from './lib.mjs';
-import { PARTS, FRONT, VERSION, DATE, INDEX_SEE, INDEX_DEFINED } from './content/index.mjs';
+
+// The Chinese manual uses the same layout and build steps as the English one. `BS_MANUAL_LANG=zh`
+// selects tools/manual/content-zh/ and the Chinese cover, running heads, index and PDF metadata.
+const LANG = process.env.BS_MANUAL_LANG === 'zh' ? 'zh' : 'en';
+const CONTENT = await import(LANG === 'zh' ? './content-zh/index.mjs' : './content/index.mjs');
+const { PARTS, FRONT, VERSION, DATE, INDEX_SEE, INDEX_DEFINED } = CONTENT;
+const EN_CONTENT = LANG === 'zh' ? await import('./content/index.mjs') : null;
+const L = LANG === 'zh' ? {
+  lang: 'zh-CN',
+  title: 'BetterSPICE 用户手册',
+  description: 'BetterSPICE 用户手册',
+  coverTag: '实时电路仿真器',
+  coverFoot: ['用户手册', `版本 ${VERSION} · ${DATE}`, 'Windows 桌面应用与浏览器'],
+  tocTitle: '目录',
+  tocNote: '仅列章节。每章开头有自己的小节列表，PDF 书签保留完整结构。这里的页码就是 PDF 阅读器显示的页码。',
+  contents: '目录',
+  indexTitle: '索引',
+  indexNum: '索引',
+  indexNote: '术语、任务、界面文字、诊断码、参数键、文件类型和环境变量。斜体“见”指向本手册使用的词。子条目注明章节或元件。',
+  indexSymbols: '符号与数字',
+  see: '见',
+  reference: '参考',
+  referenceTitle: '每个窗口、元件、字段、文件和命令',
+  referenceBlurb: '从这里开始，按应用中的顺序描述每个窗口或每类元件。用这里查阅。要学习应用，回到第一部分；要完成任务，使用第二部分；出问题时，使用第三部分。',
+  partLabel: '第',
+  partWord: '部分',
+  backTitle: '事实来源',
+  backText: '本手册是生成结果，不是原始文件。若手册与文件不一致，以文件为准，本手册已过时。',
+  backRows: [
+    ['<code>docs/USER_GUIDE.md</code>', '本手册扩展的简短指南'],
+    ['<code>docs/HOTKEYS.md</code>', '每个快捷键，由应用生成。速查卡和快捷键章节都来自它。'],
+    ['<code>docs/AGENT_API.md</code>', 'AI 代理可以调用的每个工具'],
+    ['<code>docs/DEVICES.md</code>', '每个器件、参数和方程'],
+    ['<code>docs/MODELS.md</code>', '模型目录如何构建和检查'],
+    ['<code>docs/VERIFICATION.md</code>', '精度如何测量，以及结果'],
+    ['<code>tools/manual/capture.mjs</code>', '从运行中的应用截取本手册的每张图片'],
+    ['<code>tools/manual/build.mjs</code>', '从 <code>tools/manual/content</code> 生成这份 PDF'],
+  ],
+  backNote: '本手册中的每张图片都由脚本从应用中截取，不是手工绘制。修改后请运行 node tools/manual/capture.mjs 和 node tools/manual/build.mjs 重建手册。',
+  backFoot: `BetterSPICE · 用户手册 · 版本 ${VERSION} · ${DATE}`,
+  kinds: { tutorial: '教程', howto: '操作指南', explanation: '说明', reference: '参考', lookup: '速查' },
+} : {
+  lang: 'en',
+  title: 'BetterSPICE User Manual',
+  description: `User manual for BetterSPICE ${VERSION}`,
+  coverTag: 'Live circuit simulator',
+  coverFoot: ['User manual', `Version ${VERSION} &nbsp;&middot;&nbsp; ${DATE}`, 'Windows desktop app and browser'],
+  tocTitle: 'Contents',
+  tocNote: 'Chapters only. Every chapter opens with its own list of sections, and the PDF bookmarks hold the full tree. Page numbers here are the page numbers your PDF viewer shows.',
+  contents: 'Contents',
+  indexTitle: 'Index',
+  indexNum: 'A–Z',
+  indexNote: 'Terms, tasks, on-screen words, diagnostic codes, parameter keys, file types and environment variables. <i>see</i> sends you to the word this manual uses. Sub-entries name the chapter or the part.',
+  indexSymbols: 'Symbols and numbers',
+  see: 'see',
+  reference: 'Reference',
+  referenceTitle: 'Every window, part, field, file and command',
+  referenceBlurb: 'Everything from here on describes the app as it is, one window or one kind of part at a time. Look things up here. To learn the app, go back to Part I. To get a job done, use Part II. When something is wrong, use Part III.',
+  partLabel: 'Part',
+  partWord: '',
+  backTitle: 'The source of truth',
+  backText: 'This manual is a rendering, not an original. Where it and the files disagree, the files win and this manual is out of date.',
+  backRows: [
+    ['<code>docs/USER_GUIDE.md</code>', 'The short guide this manual expands'],
+    ['<code>docs/HOTKEYS.md</code>', 'Every shortcut, generated from the app. The quick reference card and the shortcut chapter are built from it.'],
+    ['<code>docs/AGENT_API.md</code>', 'Every tool an AI agent can call'],
+    ['<code>docs/DEVICES.md</code>', 'Every device, its parameters and its equations'],
+    ['<code>docs/MODELS.md</code>', 'How the model catalogue is built and checked'],
+    ['<code>docs/VERIFICATION.md</code>', 'How accuracy is measured, and the results'],
+    ['<code>tools/manual/capture.mjs</code>', 'Takes every picture in this manual from the running app'],
+    ['<code>tools/manual/build.mjs</code>', 'Builds this PDF from <code>tools/manual/content</code>'],
+  ],
+  backNote: 'Every picture was taken from the app by script, not mocked up. Rebuild the manual after a change with node tools/manual/capture.mjs and node tools/manual/build.mjs.',
+  backFoot: `BetterSPICE &nbsp;&middot;&nbsp; User manual &nbsp;&middot;&nbsp; Version ${VERSION} &nbsp;&middot;&nbsp; ${DATE}`,
+  kinds: { tutorial: 'Tutorial', howto: 'How-to', explanation: 'Explanation', reference: 'Reference', lookup: 'Look-up' },
+};
+
 
 const require = createRequire(path.join(root, 'ui', 'package.json'));
 const puppeteer = require('puppeteer-core');
@@ -28,6 +104,32 @@ const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').rep
 const cssStr = s => '"' + strip(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 // headings that mean nothing on their own in an index: listed under their chapter instead
 const GENERIC = new Set(['about', 'layout', 'tools', 'properties', 'audit', 'examples', 'conventions', 'commands', 'every tool', 'every command', 'every shortcut', 'mouse', 'in plots', 'output formats', 'the bars', 'the tools', 'saving', 'pin list', 'the checks', 'the layout', 'buses', 'graphics', 'selecting', 'editing', 'the scope', 'cursors', 'console', 'activity', 'tabs', 'views', 'searching', 'source filters', 'model rows', 'sliders', 'measurements', 'for debugging', 'browser storage', 'step 1: part type', 'what you did', 'where next', 'before you start', 'the numbers']);
+
+/** Chapter key -> the <h3> titles in order. Used to map an English cross-reference target to
+ *  the Chinese section at the same position, so translators can leave ref() targets English. */
+function collectHeads(parts, front) {
+  const out = new Map();
+  const add = (key, body) => {
+    const html = typeof body === 'function' ? body() : String(body ?? '');
+    out.set(key, [...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(m => strip(m[1])));
+  };
+  for (const f of front ?? []) add(f.key, f.body);
+  for (const part of parts) for (const ch of part.chapters) add(ch.key, ch.body);
+  return out;
+}
+
+const REF_ALIAS = (() => {
+  if (!EN_CONTENT) return null;
+  const en = collectHeads(EN_CONTENT.PARTS, EN_CONTENT.FRONT);
+  const zh = collectHeads(PARTS, FRONT);
+  const map = new Map();
+  for (const [key, heads] of en) {
+    const zhHeads = zh.get(key) ?? [];
+    heads.forEach((h, i) => { if (zhHeads[i]) map.set(`${key}#${h.toLowerCase()}`, zhHeads[i]); });
+  }
+  return map;
+})();
+
 
 // ------------------------------------------------------------------ assemble
 function assemble(pages, guide = false) {
@@ -126,27 +228,42 @@ function assemble(pages, guide = false) {
     if (!c) throw new Error(`unknown cross-reference ${key}`);
     let id = c.front ? c.key : `s${c.num}`, text = label || c.title;
     if (sub) {
-      const s = c.subs.find(x => strip(x.title).toLowerCase() === sub.toLowerCase());
+      let s = c.subs.find(x => strip(x.title).toLowerCase() === sub.toLowerCase());
+      // A translated section keeps its English cross-reference target: map it by position.
+      if (!s && REF_ALIAS) {
+        const zhTitle = REF_ALIAS.get(`${ck}#${strip(sub).toLowerCase()}`);
+        if (zhTitle) s = c.subs.find(x => strip(x.title) === strip(zhTitle));
+      }
       if (!s) throw new Error(`unknown subsection ${key}`);
       id = s.id; text = label || strip(s.title);
     }
     if (label === '@page') return guide ? `<a class="xref" href="#${id}">${text}</a>` : `<a class="pgref" href="#${id}">${PG(id)}</a>`;
     return `<a class="xref" href="#${id}">${text}</a>${guide ? '' : `<span class="xp">, p.&nbsp;${PG(id)}</span>`}`;
   });
-  const refId = key => { const [ck, sub] = key.split('#'); const c = byKey[ck]; if (!c) throw new Error(`unknown index target ${key}`); return sub ? c.subs.find(x => strip(x.title).toLowerCase() === sub.toLowerCase())?.id : (c.front ? c.key : 's' + c.num); };
+  const refId = key => {
+    const [ck, sub] = key.split('#');
+    const c = byKey[ck];
+    if (!c) throw new Error(`unknown index target ${key}`);
+    if (!sub) return c.front ? c.key : 's' + c.num;
+    let s = c.subs.find(x => strip(x.title).toLowerCase() === sub.toLowerCase());
+    if (!s && REF_ALIAS) {
+      const zhTitle = REF_ALIAS.get(`${ck}#${strip(sub).toLowerCase()}`);
+      if (zhTitle) s = c.subs.find(x => strip(x.title) === strip(zhTitle));
+    }
+    return s?.id;
+  };
 
   // named pages: one per chapter, so the running head can name the part and chapter
   let pageCss = '';
-  const head = (name, text, part) => { pageCss += `@page ${name} { @top-right { content:${cssStr(text)}; font:600 7.4pt/1 Barlow; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); vertical-align:bottom; padding-bottom:2.2mm; border-bottom:.5pt solid var(--rule); } }\n`; };
+  const head = (name, text, part) => { pageCss += `@page ${name} { @top-right { content:${cssStr(text)}; font:600 7.4pt/1 Barlow, "Noto Sans CJK SC", sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); vertical-align:bottom; padding-bottom:2.2mm; border-bottom:.5pt solid var(--rule); } }\n`; };
 
-  const KIND = { tutorial: 'Tutorial', howto: 'How-to', explanation: 'Explanation', reference: 'Reference', lookup: 'Look-up' };
   const sections = [];
   // cover
   sections.push(`<div class="cover" id="cover">
   <div class="covmark">${WORDMARK_SVG}</div>
-  <div class="covtext"><div class="covtag">Live circuit simulator</div>
+  <div class="covtext"><div class="covtag">${L.coverTag}</div>
     ${has('live-run') ? `<div class="covshot"><img src="img/live-run.jpg" alt="An active high-pass filter running in BetterSPICE, with coloured wires and the scope"></div>` : ''}</div>
-  <div class="covfoot"><div>User manual</div><div>Version ${VERSION} &nbsp;&middot;&nbsp; ${DATE}</div><div>Windows desktop app and browser</div></div>
+  <div class="covfoot">${L.coverFoot.map(x => `<div>${x}</div>`).join('')}</div>
 </div>`);
   // front matter: Start here, Quick start, then the contents
   for (const f of FRONT) {
@@ -155,34 +272,34 @@ function assemble(pages, guide = false) {
     sections.push(`<section class="brk front" id="${f.key}" style="page:fr-${f.key}">${c.html}</section>`);
     units.push({ key: f.key, front: true, title: f.title, subs: c.subs, html: `<section class="front" id="${f.key}">${c.html}</section>` });
   }
-  head('fr-toc', 'Contents');
+  head('fr-toc', L.tocTitle);
   let refShown = false;
   const tocRows = PARTS.map(part => {
     const pc = chapters.filter(c => c.part === part);
-    const div = part.reference && !refShown ? (refShown = true, `<div class="tpart ref"><a href="#refdiv" style="display:contents"><span class="tn"></span><span>Reference</span>${pg('refdiv')}</a></div>`) : '';
+    const div = part.reference && !refShown ? (refShown = true, `<div class="tpart ref"><a href="#refdiv" style="display:contents"><span class="tn"></span><span>${L.reference}</span>${pg('refdiv')}</a></div>`) : '';
     return div + `<div class="tpart"><span class="tn">${part.roman}</span><a href="#${part.id}">${part.title}</a>${pg(part.id)}</div>`
-      + pc.map(c => `<a class="t2" href="#s${c.num}"><span class="tn">${c.num}</span><span>${c.title}${c.kind ? `<span class="kind">${KIND[c.kind] ?? ''}</span>` : ''}</span>${pg('s' + c.num)}</a>`).join('');
+      + pc.map(c => `<a class="t2" href="#s${c.num}"><span class="tn">${c.num}</span><span>${c.title}${c.kind ? `<span class="kind">${L.kinds[c.kind] ?? ''}</span>` : ''}</span>${pg('s' + c.num)}</a>`).join('');
   }).join('');
-  sections.push(`<section class="brk front" id="toc" style="page:fr-toc"><h1 class="h2">Contents</h1>
-<p class="small dim" style="margin:3mm 0 2mm">Chapters only. Every chapter opens with its own list of sections, and the PDF bookmarks hold the full tree. Page numbers here are the page numbers your PDF viewer shows.</p>
-<div class="toc">${tocRows}<div class="tpart"><span class="tn"></span><a href="#index">Index</a>${pg('index')}</div></div></section>`);
+  sections.push(`<section class="brk front" id="toc" style="page:fr-toc"><h1 class="h2">${L.contents}</h1>
+<p class="small dim" style="margin:3mm 0 2mm">${L.tocNote}</p>
+<div class="toc">${tocRows}<div class="tpart"><span class="tn"></span><a href="#index">${L.indexTitle}</a>${pg('index')}</div></div></section>`);
   ids.add('refdiv');
   for (const part of PARTS) {
     const pc = chapters.filter(c => c.part === part);
     if (part.reference && !sections.some(s => s.includes('id="refdiv"'))) {
       const rparts = PARTS.filter(p => p.reference);
-      sections.push(`<div class="partpage refdiv" id="refdiv"><div class="pnum">Reference</div><h1 class="part">Every window, part, field, file and command</h1><div class="rule"></div>
-<p>Everything from here on describes the app as it is, one window or one kind of part at a time. Look things up here. To learn the app, go back to Part I. To get a job done, use Part II. When something is wrong, use Part III.</p>
+      sections.push(`<div class="partpage refdiv" id="refdiv"><div class="pnum">${L.reference}</div><h1 class="part">${L.referenceTitle}</h1><div class="rule"></div>
+<p>${L.referenceBlurb}</p>
 <div class="plist">${rparts.map(p => `<a href="#${p.id}"><span class="tn">${p.roman}</span><span>${p.title}</span>${pg(p.id)}</a>`).join('')}</div></div>`);
     }
-    const partHtml = `<div class="partpage" id="${part.id}"><div class="pnum"><span>Part</span>${part.roman}</div><h1 class="part">${part.title}</h1><div class="rule"></div><p>${part.blurb}</p>`
+    const partHtml = `<div class="partpage" id="${part.id}"><div class="pnum"><span>${L.partLabel}</span>${part.roman}</div><h1 class="part">${part.title}</h1><div class="rule"></div><p>${part.blurb}</p>`
       + `<div class="plist${pc.length > 14 ? ' two' : ''}"${pc.length > 14 ? ` style="grid-template-rows:repeat(${Math.ceil(pc.length / 2)},auto)"` : ''}>${pc.map(c => `<a href="#s${c.num}"><span class="tn">${c.num}</span><span>${c.title}</span>${pg('s' + c.num)}</a>`).join('')}</div></div>`;
     sections.push(partHtml);
     units.push({ key: part.id, partPage: true, title: part.title, roman: part.roman, html: partHtml });
     for (const c of pc) {
       head(`ch${c.num}`, `${part.roman}  ${part.title}  ›  ${c.num}  ${c.short ?? c.title}`, part);
       const mini = c.subs.length > 1 && c.minitoc !== false ? `<nav class="minitoc">${c.subs.map(s => `<a href="#${s.id}"><span class="hn">${s.n}</span><span>${s.title}</span>${pg(s.id)}</a>`).join('')}</nav>` : '';
-      const chHtml = `<section class="brk${c.kind === 'tutorial' ? ' tut' : ''}" id="s${c.num}" style="page:ch${c.num}"><header class="opener"><div class="eyebrow"><span><b>Part ${part.roman}</b> &nbsp;${part.title}</span>${c.kind ? `<span class="kind">${KIND[c.kind]}</span>` : ''}<a class="back" href="#toc">Contents</a><a href="#index">Index</a></div><div class="num">${c.num}</div><h2>${c.title}</h2>${mini}</header>${c.html}</section>`;
+      const chHtml = `<section class="brk${c.kind === 'tutorial' ? ' tut' : ''}" id="s${c.num}" style="page:ch${c.num}"><header class="opener"><div class="eyebrow"><span><b>${L.partLabel} ${part.roman}</b> &nbsp;${part.title}</span>${c.kind ? `<span class="kind">${L.kinds[c.kind]}</span>` : ''}<a class="back" href="#toc">${L.contents}</a><a href="#index">${L.indexTitle}</a></div><div class="num">${c.num}</div><h2>${c.title}</h2>${mini}</header>${c.html}</section>`;
       sections.push(chHtml);
       units.push({ key: c.key, num: c.num, title: c.title, short: c.short ?? c.title, part: part.id, kind: c.kind ?? (part.reference ? 'reference' : ''), subs: c.subs, html: chHtml });
     }
@@ -207,37 +324,34 @@ function assemble(pages, guide = false) {
     g.locs = [];
   }
   const locs = list => { const seenP = new Set(); return list.filter(id => { const p = pages ? PG(id) : id; if (seenP.has(p)) return false; seenP.add(p); return true; }).map(id => `<a href="#${id}">${PG(id)}</a>`).join(', '); };
-  const sorted = [...groups.values()].sort((a, b) => a.key.localeCompare(b.key, 'en', { sensitivity: 'base', numeric: true }));
+  const sorted = [...groups.values()].sort((a, b) => LANG === 'zh'
+    ? a.key.localeCompare(b.key, 'zh-CN', { sensitivity: 'base' })
+    : a.key.localeCompare(b.key, 'en', { sensitivity: 'base', numeric: true }));
   let letter = '';
   const idxHtml = sorted.map(g => {
-    const L0 = g.key[0].toUpperCase(); const L = /[A-Z]/.test(L0) ? L0 : '#';
-    const headL = L !== letter ? `<div class="il">${(letter = L) === '#' ? 'Symbols and numbers' : L}</div>` : '';
+    const L0 = g.key[0]?.toUpperCase() ?? ''; const initial = /[A-Z]/.test(L0) ? L0 : '#';
+    const headL = LANG !== 'zh' && initial !== letter ? `<div class="il">${(letter = initial) === '#' ? L.indexSymbols : initial}</div>` : '';
     const main = g.main.includes('<') ? g.main : esc(g.main);
-    const see = g.see.map(s => `<span class="seex">see</span> ${esc(s.see)}${s.ref ? ` <a href="#${refId(s.ref)}">${PG(refId(s.ref))}</a>` : ''}`).join('. ');
+    const see = g.see.map(s => `<span class="seex">${L.see}</span> ${esc(s.see)}${s.ref ? ` <a href="#${refId(s.ref)}">${PG(refId(s.ref))}</a>` : ''}`).join('. ');
     const own = locs(g.locs.map(l => l.id));
-    const subs = [...g.subs.entries()].sort((a, b) => strip(a[0]).localeCompare(strip(b[0]), 'en', { sensitivity: 'base' }));
+    const subs = [...g.subs.entries()].sort((a, b) => LANG === 'zh'
+      ? strip(a[0]).localeCompare(strip(b[0]), 'zh-CN', { sensitivity: 'base' })
+      : strip(a[0]).localeCompare(strip(b[0]), 'en', { sensitivity: 'base' }));
     if (!own && !see && subs.length === 1) return `${headL}<div class="e">${main}, ${esc(subs[0][0])} <span class="pgs">${locs(subs[0][1])}</span></div>`;
     return `${headL}<div class="e">${main}${own ? ` <span class="pgs">${own}</span>` : ''}${see ? (own ? '. ' : ' ') + see : ''}</div>`
       + subs.map(([s, l]) => `<div class="e sub">${esc(s)} <span class="pgs">${locs(l)}</span></div>`).join('');
   }).join('');
-  head('ix', 'Index');
-  const idxSec = `<section class="brk" id="index" style="page:ix"><header class="opener"><div class="eyebrow"><span><b>Index</b></span><a class="back" href="#toc">Contents</a></div><div class="num">A–Z</div><h2>Index</h2></header>
-<p class="small dim">Terms, tasks, on-screen words, diagnostic codes, parameter keys, file types and environment variables. <i>see</i> sends you to the word this manual uses. Sub-entries name the chapter or the part.</p><div class="idx">${idxHtml}</div></section>`;
-  head('bk', 'The source of truth');
-  const BACK = `<section class="back" id="back" style="page:bk"><h3>The source of truth</h3>
-  <p>This manual is a rendering, not an original. Where it and the files disagree, the files win and this manual is out of date.</p>
+  head('ix', L.indexTitle);
+  const idxSec = `<section class="brk" id="index" style="page:ix"><header class="opener"><div class="eyebrow"><span><b>${L.indexTitle}</b></span><a class="back" href="#toc">${L.contents}</a></div><div class="num">${L.indexNum}</div><h2>${L.indexTitle}</h2></header>
+<p class="small dim">${L.indexNote}</p><div class="idx">${idxHtml}</div></section>`;
+  head('bk', L.backTitle);
+  const BACK = `<section class="back" id="back" style="page:bk"><h3>${L.backTitle}</h3>
+  <p>${L.backText}</p>
   <table class="src">
-    <tr><td><code>docs/USER_GUIDE.md</code></td><td>The short guide this manual expands</td></tr>
-    <tr><td><code>docs/HOTKEYS.md</code></td><td>Every shortcut, generated from the app. The quick reference card and the shortcut chapter are built from it.</td></tr>
-    <tr><td><code>docs/AGENT_API.md</code></td><td>Every tool an AI agent can call</td></tr>
-    <tr><td><code>docs/DEVICES.md</code></td><td>Every device, its parameters and its equations</td></tr>
-    <tr><td><code>docs/MODELS.md</code></td><td>How the model catalogue is built and checked</td></tr>
-    <tr><td><code>docs/VERIFICATION.md</code></td><td>How accuracy is measured, and the results</td></tr>
-    <tr><td><code>tools/manual/capture.mjs</code></td><td>Takes every picture in this manual from the running app</td></tr>
-    <tr><td><code>tools/manual/build.mjs</code></td><td>Builds this PDF from <code>tools/manual/content</code></td></tr>
+    ${L.backRows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
   </table>
-  <p class="small dim">Every picture was taken from the app by script, not mocked up. Rebuild the manual after a change with <code>node tools/manual/capture.mjs</code> and <code>node tools/manual/build.mjs</code>.</p>
-  <div class="backfoot">BetterSPICE &nbsp;&middot;&nbsp; User manual &nbsp;&middot;&nbsp; Version ${VERSION} &nbsp;&middot;&nbsp; ${DATE}</div></section>`;
+  <p class="small dim">${L.backNote}</p>
+  <div class="backfoot">${L.backFoot}</div></section>`;
 
   const finish = src => {
     let body = resolveRefs(src);
@@ -251,7 +365,7 @@ function assemble(pages, guide = false) {
       let lastHead = '';
       body = body.replace(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>|<table class="([^"]*)">(?!<caption)/g, (all, h, cls) => {
         if (h !== undefined) { lastHead = strip(h).replace(/^\d+\.\d+\s*/, ''); return all; }
-        return `<table class="${cls}"><caption class="sr">${esc(lastHead || 'Table')}</caption>`;
+        return `<table class="${cls}"><caption class="sr">${esc(lastHead || (LANG === 'zh' ? '表格' : 'Table'))}</caption>`;
       });
     }
     if (guide) return body;
@@ -269,7 +383,7 @@ function assemble(pages, guide = false) {
   const body = guide ? '' : finish(sections.join('\n') + idxSec + BACK);
   if (guide) return { units: units.map(u => ({ ...u, html: finish(u.html) })), chapters, ids: [...ids] };
   const css = CSS.replace('${VERSION}', VERSION).replace('${DATE}', DATE) + pageCss;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BetterSPICE User Manual</title><meta name="description" content="User manual for BetterSPICE ${VERSION}"><style>${css}</style></head><body>${body}</body></html>`;
+  const html = `<!doctype html><html lang="${L.lang}"><head><meta charset="utf-8"><title>${L.title}</title><meta name="description" content="${L.description}"><style>${css}</style></head><body>${body}</body></html>`;
   const kinds = chapters.map(c => ({ num: c.num, title: c.title, kind: c.kind ?? (c.part.reference ? 'reference' : '?'), part: c.part.roman }));
   return { html, ids: [...ids], chapters, kinds, indexGroups: groups.size };
 }
@@ -340,9 +454,10 @@ print(json.dumps({"pages": len(r.pages), "dests": out}))
 `;
 
 async function render(browser, html, file) {
-  writeSure(path.join(outDir, 'manual.html'), html);
+  const htmlPath = path.join(outDir, LANG === 'zh' ? 'manual-zh.html' : 'manual.html');
+  writeSure(htmlPath, html);
   const page = await browser.newPage();
-  await page.goto(pathToFileURL(path.join(outDir, 'manual.html')).href, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load', timeout: 120000 });
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false, outline: true, tagged: true, timeout: 600000 });
   await page.close();
@@ -351,7 +466,7 @@ async function render(browser, html, file) {
 
 // the owner's voice rules (V5): no manual and no guide is built from sources with a lint hit (tools/voice/check.mjs lists
 // them, and what is allowed and why). BS_GUIDE_CHECK only compares, so it does not need this.
-if (!process.env.BS_GUIDE_CHECK) {
+if (!process.env.BS_GUIDE_CHECK && LANG !== 'zh') {
   const { manualHits } = await import('../voice/check.mjs');
   const hits = manualHits();
   if (hits.length) {
@@ -362,7 +477,7 @@ if (!process.env.BS_GUIDE_CHECK) {
 }
 // the in-app guide (ui/public/guide) comes from the same sources; BS_GUIDE_ONLY=1 writes only that (no Chrome, no PDF)
 function writeGuide() { const g = assemble(null, true); makeCrops(); return emitGuide(g, { PARTS, VERSION, DATE }); }
-if (process.env.BS_GUIDE_ONLY) { writeGuide(); process.exit(0); }
+if (process.env.BS_GUIDE_ONLY) { if (LANG === 'zh') { console.error('the Chinese build has no in-app guide'); process.exit(1); } writeGuide(); process.exit(0); }
 if (process.env.BS_GUIDE_CHECK) { const r = emitGuide(assemble(null, true), { PARTS, VERSION, DATE }, { check: true }); console.log(r.fresh ? `guide: up to date (${r.units} units)` : 'guide: ui/public/guide/guide.json is OUT OF DATE: run BS_GUIDE_ONLY=1 node tools/manual/build.mjs'); process.exit(r.fresh ? 0 : 1); }
 
 const pass1 = path.join(tmp, 'bs_manual1.pdf'), pass2 = path.join(tmp, 'bs_manual2.pdf');
@@ -372,7 +487,7 @@ try {
   const a = assemble(null);
   makeCrops();
   makePrintImages();
-  voice(a.html);
+  if (LANG !== 'zh') voice(a.html);
   const r1 = await render(browser, a.html, pass1);
   const missing = a.ids.filter(id => !(id in r1.dests));
   if (missing.length) console.warn(`no destination for ${missing.length} ids, e.g. ${missing.slice(0, 8).join(', ')}`);
@@ -385,7 +500,7 @@ try {
   console.log(`${b.chapters.length} chapters, ${b.chapters.reduce((s, c) => s + c.subs.length, 0)} sections, ${b.indexGroups} index entries`);
 } finally { await browser.close(); }
 
-writeGuide();
+if (LANG !== 'zh') writeGuide();
 
 // page balance by kind of chapter
 {
@@ -398,21 +513,27 @@ writeGuide();
   const tabs = PARTS.map((part, k) => { const cs = b.chapters.filter(c => c.part === part); const i0 = b.chapters.indexOf(cs[0]), i1 = b.chapters.indexOf(cs[cs.length - 1]);
     // the tab stops before the next dark page (the next part's opener or the Reference divider), not at the next chapter
     const next = [starts[i1 + 1], info.dests[PARTS[k + 1]?.id], info.dests.refdiv].filter(p => p != null && p > starts[i0]);
-    return { k, n: PARTS.length, label: `${part.roman}  ${(part.tab ?? part.title).toUpperCase()}`, from: starts[i0], to: (next.length ? Math.min(...next) : end) - 1 }; });
+    return { k, n: PARTS.length, label: `${part.roman}  ${LANG === 'zh' ? (part.tab ?? part.title) : (part.tab ?? part.title).toUpperCase()}`, from: starts[i0], to: (next.length ? Math.min(...next) : end) - 1 }; });
   writeFileSync(path.join(tmp, 'bs_manual_tabs.json'), JSON.stringify(tabs));
   writeFileSync(path.join(tmp, 'bs_manual_kinds.json'), JSON.stringify({ chapters: b.kinds.map((k, i) => ({ ...k, start: starts[i], pages: (starts[i + 1] ?? end) - starts[i] })), tally, pages: info.pages, index: info.dests.index }, null, 1));
 }
 
 // metadata, page labels and object streams (a full save that keeps the tag tree); check links and accessibility structure
 // BS_MANUAL_PDF writes elsewhere (the usual file may be open, and locked, in a PDF viewer)
-const out = process.env.BS_MANUAL_PDF || path.join(outDir, 'BetterSPICE-User-Manual.pdf');
+const out = process.env.BS_MANUAL_PDF || path.join(outDir, LANG === 'zh' ? 'BetterSPICE-User-Manual-zh.pdf' : 'BetterSPICE-User-Manual.pdf');
+if (process.env.BS_MANUAL_SKIP_PY) {
+  copyFileSync(pass2, out);
+  console.log('wrote', path.relative(root, out), '(metadata step skipped: BS_MANUAL_SKIP_PY)');
+} else {
 console.log(py(`
 import sys, shutil, pymupdf, pypdf, warnings
 warnings.filterwarnings("ignore")
 d = pymupdf.open(sys.argv[1])
 m = d.metadata
-m.update({"title": "BetterSPICE User Manual", "author": "BetterSPICE", "subject": "User manual, version ${VERSION}", "keywords": "BetterSPICE, circuit simulator, SPICE, user manual"})
+m.update({"title": ${JSON.stringify(L.title)}, "author": "BetterSPICE", "subject": ${JSON.stringify(LANG === 'zh' ? `BetterSPICE 用户手册，版本 ${VERSION}` : `User manual, version ${VERSION}`)}, "keywords": ${JSON.stringify(LANG === 'zh' ? 'BetterSPICE, 电路仿真, SPICE, 用户手册' : 'BetterSPICE, circuit simulator, SPICE, user manual')}})
 d.set_metadata(m)
+if ${LANG === 'zh' ? 'True' : 'False'}:
+    d.xref_set_key(d.pdf_catalog(), "Lang", "(zh-CN)")
 d.set_page_labels([{"startpage": 0, "prefix": "", "style": "D", "firstpagenum": 1}])
 d.set_pagemode("UseOutlines")
 # edge tabs (thumb index): an orange tab on the outer edge of every chapter page, one position per part
@@ -428,7 +549,10 @@ for t in tabs:
         pg = d[pno]; W = pg.rect.width
         r = pymupdf.Rect(W - w, top, W, top + h)
         pg.draw_rect(r, color=None, fill=(1, 0.42, 0), overlay=True)
-        if os.path.exists(font):
+        if ${LANG === 'zh' ? 'True' : 'False'}:
+            tw = pymupdf.get_text_length(t["label"], fontname="china-s", fontsize=6.2)
+            pg.insert_text(pymupdf.Point(W - w / 2 - 2.1, top + h / 2 - tw / 2), t["label"], fontname="china-s", fontsize=6.2, rotate=270, color=(0.05, 0.05, 0.05))
+        elif os.path.exists(font):
             pg.insert_font(fontname="barlowb", fontfile=font)
             tw = pymupdf.get_text_length(t["label"], fontname="helv", fontsize=6.2)
             pg.insert_text(pymupdf.Point(W - w / 2 - 2.1, top + h / 2 - tw / 2), t["label"], fontname="barlowb", fontsize=6.2, rotate=270, color=(0.05, 0.05, 0.05))
@@ -452,4 +576,5 @@ for p in r.pages:
 print(len(r.pages), "pages,", links, "internal links,", bad, "broken,", len(r.outline), "top-level bookmarks, lang", cat.get("/Lang"), ", missing:", problems or "nothing")
 if bad or problems: sys.exit(1)
 `, pass2, out, path.join(tmp, 'bs_manual_tabs.json')).trim());
+}
 console.log('wrote', path.relative(root, out));

@@ -19,3 +19,22 @@ These scripts build the printed manual and the in-app guide from one source, the
 | Folder | What it holds |
 |---|---|
 | `content/` | The chapter sources, one module per chapter or part. |
+
+## Chinese PDF (`content-zh/`)
+
+`content-zh/` mirrors the English chapter files. Build the standalone Chinese PDF with:
+
+```sh
+BS_MANUAL_LANG=zh CHROME=/path/to/chrome node tools/manual/build.mjs
+```
+
+It writes `docs/manual/manual-zh.html` and `docs/manual/BetterSPICE-User-Manual-zh.pdf`. The build takes
+the Chinese cover text, running heads, index and PDF metadata from the `L` table in `build.mjs`, and
+uses `Noto Sans CJK SC` (or the next CJK font in `lib.mjs`) for Chinese glyphs. The screenshots stay
+the English ones. `node tools/manual/check-zh.mjs` checks that every English chapter still has its
+exports and cross-reference targets in the Chinese copy.
+
+`ref('chapter#English section')` targets stay English. The build maps them to the Chinese section at
+the same position in the same chapter (`REF_ALIAS`), so translators can translate headings without
+rewriting every cross-reference. The Chinese build does not overwrite `manual.html`, `guide.json` or
+the English PDF.

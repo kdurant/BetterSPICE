@@ -149,6 +149,16 @@ canvas notes: 100, unmatched keys: 0
 
 ---
 
+## 中文用户手册（PDF）
+
+本分支提供独立的中文用户手册：
+
+- [BetterSPICE-User-Manual-zh.pdf](docs/manual/BetterSPICE-User-Manual-zh.pdf)
+- 构建源文件：`tools/manual/content-zh/`
+- 构建命令：`BS_MANUAL_LANG=zh CHROME=/path/to/chrome node tools/manual/build.mjs`
+
+手册截图沿用英文界面，正文、目录、索引、PDF 书签和元数据为简体中文。界面控件名保留英文，便于与截图对照；应用界面本身可在 `视图 > 语言` 中切换为中文。
+
 ## 功能
 
 ### 实时视图
