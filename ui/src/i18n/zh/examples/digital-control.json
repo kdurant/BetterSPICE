@@ -1,0 +1,122 @@
+{
+  "digital-control/digital-pi-buck.bsc": {
+    "name": "Buck 变换器的数字 PI 电压环",
+    "description": "U1 是一个引脚在其代码中命名的微控制器。它以 20 kHz 采样经 30 k / 10 k 分压器送来的 VOUT（VOUT_SENSE），运行 PI 控制器，并设置 100 kHz PWM 信号 GATE 的占空比。E1 是隔离栅极驱动器（×3）。观察 VOUT 的稳定过程：20 kHz 的采样点落在其 64 mV 纹波的谷底，因此谷底被稳在 5.00 V，平均值为 5.03 V。修改 RL 可看到积分器重新调整占空比。打开 Code 标签页，指向 VOUT_SENSE 可查看其数值。"
+  },
+  "digital-control/adc-led-dimmer.bsc": {
+    "name": "ADC 反馈式 LED 电流调光器",
+    "description": "U1 测量 RS（10 Ω）上的 LED 电流，并将误差积分成 M1 栅极上的 DAC 电压，使电流跟随一条 2 秒的调光斜坡在 0 到 20 mA 之间往返变化。三个 LED 一起渐亮渐暗。MOSFET 吸收多余的电压。"
+  },
+  "digital-control/mppt-boost.bsc": {
+    "name": "扰动观察法 MPPT Boost 变换器，向 24 V 电池充电",
+    "description": "“太阳能板”为 20 V 内阻 10 Ω，因此在 10 V 时输出功率最大（10 W）。U1 是引脚在其代码中命名的微控制器。它测量面板电压（VSENSE，经 90 k / 10 k 分压器）和电流（ISENSE），每毫秒微调一次 GATE 上的 Boost 占空比，并在功率下降时反向调整。观察 V panel 从 15 V 逐步下降到约 10 V，功率稳定在 10 W 附近。"
+  },
+  "digital-control/pwm-motor-speed-loop.bsc": {
+    "name": "PWM 电机转速环（PI）",
+    "description": "直流电机为 RA + LA + 反电动势 E1。其机械部分用一个 RC 网络等效：E2 将电流（经 RS）转换为转矩/B，RM-CM 给出惯性时间常数 J/B = 0.1 s，SPEED 节点读出 ω/100（100 k 分压支路使 TACH = SPEED / 4）。U1 是引脚在其代码中命名的微控制器。它基于 TACH 运行 PI 环并驱动 5 kHz PWM 信号 GATE，每秒将转速目标在 400 与 800 rad/s 之间阶跃切换。"
+  },
+  "digital-control/sigma-delta-modulator.bsc": {
+    "name": "一阶 sigma-delta 调制器",
+    "description": "U1 累加输入与其自身 1 位输出之差，当和为正时输出 1。比特密度跟随输入正弦。R1-C1（以及 R2-C2）将比特流平均回模拟信号。"
+  },
+  "digital-control/analog-pwm-loop.bsc": {
+    "name": "模拟电压模式 Buck：运放误差放大器 + PWM 调制器",
+    "description": "经典模拟环：U1 对 1.25 V 与分压后的输出之差进行积分（CF 设定 200 Hz 交越频率）。U2 将该控制电压与 0 到 3 V 锯齿波比较，产生 100 kHz PWM。E1 驱动高边开关。VOUT 稳压在 5 V。"
+  },
+  "digital-control/mcu-blink.bsc": {
+    "name": "MCU 闪灯（MCU 语言）",
+    "description": "最小的程序：LED 每 500 ms 翻转一次。引脚 LED 在代码中声明（pin LED out），并出现在芯片上。R1 将 LED 电流限制在约 4 mA。打开 U1 的 Code 标签页即可编辑。"
+  },
+  "digital-control/mcu-button-led.bsc": {
+    "name": "MCU 按键控制 LED（使用内部上拉）",
+    "description": "SW1 将 BTN 拉低。内部上拉（pin BTN in pullup）在其他情况下使其保持高电平，因此输入不会浮空。在实时视图中按下 SW1：LED 在 10 ms 内跟随。从代码中删除 “pullup” 可看到输入浮空警告。"
+  },
+  "digital-control/mcu-pot-pwm-fan.bsc": {
+    "name": "MCU 电位器控制 PWM 风扇转速",
+    "description": "ADC 读取电位器滑臂（0 到 3.3 V），并设置 25 kHz PWM 的占空比：FAN = POT / 3.3 V。M1 开关 12 V 风扇，D1 在关断时吸收电机电流。转动 RV1，观察占空比和风扇电流跟随变化。"
+  },
+  "digital-control/mcu-uart-two-mcus.bsc": {
+    "name": "两个 MCU 通过 UART 通信",
+    "description": "U1 读取其电位器，每 20 ms 以 9600 波特率发送一个字节（0 到 255）。U2 接收该字节（when U gets），并用 1 kHz PWM 设置其 LED 亮度，同时将每个新值打印到 Console。每个芯片的 TX 接到对方的 RX。线路空闲时为高电平。"
+  },
+  "digital-control/mcu-i2c-oled.bsc": {
+    "name": "MCU 向 I2C OLED 写文字",
+    "description": "U1 初始化地址为 0x3C 的 SSD1306，并以 5×7 字体写入 HELLO（send OLED 0x3C 0x40 font “HELLO”）。SDA 和 SCL 为开漏：R1 和 R2 将其上拉（显示模型为裸屏：其 r_pull 已关闭，因为真实的 OLED 模块自带 4.7 kΩ 上拉，会使 R1 和 R2 多余）。删除一个上拉电阻，传输会失败并给出诊断（W_MCU_BUS：SDA 释放时停在 1.1 V）。"
+  },
+  "digital-control/mcu-can-two-nodes.bsc": {
+    "name": "两个 MCU 挂在 CAN 总线上",
+    "description": "U1 每 10 ms 通过收发器 X1 发送一个标准帧（id 0x100：按键状态和一个计数器）。U2 通过 X2 接收（when CAN gets），在 ACK 时隙中应答，并在 SW1 按下期间点亮其 LED。RT1 和 RT2 是 120 Ω 总线终端电阻。"
+  },
+  "digital-control/mcu-i2c-rtc-clock.bsc": {
+    "name": "MCU 读取 I2C 实时时钟",
+    "description": "U1 将 DS1307 风格的 RTC U2 设置为 12:30:00（写秒寄存器会清除其时钟停止位），然后每秒读取一次 BCD 时间寄存器并将时间打印到 Console。SDA 和 SCL 共用 4.7 kΩ 上拉电阻 R1 和 R2。"
+  },
+  "digital-control/mcu-dac-sine.bsc": {
+    "name": "MCU 用 DAC 产生 500 Hz 正弦",
+    "description": "20 kHz 定时器中断（每 50 µs）推进一个两项递推式，得到正弦的下一个采样点，12 位 DAC 将其输出：每周期 40 步的 500 Hz 阶梯波。R1 和 C1（2.2 kHz）将阶梯平滑为 OUT 上的干净正弦。"
+  },
+  "digital-control/mcu-servo-pot.bsc": {
+    "name": "MCU 用电位器驱动舵机",
+    "description": "U1 读取电位器并生成舵机脉冲：1 ms（0 度）到 2 ms（180 度），由 50 Hz PWM 每 20 ms 重复一次。滑臂在 75 % 时脉冲为 1.75 ms，舵盘从 90 度转到 135 度。"
+  },
+  "digital-control/mcu-stepper-driver.bsc": {
+    "name": "MCU 通过双 H 桥驱动步进电机",
+    "description": "U1 在 AIN1、AIN2、BIN1 和 BIN2 上运行整步序列（两相同时导通，四个状态），每 5 ms 一步。U2 为 DRV8833 类双 H 桥，将其转换为 M1（200 步电机）两绕组上的正负 12 V：每秒 200 步即每秒一转，60 rpm。"
+  },
+  "digital-control/mcu-ntc-thermostat.bsc": {
+    "name": "MCU 恒温器：NTC 传感器、继电器和风扇，带迟滞",
+    "description": "R1 与 10 kΩ NTC TH1 产生的电压随温度升高而下降。U1 每秒读取十次，用线性表换算成温度，并在高于 30 C 时打开继电器 K1（连同 12 V 风扇），低于 27 C 时关闭。TH1 处于 32 C，因此风扇运行。"
+  },
+  "digital-control/mcu-button-short-long.bsc": {
+    "name": "MCU 按键消抖：短按与长按",
+    "description": "U1 每 1 ms 采样一次 BTN，只有在连续 10 个相同采样后才接受新电平，因此触点抖动被忽略。短于 0.8 s 的按下在释放时翻转 LED1，按住 0.8 s 则立即翻转 LED2。V2 和 S1 模拟手指：0.2 s 时短按，1.0 s 时长按，每个边沿抖动约 1 ms。"
+  },
+  "digital-control/mcu-spi-595-seven-segment.bsc": {
+    "name": "MCU 通过 74HC595 在 7 段数码管上计数",
+    "description": "U1 每 100 ms 通过 SPI 发送一个字节：数字 0 到 9 的段码。74HC595 U2 在 SCK 上将其移入，并在 CS 再次变高时复制到输出，因此显示一步切换。其串行输出 QH' 回到 MISO：U1 读到的是上一次发送的字节。"
+  },
+  "digital-control/mcu-uart-command-pwm.bsc": {
+    "name": "MCU UART 命令解析器设置 PWM",
+    "description": "U1 以 9600 波特率发送文本命令，D10、D50 和 D90 各跟一个换行，每 50 ms 一条。U2 逐字节读取：D 开始一条命令，数字构成数值，换行将其 1 kHz LED PWM 的占空比设为该百分比。其他内容被忽略。"
+  },
+  "digital-control/mcu-touch-rc-timing.bsc": {
+    "name": "MCU 通过 RC 计时实现触摸传感",
+    "description": "U1 每 1 ms 清空一次触摸板，然后通过 R1（1 MΩ）充电，并计时 PAD 读到高电平所需的时间。裸板（C1，10 pF）需 12 µs，手指（C2，另加 20 pF）使其变为 36 µs，因此超过 24 µs 时 LED 点亮。V2 和 S1 模拟手指：每 10 ms 中有 5 ms 处于触摸状态。"
+  },
+  "digital-control/digipot-up-down-bias-trim-pulses.bsc": {
+    "name": "脉冲步进数字电位器：十次点击使滑臂升高十步",
+    "description": "X9C103 类加减数字电位器在 10 kΩ 轨道上有 100 个 100 Ω 的步进。在片选为低时，增量引脚上的每个下降沿使滑臂按 U/D 设定的方向移动一步。轨道接在 5 V 电源两端，因此滑臂电压呈每脉冲约 49 mV 的阶梯：从轨道中点（2.46 V）开始，十个脉冲将其升到 2.95 V。"
+  },
+  "digital-control/digipot-trimmed-adjustable-regulator.bsc": {
+    "name": "输出由数字电位器设定的可调稳压器",
+    "description": "LM317 风格稳压器在 OUT 与 ADJ 之间保持 1.25 V，因此其输出为 1.25 V × (1 + R2 / R1)。这里 R1 为 2 kΩ，R2 为数字电位器从滑臂到地的下半部分，因此每个增量脉冲给 R2 增加 100 Ω，输出增加约 68 mV。从步进 20 的滑臂位置开始，八个脉冲将输出从 2.67 V 升到 3.21 V。"
+  },
+  "digital-control/digipot-spi-write-wiper-half-scale.bsc": {
+    "name": "SPI 数字电位器：一次 16 位写入将滑臂移到半量程",
+    "description": "MCP4131 类 SPI 数字电位器在 10 kΩ 轨道上有 129 个滑臂位置。写入为 16 位，片选为低：四个地址位、两个命令位（00 为写）和十个数据位，在 SCK 上升沿以最高位优先移入。轨道接在 5 V 两端。滑臂从步进 50（1.91 V）开始，命令 64 将其移到半量程，带 100 kΩ 负载时为 2.44 V（空载为 2.5 V）。"
+  },
+  "digital-control/mcu-i2c-eeprom-24c02-write-and-verify.bsc": {
+    "name": "微控制器写入 24C02 EEPROM 并回读字节",
+    "description": "微控制器向 24C02 I2C EEPROM 的地址 0x10 写入两个字节，等待 5 ms 内部写周期，重新设置地址指针，回读这两个字节，仅当它们匹配时点亮指示灯。EEPROM 在地址 0x50 应答，因为其三个地址引脚接地，写保护接低，因此写入被接受。SDA 和 SCL 为开漏线，带 4.7 kΩ 上拉。"
+  },
+  "digital-control/mcu-spi-flash-w25q-id-and-page-program.bsc": {
+    "name": "微控制器读取 SPI Flash 的 ID 并编程一页",
+    "description": "微控制器读取 W25Q16 类 SPI Flash 的 JEDEC ID（0xEF 0x40 0x15），置位写使能锁存，在地址 0x000100 编程两个字节，等待 0.7 ms 页编程时间并回读。仅当 ID 和数据都正确时指示灯点亮。片选带 10 kΩ 上拉，使微控制器启动期间 Flash 保持未选中，写保护和保持引脚接高。"
+  },
+  "digital-control/mcu-rotary-encoder-tachometer-with-meter-output.bsc": {
+    "name": "微控制器转速表：由正交编码器得到转速和方向",
+    "description": "一个每转 20 脉冲的正交编码器以 120 rpm 旋转。微控制器对 A 通道的每个上升沿计时，将周期换算成 rpm，同时读取 B 通道以判断方向，并驱动 PWM 输出，经 RC 滤波变成表头电压，200 rpm 时为 3.3 V。两个指示灯显示正转和反转。"
+  },
+  "digital-control/mcu-encoder-knob-positions-servo-with-end-stop-lamp.bsc": {
+    "name": "旋转编码器旋钮定位舵机，带限位指示灯",
+    "description": "编码器的每个定位点使舵机移动 9 度，20 个定位点覆盖 180 度行程。微控制器对两个正交通道的定位点计数，将计数限制在 0 到 20，并设置 PWM 占空比，使脉冲在 0 度时为 1.0 ms、180 度时为 2.0 ms。旋钮的按压开关使舵机回中。任一限位处指示灯点亮。编码器以 90 rpm 连续转动。"
+  },
+  "digital-control/mcu-stepper-drv8825-eighth-step-forward-and-back.bsc": {
+    "name": "微控制器通过 DRV8825 以八细分驱动步进电机正反转",
+    "description": "微控制器驱动步进电机只需三个引脚：STEP、DIR 和 EN。驱动板自行设定绕组电流。MS1 和 MS2 为高、MS3 为低时，DRV8825 每个整步取八个微步。由 3.3 V 经 10 kΩ 和 1.8 kΩ 分压得到的 VREF 为 0.50 V，将电流限制设为 1 A。程序在 DIR 为高时以 1 kHz 发送 64 个脉冲，等待 10 ms，再在 DIR 为低时发送 64 个。"
+  },
+  "digital-control/mcu-stepper-a4988-acceleration-ramp-and-sleep.bsc": {
+    "name": "A4988 驱动器上的步进电机加速曲线运动，随后进入休眠",
+    "description": "步进电机不能以全速启动，因此微控制器分阶段缩短 STEP 脉冲之间的时间：3 ms、2 ms、1.2 ms，然后以 0.7 ms 匀速，再逐渐加长以停止。A4988 设为四细分（MS2 为高），由 10 kΩ 和 3.3 kΩ 分压得到的 0.82 V VREF 给出 1 A 限制。运动结束后程序将 SLP 拉低，输出关闭，电机不再取电流。"
+  }
+}

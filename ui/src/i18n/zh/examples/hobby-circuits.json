@@ -1,0 +1,58 @@
+{
+  "hobby-circuits/led-flasher-555-alternating.bsc": {
+    "name": "555 双 LED 交替闪烁器",
+    "description": "555 无稳态振荡器以约 1.5 Hz 振荡（1.44 / ((1 kΩ + 2 × 47 kΩ) × 10 µF)）。一个 LED 接在输出与地之间，输出为高时点亮；另一个接在电源与输出之间，输出为低时点亮，因此两者交替闪烁。这是最简单的 555 项目，也是该芯片的标准首次测试。"
+  },
+  "hobby-circuits/led-chaser-555-cd4017.bsc": {
+    "name": "LED 流水灯：555 时钟与 CD4017 十进制计数器",
+    "description": "555 无稳态电路产生 7 Hz 时钟，CD4017 十进制计数器让单个高电平输出沿 Q0 到 Q9 移动，十个 LED 依次点亮，光点沿一排“流动”。将 Q6 接到 RESET 引脚可把序列缩短为六个 LED。同一芯片配上近似正弦的映射即可实现“霹雳游侠”式扫描。"
+  },
+  "hobby-circuits/metronome-555-speaker.bsc": {
+    "name": "555 与扬声器构成的电子节拍器",
+    "description": "约 1.9 Hz（每分钟 114 拍）的 555 无稳态电路经 10 µF 电容耦合到 8 Ω 扬声器：输出的每个边沿都会产生一声咔哒。用电位器代替 33 kΩ 电阻可在慢到快之间调节速度。咔哒声来自耦合电容的充电电流流过扬声器。"
+  },
+  "hobby-circuits/siren-two-555-modulated.bsc": {
+    "name": "两个 555 构成的警笛",
+    "description": "慢速 555（约 4 Hz）将其方波经电阻送入第二个 555（约 1.4 kHz）的控制引脚：改变控制电压会移动比较器阈值，从而改变音频频率，音调因此在两个音高之间跳变（警笛的呼啸声）。第二路输出经电容驱动扬声器。"
+  },
+  "hobby-circuits/water-level-alarm-darlington.bsc": {
+    "name": "达林顿晶体管水位报警器",
+    "description": "水箱中两个裸露触点被水桥接，水导通微弱电流（这里为 20 kΩ 通路）进入达林顿对的基极（Q1A 驱动 Q1B 的基极，是两个真实晶体管：npn 的 “darlington” 变体只是符号）。该达林顿对开启蜂鸣器。组合增益（β1 × β2）使高电阻的水也能触发报警。水位在 5 ms 上升，20 ms 再次下降。"
+  },
+  "hobby-circuits/battery-level-indicator-comparators.bsc": {
+    "name": "三个比较器构成的电池电量指示器",
+    "description": "12 V 铅酸电池从 12.6 V 放电到 9 V。三个比较器通过分压器对照 2.5 V 基准监测电池：绿色 LED 在 11 V 以上保持点亮，黄色在 10 V 以上，红色在 10 V 以下点亮。每个分压器把阈值电压缩放到 2.5 V，因此三者共用同一基准。"
+  },
+  "hobby-circuits/burglar-alarm-scr-latch.bsc": {
+    "name": "带 SCR 锁存的防盗报警器",
+    "description": "回路导线完好时将 SCR 栅极对地短路。剪断（或瞬间断开）回路后，栅极电阻向栅极注入电流，SCR 触发，其阳极电流驱动警笛。即使回路恢复，SCR 仍保持导通，因为晶闸管只有在电流中断时才关断。这里回路在 5 ms 时断开 2 ms，报警持续鸣响。"
+  },
+  "hobby-circuits/morse-code-practice-oscillator.bsc": {
+    "name": "摩尔斯电码练习振荡器",
+    "description": "约 600 Hz 的 555 无稳态电路由电键使能：其 RESET 引脚在电键闭合前保持低电平，因此扬声器只在按键时发声。这里的电键信号重放 “S O”（三点、三划），点和划的时长按 30 ms 和 90 ms 缩放。"
+  },
+  "hobby-circuits/ultrasonic-tone-generator-555.bsc": {
+    "name": "超声波发生器（驱蚊、驱虫器风格）",
+    "description": "使用小定时元件的 555 无稳态电路以约 19 kHz 工作，高于大多数成年人的听觉范围，并驱动压电扬声器。同一电路在较低频率下可做可闻蜂鸣器。这里 10 nF 定时电容与 1 kΩ / 3.3 kΩ 电阻给出高频。输出是经耦合电容加到压电片上的方波。"
+  },
+  "hobby-circuits/intermittent-beeper-556-gated-tone.bsc": {
+    "name": "哔哔报警器：556 的一半门控另一半的音调",
+    "description": "556 在一个 14 引脚封装内集成两个独立的 555 定时器。前半为慢速无稳态（约 1 Hz），其输出接到后半的 RESET 引脚；后半是 1.4 kHz 无稳态，仅在 RESET 为高时工作。因此扬声器得到断续的音调脉冲，即间歇报警。两半的控制引脚均悬空。"
+  },
+  "hobby-circuits/beep-on-press-556-one-shot-gates-astable.bsc": {
+    "name": "按键即响：556 的一半定脉冲宽度，另一半产生音调",
+    "description": "按下按钮触发第一个定时器作为单稳态：输出在 1.1 R C 时间内为高，这里 10 kΩ 与 10 µF 给出 110 ms。该输出接到第二个定时器（约 1.9 kHz 无稳态）的 RESET 引脚，因此后半仅在单稳态为高时工作。无论按键多久，每次按下都只发出一声 110 ms 的蜂鸣。"
+  },
+  "hobby-circuits/sequential-two-stage-timer-556.bsc": {
+    "name": "顺序定时器：第一个单稳态结束启动第二个",
+    "description": "556 的两半都作为单稳态工作。按下按钮启动第一个，持续 1.1 R C = 52 ms（47 kΩ、1 µF），并点亮绿灯。其输出下降时，10 nF 电容把下降沿作为短负脉冲送到后半的触发端，启动第二个单稳态 30 ms（27 kΩ、1 µF）并点亮红灯。按一次即依次点亮两灯，类似先夹紧再钻孔的机器。"
+  },
+  "hobby-circuits/door-strike-555-one-shot-timer.bsc": {
+    "name": "555 单稳态使电控门锁释放 1.1 s",
+    "description": "电控门锁是一个锁用电磁铁。按下按钮触发 555 单稳态，其输出在 1.1 R C = 1.1 s 内为高（100 kΩ、10 µF），并开启 MOSFET 由 12 V 驱动门锁。之后门锁复位，门重新上锁，无论按钮是否仍被按住。续流二极管保护 MOSFET。"
+  },
+  "hobby-circuits/mcu-rgb-led-colour-wheel-common-anode-pwm.bsc": {
+    "name": "三个 PWM 引脚驱动 5 V 共阳极 RGB LED 色轮",
+    "description": "共阳极 RGB LED 接 5 V，3.3 V 微控制器的三个 PWM 引脚经红色 150 Ω、绿色和蓝色 100 Ω 吸收各色电流，因此引脚为低时点亮对应颜色。程序每 10 ms 让色轮前进一步，依次经过红、黄、绿、青、蓝、品红，3 s 转完一圈。引脚为 3.3 V 时 LED 熄灭，因为 1.7 V 低于每种颜色的正向电压。"
+  }
+}

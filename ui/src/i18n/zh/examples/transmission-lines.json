@@ -1,0 +1,82 @@
+{
+  "transmission-lines/tline-matched.bsc": {
+    "name": "匹配的 50 Ω 传输线：无反射",
+    "description": "十节 LC（每节 25 nH、10 pF）构成 50 Ω、5 ns 延迟的传输线。两端均为 50 Ω 时，阶跃只向下传播一次：近端跳到 1 V（2 V 的一半），远端 5 ns 后跟随，没有任何反射返回。"
+  },
+  "transmission-lines/tline-open-end.bsc": {
+    "name": "开路末端：阶跃加倍",
+    "description": "同样的 50 Ω 线，远端开路。1 V 波以相同极性反射，因此远端直接跳到 2 V，反射在 10 ns 后到达近端，将其从 1 V 抬到 2 V。长 PCB 走线接入 CMOS 输入时就是这种行为。"
+  },
+  "transmission-lines/tline-shorted-end.bsc": {
+    "name": "短路末端：反射抵消波",
+    "description": "远端短路时波反相反射：近端在 10 ns 往返期间保持 1 V，随后塌到近 0 V，而电流加倍。短路线只在往返时间内看起来像开路。"
+  },
+  "transmission-lines/tline-series-termination.bsc": {
+    "name": "快速驱动器的串联端接",
+    "description": "输出电阻 10 Ω 的驱动器驱动一根未端接的 50 Ω 线，接入 5 pF 输入。不端接时（R1 = 0.1 Ω，可修改）远端振铃远超 3.3 V。R1 = 39 Ω 时源端看起来像 49 Ω，半幅波在开路端加倍到恰好 3.3 V，且无振铃。"
+  },
+  "transmission-lines/tline-unmatched-loads.bsc": {
+    "name": "失配负载：开路、短路、25 Ω 和 100 Ω",
+    "description": "四根 50 Ω 线（5 ns）经 50 Ω 驱动。1 V 入射波以 Γ = (ZL − Z0)/(ZL + Z0) 反射：开路 +1（远端 2 V），短路 −1，25 Ω −1/3（0.67 V），100 Ω +1/3（1.33 V）。近端在 10 ns 往返后看到反射。修改 RL2 / RL3 或线的 Z0，观察 Γ 变化。"
+  },
+  "transmission-lines/tline-terminations.bsc": {
+    "name": "串联与并联端接",
+    "description": "10 Ω 驱动器将 3.3 V、0.5 ns 边沿沿 50 Ω、3 ns 线送入 5 pF 输入。未端接（上）时输入过冲到约 5.7 V（2 × 3.3 × 50 / 60 = 5.5 V，再加 5 pF 影响）并振铃。串联端接（中：RS1 = 49 Ω 为 10 Ω 驱动器加 39 Ω 电阻）时，半幅波在开路端加倍为干净的 3.3 V。并联端接（负载端 50 Ω，下）时边沿立即干净到达，但驱动器需提供直流电流，电平仅为 2.75 V。"
+  },
+  "transmission-lines/pcb-trace-cmos-ringing.bsc": {
+    "name": "PCB 走线接入 CMOS 输入：振铃",
+    "description": "3.3 V 逻辑输出（15 Ω，0.5 ns 边沿）驱动 15 cm 微带线：0.2 mm FR4 半固化片上 0.3 mm 走线（由几何结构得 Z0 ≈ 55 Ω，0.9 ns 延迟），接入带 ESD 钳位二极管的 4 pF CMOS 输入。远端过冲并按往返频率振铃，直到钳位将其抑制。选中 T1 可查看 Z0 和延迟，然后在运行时修改长度或宽度，或在驱动器处加 39 Ω 串联电阻。"
+  },
+  "transmission-lines/long-coax-cable.bsc": {
+    "name": "长电缆：50 m RG-58 同轴电缆",
+    "description": "50 m RG-58（0.81 mm 芯线，2.95 mm PE 介质：Z0 ≈ 52 Ω，速度因子 0.67，250 ns 延迟）。5 V、2 ns 边沿经 50 Ω 驱动：远端匹配（上）时阶跃在 250 ns 后到达，幅度更小并因集肤效应损耗而变圆。开路（下）时加倍，并在 500 ns 后返回。末端的直流电平准确（导体电阻）。"
+  },
+  "transmission-lines/lvds-diff-pair.bsc": {
+    "name": "LVDS 100 Ω 差分对：正确与错误的端接",
+    "description": "差分驱动器（每侧 20 Ω，围绕 1.2 V 的 ±0.2 V，在 100 Ω 上约 ±0.29 V）驱动 15 cm 边缘耦合微带线（0.1 mm FR4 上 0.15 mm 走线、0.2 mm 间距：Zdiff ≈ 100 Ω，Zcm ≈ 29 Ω）。上：接收端跨接 100 Ω，差分边沿只到达一次并保持干净。下：不端接（10 kΩ 输入），波在接收端加倍并在开路端与低阻驱动器之间来回反射。在两个接收端探测差分电压（V diff）。"
+  },
+  "transmission-lines/quarter-wave-stub.bsc": {
+    "name": "四分之一波长短截线：100 MHz 处的陷波",
+    "description": "一根 2.5 ns 延迟的开路 50 Ω 短截线挂在 50 Ω 通路上。100 MHz 时它长为四分之一波长，因此其开路端在连接处表现为短路，100 MHz 正弦几乎消失。运行 AC（Bode）可看到 100、300 和 500 MHz 处的陷波。将 V1 设为 200 MHz：短截线变为半波长，其开路端重新表现为开路，正弦无扰通过。"
+  },
+  "transmission-lines/tline-low-impedance-driver-open-end.bsc": {
+    "name": "低阻驱动器驱动开路传输线：反射阶梯",
+    "description": "10 Ω 驱动器将 2 V 阶跃送入一根开路 50 Ω、5 ns 线。远端使每个到达波加倍，近端以 Γ = (10 − 50)/(10 + 50) = −0.67 再反射，远端电压以 10 ns 往返为步进爬升（3.3 V，再回落到 1.1 V，再升到 2.6 V……），逐渐振荡到最终的 2 V。"
+  },
+  "transmission-lines/tline-capacitive-discontinuity-tdr.bsc": {
+    "name": "电容性不连续的 TDR（线路中的并联 C）",
+    "description": "50 Ω 源将 2 ps 边沿阶跃送入两段串联的 3 ns 线，连接处有 10 pF 并联电容（过孔或连接器焊盘），末端为 50 Ω。源端在边沿后 6 ns 出现下凹：电容短暂表现为短路，下凹以时间常数 (Z0/2)·C = 0.25 ns 恢复。"
+  },
+  "transmission-lines/tline-inductive-discontinuity-tdr.bsc": {
+    "name": "电感性不连续的 TDR（线路中的串联 L）",
+    "description": "同样的两段线，但连接处串联 10 nH（长过孔或键合线）。源端 TDR 波形在边沿后 6 ns 显示一个向上的凸起：电感先表现为开路，然后以时间常数 L/(2·Z0) = 0.1 ns 恢复。"
+  },
+  "transmission-lines/tline-impedance-step-50-to-75.bsc": {
+    "name": "两段线之间的阻抗阶跃（50 Ω 到 75 Ω）",
+    "description": "50 Ω 线（3 ns）馈入以 75 Ω 端接的 75 Ω 线（3 ns）。连接处 Γ = (75 − 50)/(75 + 50) = +0.2，因此源端 TDR 在边沿后 6 ns 显示 1 V 入射波上的 0.2 V 阶跃，负载收到入射波的 T = 1.2 倍。"
+  },
+  "transmission-lines/tline-quarter-wave-transformer.bsc": {
+    "name": "四分之一波长变换器：100 MHz 下 50 Ω 源到 100 Ω 负载",
+    "description": "Z0 = √(50 × 100) = 70.7 Ω、延迟 2.5 ns（100 MHz 下四分之一波长）的线将 100 Ω 负载匹配到 50 Ω 源：2 V 源时负载收到 1.41 V（最大功率），输入端无反射。其他频率下匹配变差。"
+  },
+  "transmission-lines/tline-lc-ladder-vs-ideal-delay-line.bsc": {
+    "name": "集总 LC 延迟线与理想传输线",
+    "description": "八节 LC（每节 25 nH 和 10 pF，Z0 = 50 Ω，每节 0.5 ns）模仿 4 ns 线。梯形网络（上）与理想线（下）都将 0.2 ns 边沿延迟并以 50 Ω 端接，但梯形网络带宽有限：其边沿变圆并振铃（吉布斯式），而理想线保持陡峭。"
+  },
+  "transmission-lines/tline-lossy-microstrip-edge-degradation.bsc": {
+    "name": "有损 FR4 微带线：1.5 m 上的边沿退化",
+    "description": "FR4 上 1.5 m 微带线（tan δ = 0.02，0.2 mm 介质，0.35 mm 走线，Z0 约 55 Ω，延迟约 9 ns）将 3.3 V、0.1 ns 边沿送到 50 Ω 负载。集肤效应和介质损耗衰减高频成分，因此远端阶跃到达时更低（2.1 V，缓慢爬向 2.4 V），而下方无损耗线立即达到 2.47 V。"
+  },
+  "transmission-lines/tline-ac-termination.bsc": {
+    "name": "时钟线的 AC（RC）端接",
+    "description": "50 Ω、3 ns 线上的 3.3 V 时钟在远端以 50 Ω 串联 470 pF 端接。电容隔断直流，因此没有静态电流（不同于到地的并联端接），而边沿看到 50 Ω 并被吸收，无反射。"
+  },
+  "transmission-lines/tline-thevenin-termination.bsc": {
+    "name": "到 3.3 V 和地的戴维南（分压）端接",
+    "description": "从远端到 3.3 V 和地的两个 100 Ω 电阻向线路呈现 50 Ω，并将空闲电平偏置在 1.65 V。边沿被吸收（接收端无振铃），代价是 3.3 V 电源的静态电流：10 Ω 驱动器将线保持低电平时 30 mA，保持高电平时 2.8 mA（平均 17 mA）。"
+  },
+  "transmission-lines/tline-diode-clamp-termination.bsc": {
+    "name": "肖特基二极管钳位端接",
+    "description": "不匹配线路，而是在接收端用两个肖特基二极管将远端钳位到电源轨：未端接线的过冲被限制在高于 3.3 V 一个二极管压降（以及低于地）以内，振铃在几个往返内消失，稳定后无静态电流（钳位在第一个平台通过约 40 mA，并缓慢回落：25 ns 时 3.40 V）。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "combinational-logic/all-gates-truth-table.bsc": {
+    "name": "六种基本门电路并列对照",
+    "description": "两路方波（A 为 1 kHz，B 为 500 Hz）遍历全部四种输入组合。AND、OR、NAND、NOR、XOR 和 XNOR 各自通过一只 LED 显示真值表结果：打开逻辑分析仪即可对比波形。"
+  },
+  "combinational-logic/nand-universal.bsc": {
+    "name": "NAND 门具有通用性：用 NAND 实现 NOT、AND、OR",
+    "description": "任何逻辑函数都能只用 NAND 门构成。两个输入并接的 NAND 就是 NOT；NAND 后接该 NOT 即为 AND；把 NAND 的两个输入同时反相得到 OR。A 和 B 依次遍历四种组合。"
+  },
+  "combinational-logic/half-adder.bsc": {
+    "name": "半加器",
+    "description": "XOR 门产生本位和，AND 门产生进位：二进制下 1 + 1 = 10。A 和 B 按 00、01、10、11 计数，LED 显示 SUM 与 CARRY。"
+  },
+  "combinational-logic/full-adder.bsc": {
+    "name": "全加器",
+    "description": "两个半加器加一个 OR 门实现 A + B + carry-in 的相加。全部八种输入组合依次运行，和与进位输出 LED 显示二进制结果，从 0 + 0 + 0 = 00 一直到 1 + 1 + 1 = 11。"
+  },
+  "combinational-logic/ripple-carry-adder-4bit.bsc": {
+    "name": "4 位行波进位加法器",
+    "description": "四个全加器逐级串接进位，把固定值 A = 0110（6）与从 0 计到 15 的计数器 B 相加。S3..S0 与进位输出以二进制显示 6 + B。进位必须逐级传递，因此位数较多的加法器速度较慢。"
+  },
+  "combinational-logic/adder-subtractor-4bit.bsc": {
+    "name": "4 位加法器 / 减法器",
+    "description": "加法器一个输入前的 XOR 门在 M = 1 时把 B 取反，同时 M 也接到进位输入：这相当于加上补码，因此 S = A − B。A 固定为 0101（5），B 两次从 0 计到 15。M 为方波且初始为高，所以前 16 ms 做 A − B，后 16 ms 做 A + B。"
+  },
+  "combinational-logic/comparator-2bit.bsc": {
+    "name": "2 位数值比较器",
+    "description": "门电路比较 A1A0 与 B1B0，点亮三只 LED 之一：A > B、A = B 或 A < B。相等判断使用 XNOR 门。A > B 先从最高位判定，仅当高位相等时才看下一位。全部 16 组输入依次运行。"
+  },
+  "combinational-logic/comparator-4bit.bsc": {
+    "name": "4 位数值比较器（7485 风格）",
+    "description": "计数器提供 A（0 到 15），B 固定为 1001（9）。XNOR 门找出相等的位对。A > B 是“本位胜出且所有更高位相等”各项的 OR，与 7485 的工作方式相同。A=B 只在一个计数值时点亮，A>B 在其上方的六个计数值点亮。"
+  },
+  "combinational-logic/mux-2to1-gates.bsc": {
+    "name": "用门电路构成 2 选 1 多路复用器",
+    "description": "AND 门用选择线（一路经反相器）分别对两个数据输入进行门控，再由 OR 门合并：S 为高时 Y = D1，S 为低时 Y = D0。D0 和 D1 是频率不同的快速方波，S 每 4 ms 切换一次，因此输出可见地改变数据来源。"
+  },
+  "combinational-logic/mux-4to1.bsc": {
+    "name": "4 选 1 多路复用器",
+    "description": "两条选择线 S1 S0 依次经过 3、2、1、0（方波源初始为高，因此编码递减），从四路数据输入中选一路，此处固定模式为 D0..D3 = 1, 0, 1, 1。四个 AND 门对选择线译码，再由 OR 门合并，于是 Y 逐位读出数据字 D3 D2 D1 D0 = 1, 1, 0, 1。"
+  },
+  "combinational-logic/mux-8to1-74hc151.bsc": {
+    "name": "8 选 1 多路复用器（74HC151）",
+    "description": "74HC151 由 A、B、C 选择，把八路数据输入之一送到 Y。数据字固定为 D7..D0 = 1011 0010，选择线依次为 7、6……0（方波源初始为高，因此编码递减），于是 Y 从 D7 到 D0 逐位回放该字 1011 0010，W 为其反码。"
+  },
+  "combinational-logic/demux-1to4-gates.bsc": {
+    "name": "1 到 4 解复用器",
+    "description": "数据输入 DIN 由 S1 S0 选择，被送到四路输出之一：每路输出都是 DIN 与译码后选择信号的 AND。只有被选中的输出携带 2 kHz 数据脉冲串，其余保持低电平。"
+  },
+  "combinational-logic/decoder-3to8-74hc138.bsc": {
+    "name": "3 到 8 译码器（74HC138）",
+    "description": "A、B、C 从 7 递减到 0（方波源初始为高），74HC138 恰好把八路低有效输出中的一路拉低。LED 接在 VCC 与输出之间，因此随着输入编码递减，点亮的 LED 从 Y7 到 Y0 沿一排移动。使能引脚 G1、nG2A、nG2B 均接为有效。"
+  },
+  "combinational-logic/priority-encoder-4to2.bsc": {
+    "name": "4 到 2 优先编码器",
+    "description": "四路请求线 I0..I3 编码为 2 位数，编号最高的有效请求优先：A1 = I3 + I2，A0 = I3 + I1 且非 I2。V 标志是否有任一请求有效。全部 16 种请求模式依次运行。"
+  },
+  "combinational-logic/bcd-to-7segment-4511.bsc": {
+    "name": "BCD 计数驱动 7 段数码管（4511）",
+    "description": "4 位计数器驱动 CD4511 BCD 到七段译码器，经 330 Ω 电阻点亮共阴极数码管。数字从 0 计到 9；计数为 10 到 15 时，4511 使显示消隐。"
+  },
+  "combinational-logic/parity-generator-checker.bsc": {
+    "name": "偶校验发生器与校验器",
+    "description": "XOR 树由三个数据位产生校验位 P，使 D0 D1 D2 P 中始终含偶数个 1。接收侧第二个 XOR 树在 1 的个数为奇数时置起 FLAG。传输过程中 ERR 在前半段翻转数据位 D1（125 Hz 方波 VERR 与其他 vsquare 源一样初始为高，D0 D1 D2 也从 111 开始递减）：ERR 为高期间校验器对每个字都报警。"
+  },
+  "combinational-logic/majority-voter.bsc": {
+    "name": "多数表决器（三取二）",
+    "description": "当 A、B、C 中至少两个为高时 Y 为高：Y = AB + BC + AC，即三个 AND 门接入一个 OR 门。表决器可屏蔽任一单个错误输入，这正是三模冗余的原理。"
+  },
+  "combinational-logic/binary-to-gray.bsc": {
+    "name": "二进制到格雷码转换器",
+    "description": "每一位格雷码是相邻两位二进制位的 XOR（G3 = B3，G2 = B3 xor B2……）。计数器遍历二进制 0 到 15，LED 显示每次计数变化时只有一个格雷码位改变。"
+  },
+  "combinational-logic/gray-to-binary.bsc": {
+    "name": "格雷码到二进制转换器",
+    "description": "计数器与二进制转格雷码级产生格雷码。右侧转换器用一串 XOR 还原：R3 = G3，R2 = R3 xor G2，R1 = R2 xor G1，R0 = R1 xor G0。恢复出的二进制字 R 跟随原计数器。"
+  },
+  "combinational-logic/alu-slice-1bit.bsc": {
+    "name": "1 位 ALU 位片（AND、OR、XOR、ADD）",
+    "description": "一个算术逻辑位片：AND、OR、XOR 和一个全加器同时接收 A 与 B，由 S1 S0 控制的 4 选 1 选择器把其中一个结果送到 F（00 AND，01 OR，10 XOR，11 带进位输入的 ADD）。五个输入遍历全部 32 种组合。COUT 仅在 ADD 模式下有意义。"
+  },
+  "combinational-logic/tri-state-bus.bsc": {
+    "name": "三态共享总线",
+    "description": "两个三态缓冲器驱动同一根线。选择线每次只使能一个缓冲器（另一个进入高阻），因此 SEL 为低时共享总线传 D1，SEL 为高时传 D2。绝不可同时使能两者：它们会相互冲突。"
+  },
+  "combinational-logic/multiplier-2x2.bsc": {
+    "name": "2 位乘 2 位乘法器",
+    "description": "A1A0 乘 B1B0 得到 4 位积 P3..P0。四个 AND 门产生部分积，两个半加器将其相加，与纸上的竖式乘法完全一致。全部 16 组操作数依次运行。"
+  },
+  "combinational-logic/press-safety-interlock-and.bsc": {
+    "name": "冲压机安全联锁：防护罩关闭 AND 双手按钮",
+    "description": "冲压机只有在防护罩关闭且双手按钮同时按住时才能动作，从而保证操作者的手不在模具内。两个 AND 门组合三个条件，一只 LED 显示冲压使能。输入遍历全部八种组合，恰好一种组合使能冲压机。"
+  },
+  "combinational-logic/nor-zero-detector-counter.bsc": {
+    "name": "用两个 NOR 和一个 AND 构成 4 位计数器零检测",
+    "description": "4 位二进制计数器对时钟脉冲计数，零检测器标出十六个计数值中四位全为低的那一个：一个 NOR 查看第 0、1 位，另一个查看第 2、3 位，AND 门合并其输出。ZERO 脉冲持续一个时钟周期，实际设计中可用作终止计数或回绕标志。"
+  },
+  "combinational-logic/majority-voter-2-of-3.bsc": {
+    "name": "由三个 AND 和两个 OR 构成的三取二表决器",
+    "description": "三个冗余传感器报告同一事件，表决器输出跟随多数，因此一个传感器失效会被否决。Y = A·B + B·C + A·C：三个 AND 门查看输入的两两组合，两个 OR 门合并结果。输入遍历全部八种组合，其中恰好四种（两个或三个输入为高）使 Y 为高。"
+  },
+  "combinational-logic/even-parity-generator-xor-tree.bsc": {
+    "name": "用三个 XOR 门为 4 位字产生偶校验位",
+    "description": "校验位让接收方能够发现单个翻转位。XOR 树中的三个 XOR 门把四个数据位按模 2 相加：数据位中 1 的个数为奇数时校验位 P 为高，因此五个位合起来始终含偶数个 1。四个数据输入遍历全部十六个字，指示灯显示 P。"
+  },
+  "combinational-logic/xor-true-complement-selector.bsc": {
+    "name": "原码或反码：XOR 门按命令反相两个计数器位",
+    "description": "XOR 门在另一输入为低时原样输出，为高时反相输出，因此一根 INVERT 线可把整条总线变为其反码（此处画出两位）。这是加法器/减法器和可编程极性输出的第一步。计数器以 10 kHz 计数，INVERT 在运行中途变高。"
+  }
+}

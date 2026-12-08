@@ -1,0 +1,30 @@
+{
+  "charge-pumps/dickson-4-stage.bsc": {
+    "name": "Dickson 电荷泵（4 级）",
+    "description": "两路反相的 100 kHz 时钟（PHI1、PHI2）沿二极管链推动电荷。每级约增加 5 V 再减去一个肖特基压降（0.3 V），因此 5 V 输入变为约 24 V（5 + 4 × 4.7）。观察各节点电压从左到右逐级升高。"
+  },
+  "charge-pumps/diode-inverter-pump.bsc": {
+    "name": "反相电荷泵（负电源）",
+    "description": "10 V 方波驱动 C1。高电平半周 D1 给 C1 充电，低电平半周 C1 将节点 X 拉负，D2 把电荷送入 CO。仅用正电压驱动，CO 即可充电到约 −9.7 V（10 V 减去二极管压降）。"
+  },
+  "charge-pumps/diode-doubler-pump.bsc": {
+    "name": "由逻辑时钟驱动的电荷泵倍压器",
+    "description": "D1 将飞电容 C1 充电到 5 V。时钟变高时 C1 叠在 5 V 电源之上，D2 向 CO 输出约 9.5 V（实测 9.54 V）。输出纹波取决于 1 kΩ 负载和 100 kHz 时钟。"
+  },
+  "charge-pumps/regulated-pump-zener.bsc": {
+    "name": "带齐纳稳压的电荷泵倍压器",
+    "description": "倍压器产生约 9 V，并带有时钟频率的纹波。R1 与 6.2 V 齐纳二极管 D3 将其整形为稳定的 6.2 V 电源。比较 V pump 与 V reg 上的纹波。"
+  },
+  "charge-pumps/chargepump-block-inverter.bsc": {
+    "name": "电荷泵 IC 模块：5 V 转 −5 V",
+    "description": "行为级电荷泵反相器（ICL7660 风格，R_OUT 50 Ω）：输出为 −V_IN 减去 I·R_OUT。改变 RL 可观察输出随负载下降。"
+  },
+  "charge-pumps/voltage-doubler-charge-pump-clock-frequency-output-resistance.bsc": {
+    "name": "100 kHz 与 25 kHz 下的二极管倍压器：电荷泵输出电阻随时钟频率降低",
+    "description": "5 V 电源、两只 1N5819 肖特基二极管和两只 100 nF 电容构成由 5 V 时钟驱动的倍压器。带 1 kΩ 负载时，时钟为 100 kHz 输出稳定在 8.8 V，25 kHz 时只有 6.9 V，因为泵每秒搬运的电荷更少。相对理想 10 V 损失电压对应的输出电阻分别为 140 Ω 和 460 Ω，大致等于 1 / (f × C) 再加上二极管的影响。"
+  },
+  "charge-pumps/dickson-charge-pump-voltage-tripler-antiphase-clocks.bsc": {
+    "name": "三二极管、双反相时钟的 Dickson 电荷泵：5 V 输入，13.9 V 输出",
+    "description": "三只 1N5819 二极管和两只 470 nF 泵电容由 5 V 反相时钟驱动，在电源上叠加两个时钟摆幅。每个泵节点在自己的相位上移动 5 V，二极管把电荷传递到下一节点，因此 5 V 电源带 1 kΩ 负载时输出达到 13.9 V，电流 14 mA，100 kHz 下纹波仅约 0.2 V。"
+  }
+}

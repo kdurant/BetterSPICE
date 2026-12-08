@@ -1,0 +1,98 @@
+{
+  "electromechanical/relay-driver-flyback.bsc": {
+    "name": "带续流二极管的继电器驱动",
+    "description": "Q1 由 0/5 V 逻辑信号（20 ms 通、20 ms 断）切换 5 V 继电器线圈。线圈电流上升约 5 ms 后触点动作：NO 上的绿色 LED 点亮，NC 上的红色 LED 熄灭。关断时 D1 承接线圈电流，集电极只升到约 5.7 V，而不是上千伏的尖峰。删掉 D1 就能看到它的作用。"
+  },
+  "electromechanical/latching-relay-set-reset.bsc": {
+    "name": "磁保持继电器：置位与复位按钮",
+    "description": "双线圈磁保持继电器无需线圈供电即可保持触点位置。按下 SET（SW1）触点切到 NO：绿色 LED 点亮，松开按钮后仍保持，不消耗线圈电源。按下 RESET（SW2）切回 NC（红色 LED）。观察 I set / I reset：只有按住按钮时才有电流。"
+  },
+  "electromechanical/dpdt-motor-reversing.bsc": {
+    "name": "DPDT 继电器实现直流电机换向",
+    "description": "K1 的两个极把电机引线在 +12 V 与地之间对调。每 0.4 s Q1 给线圈通电，电机反向运转：注意电机电流跳到很大的负值（反接制动，反电动势与电源叠加）以及转速过零反向。D1 在关断时钳位线圈。RS + CS 在触点移动期间吸收电机电感电流（删掉它们可看到 170 V 尖峰）。"
+  },
+  "electromechanical/mux-scanner-4051.bsc": {
+    "name": "4051 模拟多路开关扫描八路输入",
+    "description": "1 kHz 时钟驱动的 74HC161 计数器依次改变 4051 8:1 模拟多路开关的选择线 S0–S2。多路开关每次把一个电阻阶梯抽头接到 Z，于是 V Z 沿 8 级阶梯从 4.4 V 走到 0.56 V，每 8 ms 循环一次，就像单片机用一个 ADC 引脚扫描八个传感器。"
+  },
+  "electromechanical/optocoupler-isolated-switch.bsc": {
+    "name": "光耦隔离的 MOSFET 开关",
+    "description": "5 V 逻辑脉冲经 R1（约 11 mA）驱动 PC817 的 LED。12 V 侧的光敏三极管通过发射极电阻 RE 把 MOSFET 栅极拉高，12 V 的 LED 负载导通；两侧除仿真器必需的共地外没有任何连线。注意 V gate 跟随 V in，只有光耦几微秒的延迟。"
+  },
+  "electromechanical/ntc-thermal-shutdown.bsc": {
+    "name": "NTC 过热保护继电器关断",
+    "description": "RT1（10 kΩ NTC，β 3950）与 RB1 对 12 V 分压。V sense 高于 6 V 基准时比较器翻转，对应热敏电阻自身温度达到 49.9 °C（手算：3600 Ω = 10 kΩ · exp(3950 · (1/T − 1/298.15)) 得 323.1 K）。模型的自热（约 10 mW，+5 K）使对应的环境温度 t_amb 为 45 °C。RT1 设为 60 °C，因此比较器输出为低，Q1 和继电器关断，加热负载 RH 断电。把 RT1 的环境温度（t_amb）拖到约 44 °C 以下，继电器会重新吸合（V sense 有 0.2 V 回差：5.9 V）。"
+  },
+  "electromechanical/pptc-short-circuit.bsc": {
+    "name": "可复位 PTC 保险丝在短路时动作",
+    "description": "F1（PPTC，0.5 A 保持、1 A 触发）从 12 V 为 47 Ω 负载供电。2 s 时故障开关 S1 把输出短路：约 42 A 的峰值持续几毫秒（超过 5 A 约 2 ms），直到聚合物加热越过开关点，随后 F1 跳到高阻，只有微小电流维持其温度。4 s 时短路被移除，但和真实聚合物保险丝一样，F1 保持锁定：仅负载电流就足以维持其高温（V load 约 1.2 V）。只有关断电源（5 到 6.5 s）它才冷却复位，负载重新得到 12 V。"
+  },
+  "electromechanical/dip-switch-decoder-138.bsc": {
+    "name": "DIP 开关地址送入 74HC138 译码器",
+    "description": "DIP 开关的 1 到 3 位设定地址 A、B、C（断开时由 R1–R3 下拉）。74HC138 把对应输出拉低，相应 LED 点亮。开关设为 1 + 4 = 地址 5，所以 LED Y5 亮。点击开关即可改变地址。第 4 位开关驱动 G2A，可禁用译码器（所有 LED 熄灭）。"
+  },
+  "electromechanical/ssr-zero-cross-lamp.bsc": {
+    "name": "过零固态继电器切换市电灯泡",
+    "description": "5 V 逻辑信号在 9 ms 经 R1 驱动 SSR 输入 LED，此时处于 230 V 半周的下降沿（+100 V，峰值在 5 ms），但过零型 SSR 要等到下一个过零点（10 ms）才让双向可控硅导通，因此 60 W 灯泡启动时没有开关电流尖峰。冷态灯丝在最初几个周期仍会吸取数倍于工作电流的浪涌。50 ms 时输入变低，双向可控硅在下一个电流零点关断。"
+  },
+  "electromechanical/rotary-encoder-direction.bsc": {
+    "name": "带方向触发器的旋转编码器",
+    "description": "编码器以 60 rpm 连续旋转（参数 rpm），其 A、B 触点与公共脚相隔 90° 开合。RA/RB 把它们上拉到 5 V。D 触发器在 B 的每个上升沿采样 A：顺时针时 A 超前，DIR 保持高。把 rpm 设为 −60 反向旋转，DIR 变低。对 B 的边沿计数即得位置。"
+  },
+  "electromechanical/relay-self-hold-start-stop.bsc": {
+    "name": "继电器自保持电路（启动/停止）",
+    "description": "经典的电机启动器电路：短暂的 START 脉冲经二极管使继电器吸合，其自身触点随后经常闭 STOP 按钮从电源为线圈供电，因此松开 START 后仍保持。断开 STOP（电源短暂跌到 0）即释放，并保持断开直到再次按下 START。"
+  },
+  "electromechanical/two-relay-interlock.bsc": {
+    "name": "双继电器电气互锁（正转/反转）",
+    "description": "正转与反转接触器绝不能同时通电，否则电源会经电机换向触点短路。每个线圈都经过另一个继电器的常闭触点供电，因此 K1（正转）吸合后，在 FWD 释放前按 REV 无效。FWD 释放后 K2 接管。FWD 在 5 到 40 ms 保持，REV 在 20 到 70 ms 保持。"
+  },
+  "electromechanical/relay-timer-555-monostable.bsc": {
+    "name": "555 单稳态定时继电器",
+    "description": "555 工作在单稳态，把 1 ms 的低电平有效触发脉冲变成 30 ms 的输出脉冲（1.1 × 27 kΩ × 1 µF），使继电器保持吸合。继电器触点恰好在这段时间内接通灯泡。线圈两端的二极管吸收关断尖峰。同样的电路配更大的电容即可做成分钟级定时器。"
+  },
+  "electromechanical/relay-buzzer-self-interrupting.bsc": {
+    "name": "继电器蜂鸣器（自断续线圈）",
+    "description": "线圈电流流过继电器自身的常闭触点：继电器吸合时触点断开、切断电流，衔铁落回、触点又闭合，如此循环：这是一个机电振荡器，周期等于继电器的吸合时间加释放时间（本模型 5 ms + 3 ms，约 120 Hz）。最早的电动门铃就是这样响的。"
+  },
+  "electromechanical/relay-logic-gates-and-or-not.bsc": {
+    "name": "继电器逻辑：与、或、非",
+    "description": "在晶体管之前，逻辑是用继电器搭的。串联触点只在两个继电器都吸合时才通流（AND），并联触点任一个吸合即通（OR），常闭触点实现反相（NOT）。输入 A、B 为 12 V 电平，依次遍历四种组合，灯泡显示三种结果。"
+  },
+  "electromechanical/high-side-pmos-load-switch.bsc": {
+    "name": "逻辑电平控制的高边 P 沟道负载开关",
+    "description": "要切换 12 V 负载的正端，P-MOS 由电阻上拉到电源而关断，把栅极拉低则导通。小 NPN 让 3.3 V 逻辑信号完成这个动作：EN 为高使 NPN 饱和，栅极降到接近地，P-MOS 把 12 V 轨接到负载。3.3 V 信号不能直接驱动 P-MOS 栅极，因为关断时栅极处于 12 V。"
+  },
+  "electromechanical/low-side-nmos-load-switch.bsc": {
+    "name": "带续流二极管的低边 N 沟道负载开关",
+    "description": "逻辑电平 NMOS 切换 12 V 继电器线圈的地端：3.3 V 使能信号经 100 Ω 驱动栅极，100 kΩ 电阻在驱动器关断时保持栅极为低，线圈两端的二极管吸收 MOSFET 关断时的感性尖峰。导通时漏极降到几毫伏。"
+  },
+  "electromechanical/uln2003-relay-bank.bsc": {
+    "name": "ULN2003 达林顿阵列驱动继电器组",
+    "description": "ULN2003 有七路开集达林顿输出，内置续流二极管（COM 脚接继电器电源），因此七个逻辑信号可直接切换七个 12 V 继电器。本例画出三个继电器，由三个不同频率的方波驱动。每个继电器吸合时对应的灯点亮。"
+  },
+  "electromechanical/relay-release-time-diode-versus-diode-zener.bsc": {
+    "name": "继电器线圈钳位：普通续流二极管释放慢，串齐纳或电阻则释放快",
+    "description": "三只相同的 12 V 继电器由同一个 MOSFET 栅极切换。线圈两端的续流二极管是教科书式保护，但它让线圈电流持续流动，触点要几毫秒才断开。二极管串电阻或串齐纳则让漏极升到 37 V（齐纳）或 43 V（电阻），电流在极短时间内下降。释放时间从栅极边沿量到触点断开。"
+  },
+  "electromechanical/cable-voltage-drop-wireseg.bsc": {
+    "name": "10 m 电缆供 12 V 灯泡负载的压降",
+    "description": "12 V 电源经往返各 10 m 的 0.5 mm² 铜线为 24 Ω 负载（0.5 A）供电，线路用 wire 元件建模：R = rho L / A 在 20 °C 附近每根线为 0.34 Ω，往返共 0.69 Ω，0.49 A 的负载电流造成 0.34 V 压降：负载只得到 11.66 V，比电源低 2.8 %。两端的螺钉端子以及电源、负载和回流上的测试点指示了该在哪里测量。"
+  },
+  "electromechanical/solenoid-low-side-switch-flyback.bsc": {
+    "name": "低边 MOSFET 加续流二极管驱动牵引电磁铁",
+    "description": "12 V 牵引电磁铁（线圈 24 Ω）由 5 V 逻辑驱动的 N 沟道 MOSFET 接到地。电流在第一毫秒内快速升到 0.35 A，随后因衔铁进入使线圈电感增大而上升变慢，最终稳定在 0.5 A。栅极关断时，线圈两端的续流二极管承接电流，把漏极钳在高于电源约一个二极管压降处。"
+  },
+  "electromechanical/solenoid-valve-peak-and-hold.bsc": {
+    "name": "用与门和或门实现峰值保持驱动的阀用电磁铁",
+    "description": "阀用电磁铁只需在吸合瞬间施加全电压。之后用一部分电流即可保持，其余都变成热。控制信号经过一个与门，后面跟一个或门：前 30 ms 或门放行峰值定时器的持续高电平，之后放行 1 kHz、40 % 占空比的 PWM 波。线圈电流在吸合时为 0.5 A，保持期间平均约 0.18 A，略高于线圈 0.15 A 的释放电流。"
+  },
+  "electromechanical/latching-relay-single-coil-driven-by-h-bridge.bsc": {
+    "name": "H 桥驱动单线圈磁保持继电器的置位与复位",
+    "description": "单线圈磁保持继电器需要一个极性的脉冲置位、相反极性的脉冲复位，保持位置时完全不需要电流。5 V 的 H 桥驱动器两者都能提供：IN2 为高 20 ms 使线圈一端通电，常开触点上的 12 V 灯泡点亮；IN1 为高 20 ms 反向驱动，常闭触点上的灯泡接管。脉冲之间线圈不通电。"
+  },
+  "electromechanical/mcu-toggle-latching-relay-with-contact-feedback.bsc": {
+    "name": "按键切换双线圈磁保持继电器并回读自身触点",
+    "description": "磁保持继电器无需供电即可保持位置，因此单片机唤醒后并不知道负载是否开着。这里继电器的第二个极在 FB 引脚上报告位置。每次按键，程序先读 FB，再经 ULN2003 驱动：若继电器处于复位则给置位线圈 25 ms 脉冲，若处于置位则给复位线圈脉冲。灯泡跟随按键，按一次开、再按一次关。"
+  }
+}

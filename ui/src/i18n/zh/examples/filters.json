@@ -1,0 +1,194 @@
+{
+  "filters/rc-low-pass.bsc": {
+    "name": "RC 低通，1.6 kHz",
+    "description": "R1 = 1 kΩ、C1 = 100 nF，fc = 1/(2πRC) ≈ 1.6 kHz。输入混合 200 Hz 与 20 kHz。输出保留慢速正弦，抑制大部分快速分量。"
+  },
+  "filters/rc-high-pass.bsc": {
+    "name": "RC 高通，160 Hz",
+    "description": "C1 = 1 µF、R1 = 1 kΩ 通过 fc ≈ 160 Hz 以上频率。200 Hz 方波输出为按 τ = 1 ms 衰减的尖峰：直流电平被阻断。"
+  },
+  "filters/rlc-band-pass.bsc": {
+    "name": "无源 RLC 带通，10 kHz",
+    "description": "串联 L1 与 C1 在 10 kHz 谐振，将该频率送至 R1。1 kHz 与 100 kHz 分量被衰减。Q = √(L/C)/R ≈ 1。"
+  },
+  "filters/sallen-key-low-pass.bsc": {
+    "name": "Sallen-Key 低通，1 kHz 巴特沃斯",
+    "description": "单位增益 Sallen-Key：R1 = R2 = 11.3 kΩ、C1 = 20 nF、C2 = 10 nF 构成 1 kHz 二阶巴特沃斯（−40 dB/decade）。300 Hz 信号上的 10 kHz 干扰下降约 100 倍。"
+  },
+  "filters/mfb-band-pass.bsc": {
+    "name": "多重反馈带通，1 kHz，Q = 5",
+    "description": "输入 1 kHz 方波，输出干净 1 kHz 正弦：MFB 带通（f0 = 1 kHz，Q = 5，增益 2）只保留基波。R1 39 kΩ、R2 1.65 kΩ、R3 160 kΩ、C1 = C2 = 10 nF。"
+  },
+  "filters/twin-t-notch.bsc": {
+    "name": "双 T 陷波，50 Hz 工频抑制",
+    "description": "双 T 网络（R = 10 kΩ，C = 318 nF）抵消 50 Hz：观察 V in 上的工频干扰在 V out 消失，而 1 kHz 音调通过。U1 缓冲陷波器，避免负载使其失谐。"
+  },
+  "filters/active-high-pass.bsc": {
+    "name": "Sallen-Key 高通，100 Hz",
+    "description": "单位增益 Sallen-Key 高通（C1 = C2 = 100 nF，R1 = 11.3 kΩ，R2 = 22.5 kΩ，100 Hz 巴特沃斯）去除 1 kHz 信号下的 10 Hz 漂移。"
+  },
+  "filters/rl-low-pass.bsc": {
+    "name": "RL 低通，10 kHz",
+    "description": "L1 串联、R1 跨接输出：fc = R/(2πL) = 10 kHz。1 kHz 信号上的 100 kHz 杂波降至十分之一，信号通过。电感电流保持平滑。"
+  },
+  "filters/rl-high-pass.bsc": {
+    "name": "RL 高通，10 kHz",
+    "description": "R1 串联、L1 接地：fc = R/(2πL) = 10 kHz。电感将 1 kHz 分量短路到地，放行 100 kHz 分量。"
+  },
+  "filters/rc-ladder-3rd-order.bsc": {
+    "name": "三级 RC 梯形低通",
+    "description": "三级级联 RC（1 kΩ / 100 nF）约以 −60 dB/decade 滚降。200 Hz 音调略有损耗通过，20 kHz 几乎消失。可与单级 RC 低通比较。"
+  },
+  "filters/lc-butterworth-low-pass-3.bsc": {
+    "name": "LC 巴特沃斯低通，3 阶，1 MHz",
+    "description": "双端接 50 Ω π 型滤波器：C1 = C3 = 3.18 nF，L2 = 15.9 µH（g = 1, 2, 1）。到 1 MHz 平坦（匹配分压器中点 −6 dB），之后 −60 dB/decade。500 kHz 通过，5 MHz 被抑制。"
+  },
+  "filters/lc-chebyshev-low-pass-5.bsc": {
+    "name": "LC 切比雪夫低通，5 阶，0.5 dB 纹波",
+    "description": "50 Ω 之间的五阶 0.5 dB 切比雪夫，1 MHz 纹波边缘（C = 5.43 / 8.09 / 5.43 nF，L = 9.79 µH 两个）。比同阶巴特沃斯更陡，代价是通带纹波。"
+  },
+  "filters/lc-high-pass-3.bsc": {
+    "name": "LC 高通，3 阶，1 MHz",
+    "description": "巴特沃斯低通的对偶：50 Ω 之间的并联电感（7.96 µH）与串联电容（1.59 nF）。100 kHz 被阻挡，5 MHz 通过。"
+  },
+  "filters/lc-double-tuned-band-pass.bsc": {
+    "name": "双调谐带通，1 MHz",
+    "description": "两个并联 LC 回路（10 µH / 2.53 nF，f0 = 1 MHz）经 100 pF 电容耦合，类似中频级。耦合决定带宽。1 MHz 载波通过，300 kHz 与 3 MHz 被抑制。"
+  },
+  "filters/lc-wave-trap.bsc": {
+    "name": "串联 LC 陷波器，1 MHz 陷波",
+    "description": "串联 LC 支路（L1 = 10 µH，C1 = 2.53 nF）谐振时相当于短路，经 R1 将 1 MHz 干扰泄放到地，而 100 kHz 通过。修改 C1 可使陷波器失谐。"
+  },
+  "filters/sallen-key-bessel-low-pass.bsc": {
+    "name": "Sallen-Key 贝塞尔低通，1 kHz",
+    "description": "二阶单位增益 Sallen-Key 调为贝塞尔响应（Q = 0.577，1 kHz 处 −3 dB）：R = 10 kΩ，Kc1 = 14.4 nF，Kc2 = 10.8 nF。以滚降陡度换取最平坦群延迟：方波通过时几乎无过冲。"
+  },
+  "filters/sallen-key-chebyshev-low-pass.bsc": {
+    "name": "Sallen-Key 切比雪夫低通，1 dB 纹波",
+    "description": "二阶切比雪夫（1 dB 纹波，f0 = 1.05 kHz，Q = 0.957），电阻均为 10 kΩ。转折比巴特沃斯更锐利，约有 1 dB 纹波，方波上可见过冲。"
+  },
+  "filters/sallen-key-butterworth-4th-order.bsc": {
+    "name": "巴特沃斯低通，4 阶（两级 Sallen-Key）",
+    "description": "两级级联单位增益 Sallen-Key（Q = 0.541 与 1.307）构成 1 kHz 四阶巴特沃斯：−80 dB/decade。300 Hz 通过，10 kHz 下降约 80 dB。"
+  },
+  "filters/sallen-key-high-pass.bsc": {
+    "name": "Sallen-Key 高通，1 kHz 巴特沃斯",
+    "description": "低通的对偶：C1 = C2 = 10 nF，R1 = 11.25 kΩ（反馈）、R2 = 22.5 kΩ（接地）在 1 kHz 给出 Q = 0.707。100 Hz 干扰被去除，5 kHz 音调原样通过。"
+  },
+  "filters/mfb-low-pass.bsc": {
+    "name": "多重反馈低通，1 kHz 巴特沃斯",
+    "description": "反相 MFB（Rauch）单位增益低通：R1 = R2 = R3 = 10 kΩ，C2 = 33.8 nF（接地），C1 = 7.5 nF（反馈）（Q = 0.707）。输出为反相滤波后的输入。与 Sallen-Key 元件数相同，但对运放特性不敏感。"
+  },
+  "filters/state-variable-filter.bsc": {
+    "name": "状态变量滤波器：同时输出高通、带通和低通",
+    "description": "三个运放（求和器 + 两个积分器，R = 15.9 kΩ，C = 10 nF）在 f0 = 1 kHz 同时给出高通、带通和低通输出。分压器 Ra/Rb 设定 Q = 1/(3β) = 10。谐振频率上的 1 kHz 正弦会在几个周期内建立（带通与低通输出增益 Q = 10）。"
+  },
+  "filters/tow-thomas-biquad.bsc": {
+    "name": "Tow-Thomas 双二阶带通，Q = 10",
+    "description": "有损积分器、积分器和反相器构成环路（R = 15.9 kΩ，C = 10 nF，Rq = 159 kΩ）：f0 = 1 kHz，Q = Rq/R = 10。用 1 kHz 正弦激励，带通输出约经 Q 个周期建立。低通节点滞后 90°。"
+  },
+  "filters/all-pass-first-order.bsc": {
+    "name": "一阶全通移相器",
+    "description": "R1 = R2，R = 10 kΩ 时 C1 = 16 nF：各频率增益均为 1，相位从 0° 降至 −180°，在 1/(2πRC) = 1 kHz 处为 −90°。V out 滞后 V in 四分之一周期。改变 R3（电位器）可滑动相位。"
+  },
+  "filters/speaker-crossover-2nd-order.bsc": {
+    "name": "两分频音箱分频器，2 kHz",
+    "description": "8 Ω 单元的无源二阶巴特沃斯分频：低音 L = 0.90 mH + C = 7.03 µF，高音 C = 7.03 µF + L = 0.90 mH（同样一对：两段 Q = R/(ω0 L) = 0.707）。500 Hz 与 8 kHz 音调送往对应单元。低音单元得到低频，高音单元得到高频。"
+  },
+  "filters/lc-pi-filter-supply-ripple.bsc": {
+    "name": "12 V 电源上的 CLC π 型滤波器",
+    "description": "C1 = 100 µF、L1 = 100 µH 与 C2 = 100 µF 净化一条 12 V 电源，其 0.3 Ω 源电阻 RS 后带有 1 V、20 kHz 开关纹波（谐振约 1.6 kHz，远低于纹波）。RD（4 Ω 跨接 L1）阻尼电感：1.6 kHz 峰值由无 RD 时的 6.1 dB 降为 3.1 dB（早前版本的 100 Ω RD 毫无作用：L1 / C2 谐振的 Q = RD / sqrt(L/C) = 100），而纹波仍下降约 40 dB（估算：20 kHz 时 L1 || RD 约 4 Ω，对 C2 及其 ESR 的 0.13 Ω，前面还有 C1 与 RS）。"
+  },
+  "filters/scope-probe-compensation.bsc": {
+    "name": "示波器探头 10× 补偿：过补偿、欠补偿与正确补偿",
+    "description": "10× 探头是 9 MΩ / 1 MΩ 分压器。示波器输入增加约 120 pF。仅当 R1·C1 = R2·C2（C1 = 13.3 pF）时方波无失真到达：5 pF 使边沿变圆（欠补偿），30 pF 产生尖峰（过补偿）。"
+  },
+  "filters/switched-capacitor-resistor.bsc": {
+    "name": "开关电容“电阻”低通",
+    "description": "两个开关（非重叠时钟相位驱动）在 IN 与积分电容之间搬运 C1 = 10 nF，等效为 R = 1/(fclk·C1) = 10 kΩ（10 kHz 时）。C2 = 100 nF 时转折为 1/(2πRC2) ≈ 160 Hz，改变时钟即可移动。"
+  },
+  "filters/active-twin-t-notch-60hz.bsc": {
+    "name": "有源双 T 陷波器，60 Hz，Q 可调",
+    "description": "双 T 网络（R = 2.65 kΩ，C = 1 µF，含 2C 与 R/2 支路）在 60 Hz 陷波。将两个并联支路（2C 与 R/2）从接地改接到缓冲输出的 k = 0.9 比例处，Q 从 0.25 提高到 1/(4(1 − k)) = 2.5（2.5 时：49 与 73 Hz 处 −3 dB），使陷波变窄。10 Ω / 90 Ω 分压器阻值很低，只为每条支路增加 9 Ω。RC = 1291 Ω 是为此微调的 R/2。若像早前版本那样只接回 R/2 支路，Q 仅 0.45。1 kHz 信号上的 60 Hz 干扰被去除，信号无失真通过。"
+  },
+  "filters/mfb-high-pass.bsc": {
+    "name": "多重反馈高通，1 kHz 巴特沃斯",
+    "description": "反相二阶高通（Deliyannis）：三个 10 nF 电容（增益 −C1/C2 = −1），R2 = 7.5 kΩ 接地，R1 = 33.8 kΩ 在反馈中，给出 f0 = 1 kHz，Q = 0.707。3 kHz 信号上的 100 Hz 干扰衰减约 40 dB。输出反相。"
+  },
+  "filters/chebyshev-3rd-order-active-low-pass.bsc": {
+    "name": "有源 3 阶切比雪夫低通，0.5 dB 纹波，1 kHz",
+    "description": "单位增益 Sallen-Key 级（f0 = 1.07 kHz，Q = 1.71）后接 626 Hz 无源 RC 极点，实现 1 kHz 纹波边缘的三阶 0.5 dB 切比雪夫响应：比同阶巴特沃斯更陡，有小的通带纹波，方波上可见过冲。"
+  },
+  "filters/lc-rejector-trap.bsc": {
+    "name": "信号通路中的并联 LC 抑制器（陷波器）",
+    "description": "信号路径中串联的并联 LC 回路（10 µH，2.53 nF）在其 1 MHz 谐振处呈高阻，其他频率呈低阻，因此 1 MHz 干扰被阻挡，100 kHz 信号通过。它是串联陷波器的对偶，后者将干扰旁路到地。"
+  },
+  "filters/wien-network-frequency-response.bsc": {
+    "name": "维恩网络：峰值增益 1/3、相移为零的带通",
+    "description": "串联 R-C 驱动并联 R-C（R = 10 kΩ，C = 16 nF），是维恩电桥振荡器的选频半部：在 f = 1/(2πRC) = 1 kHz 处增益恰为 1/3、相移为零，两侧均下降。三个音调可验证：100 Hz 与 10 kHz 比 1 kHz 衰减得多。"
+  },
+  "filters/fm-de-emphasis-network.bsc": {
+    "name": "FM 去加重网络（75 µs 时间常数）",
+    "description": "τ = 75 µs 的 RC 低通（75 kΩ 与 1 nF）转折在 2.1 kHz，衰减 FM 广播中预加重的高频。1 kHz、5 kHz、15 kHz 音调分别衰减约 1、8、17 dB。"
+  },
+  "filters/emi-common-mode-choke-curve.bsc": {
+    "name": "Bourns SRF4530A-220Y 共模扼流圈下的共模噪声（曲线取自数据手册）",
+    "description": "1 V 共模噪声源（50 Ω 源阻抗）驱动两条支路，共享 4.7 nF 共模电容与 25 Ω 负载（两个 50 Ω LISN 输入并联）：一条经过 L1，另一条不接扼流圈。L1 为 Bourns SRF4530A-220Y（22 µH，CANbus 共模片式扼流圈），依据其典型阻抗图（数据手册 2024 版）的共模与差模曲线建模：20 与 21 个点，1 MHz 至 1 GHz，从图上读取，因此近似（频率误差几个百分点，阻抗 5 至 10%，且图本身为典型曲线）。最低两行共模数据（10 kHz、100 kHz）并非取自图中，而是按额定 22 µH 计算（2 · 2π f · L），因为图从 1 MHz 开始。数据手册未说明阻抗测量方式：zcm 按读数输入（单绕组，两端同向驱动），zdm 取读数的两倍。DCR 0.36 Ω 为额定最大值的 0.6。L1 以拟合表格的无源 RLC 网络运行（对输入的共模点 rms 误差 0.7 dB），因此衰减（AC 分析：滤波后 V out 与未滤波 V out 之比）跟随真实曲线，谐振约 56 MHz，而非理想电感。"
+  },
+  "filters/sallen-key-low-pass-gbw-ruins-stopband.bsc": {
+    "name": "Sallen-Key 低通：运放带宽不足会毁掉阻带",
+    "description": "由同一组电阻电容搭建的两个 100 kHz、Q = 2 的 Sallen-Key 低通。使用 100 MHz 增益带宽运放时响应符合设计：转折处 14 dB，1 MHz 处下降 32 dB。使用 500 kHz 运放（为转折频率的五倍）时增益在 100 kHz 已下降：峰值仅 4 dB，响应偏离设计，几 MHz 以上阻带差 7 dB。运放带宽应为滤波器转折频率的 50 至 100 倍。"
+  },
+  "filters/cascaded-rc-filters-loading-between-stages.bsc": {
+    "name": "两级 RC 级联：后级加载前级使转折频率下移",
+    "description": "两个相同的 RC 低通级（1 k 与 100 nF，每级转折 1.59 kHz）直接相连，再在两者之间插入理想缓冲。第二级加载第一级，因此直接级联不是两个一阶响应的乘积：其 3 dB 转折在 594 Hz，而缓冲级联为 1022 Hz。1.59 kHz 处直接级联低 3.5 dB，远高于两个转折时两者相差在 0.5 dB 内。"
+  },
+  "filters/sallen-key-poles-zeros.bsc": {
+    "name": "Sallen-Key 低通的极点与零点",
+    "description": "1 kHz 巴特沃斯 Sallen-Key（R1 = R2 = 11.3 kΩ，C1 = 20 nF，C2 = 10 nF）的极点零点：995 Hz 处一对 Q = 0.708 的复极点，运放自身 993 kHz 极点，以及约 61 kHz 的三个零点。这些零点使衰减在 63 kHz 附近止于约 −69 dB，并在 10 MHz 回升到 −47 dB：高频时 C1 将输入直接耦合到输出，运放已无法控制。"
+  },
+  "filters/ferrite-feedthrough-supply-filter-sweep.bsc": {
+    "name": "磁珠加穿心电容的电源滤波器，1 MHz 至 1 GHz",
+    "description": "600 Ω（100 MHz）磁珠串联，加 100 nF 三端穿心电容接地，为带噪 50 Ω 源和 50 Ω 负载构成低通。10 kHz 至 1 GHz 的 AC 扫描显示：低频 6 dB（两个 50 Ω 电阻分压），约 60 kHz 处电容接管形成转折，输出在 1 MHz 为 30 dB、100 MHz 为 90 dB。"
+  },
+  "filters/pot-dual-sallen-key-tunable-low-pass.bsc": {
+    "name": "用双联电位器作两个电阻的可调 Sallen-Key 低通",
+    "description": "二阶 Sallen-Key 低通需要两个相等电阻。这里用双联电位器的两个联（作为 20 kΩ × 位置的压控电阻）充当这两个电阻，因此一根轴即可移动截止频率并保持滤波器形状。20 nF 与 10 nF 的电容比 2 给出巴特沃斯响应（Q = 0.707）。中间位置各 10 kΩ 时截止 1.1 kHz，四分之一位置为 2.2 kHz。"
+  },
+  "filters/ceramic-resonator-455khz-if-filter-sweep.bsc": {
+    "name": "455 kHz 陶瓷滤波器：谐振器在两电阻之间通过窄带",
+    "description": "两个电阻之间串联的陶瓷谐振器通过其串联谐振频率的信号并阻挡其他频率，AM 收音机的 455 kHz 中频滤波器即如此工作。V1 与 R1（1 kΩ）驱动谐振器 X1（455 kHz，30 Ω 动态电阻），R2（1 kΩ）为负载。谐振时损耗仅为分压，−6 dB；偏离时谐振器阻挡信号。AC 扫描显示 455.5 kHz 处峰值 −6.2 dB，−3 dB 带宽 4.2 kHz，峰值以上 20 kHz 处抑制 35 dB。"
+  },
+  "filters/gyrator-simulated-10-henry-inductor-hum-band-pass.bsc": {
+    "name": "由两个跨导源构成的回转器在 159 Hz 带通中模拟 10 H 电感",
+    "description": "两个 0.1 mS 的电压控制电流源背靠背连接并接 100 nF 电容，等效为 10 H 电感（L = C / gm²），这是几立方厘米的真实线圈无法达到的。该电感与 100 nF 电容及 100 kΩ 馈电电阻并联，构成 159.2 Hz 并联谐振带通，Q = 10，通带 16 Hz 宽。谐振处 1 V 音调通过，偏离一个八度的音调下降 23.5 dB。"
+  },
+  "filters/bessel-vs-butterworth-4th-order-low-pass-step-overshoot.bsc": {
+    "name": "1 kHz 四阶贝塞尔与巴特沃斯低通：过冲与平坦响应的取舍",
+    "description": "两个具有相同 1 kHz 转折的四阶 Sallen-Key 低通，输入相同 100 Hz 方波。巴特沃斯通带更平坦、转折更锐利，但阶跃过冲 11%。贝塞尔牺牲一些锐度，过冲小于 1%，因为其延迟几乎恒定。"
+  },
+  "filters/chebyshev-0-5db-4th-order-low-pass-passband-ripple.bsc": {
+    "name": "1 kHz 切比雪夫 0.5 dB 四阶低通：以 0.5 dB 通带纹波换取更陡的裙边",
+    "description": "两级 TL072 上的 Sallen-Key 构成四阶切比雪夫低通，通带内至 1 kHz 增益波动约 0.5 dB。作为交换，阻带下降比同阶巴特沃斯快得多：2 kHz 处下降 30 dB，而巴特沃斯为 24 dB。"
+  },
+  "filters/butterworth-3rd-order-high-pass-80hz-rumble-filter.bsc": {
+    "name": "80 Hz 巴特沃斯 3 阶高通：话筒与唱机的隆隆声滤波器",
+    "description": "缓冲一阶 RC 高通后接 Q = 1 的单位增益 Sallen-Key 高通，构成转折 80 Hz 的三阶巴特沃斯响应。50 Hz 工频下降 12 dB，20 Hz 隆隆声下降 36 dB，300 Hz 以上原样通过。"
+  },
+  "filters/voice-band-pass-300hz-3-4khz-telephone-filter.bsc": {
+    "name": "300 Hz 至 3.4 kHz 语音带通：高通与低通级联",
+    "description": "300 Hz 二阶巴特沃斯 Sallen-Key 高通后接 3.4 kHz 二阶低通，构成经典电话语音频带。频带中部增益 0 dB，两个转折处下降 3 dB，150 Hz 与 7 kHz 处下降 12 dB。可用于语音编解码器或电台音频级之前。"
+  },
+  "filters/butterworth-6th-order-anti-alias-filter-10ksps.bsc": {
+    "name": "用于 10 kS/s 转换器的 2 kHz 六阶巴特沃斯抗混叠滤波器",
+    "description": "三级 Sallen-Key（Q = 0.52、0.71、1.93）构成转折 2 kHz 的六阶巴特沃斯低通。10 kS/s 采样的转换器会把 5 kHz 以上折叠回带内，因此滤波器在该处必须充分衰减：5 kHz 处约下降 48 dB，而 1 kHz 信号几乎无损耗通过。"
+  },
+  "filters/lc-butterworth-5th-order-low-pass-50-ohm-10mhz.bsc": {
+    "name": "50 Ω 系统用 10 MHz 转折 LC 巴特沃斯 5 阶低通",
+    "description": "由 200 pF、1.3 µH、620 pF、1.3 µH、200 pF 组成的双端接梯形网络，为 50 Ω 发射机输出构成 10 MHz 五阶巴特沃斯低通。由于两个 50 Ω 端接，直流处衰减 6 dB，带内平坦。10 MHz 处再降 3 dB，二次谐波 20 MHz 处比通带低 30 dB。"
+  },
+  "filters/rc-phase-shift-network-three-section-180-degrees-at-650hz.bsc": {
+    "name": "三级 RC 移相网络：650 Hz 处 180° 相移、29 dB 损耗",
+    "description": "三级 10 nF、10 kΩ 高通 RC 级联，每级贡献 90° 相位超前。三者在 f = 1 / (2π √6 R C) = 650 Hz 处恰好达到 180°，此时带载网络衰减信号 29 倍。增益大于 29 的放大器闭环即可构成经典移相振荡器。"
+  }
+}

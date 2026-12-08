@@ -2,6 +2,8 @@
 import { render } from 'preact';
 import '@/styles/tokens.css';
 import '@fonts';
+// the Chinese layer (View > Language is not in the viewer; ?lang=zh, VITE_BSPICE_LANG or the saved choice)
+import '@/i18n';
 import { ViewerApp } from './ViewerApp';
 import { loaded } from './load';
 import * as C from '@/state/circuit';

@@ -8,6 +8,7 @@ import { showToast, closeDialog, docSaved } from '@/state/ui';
 import * as D from '@/agent/desktop';
 import { IS_WEB_APP } from '@/web/mode';
 import { MSG_VENDOR_MISSING } from '@/web/vendorModels';
+import { localizeExampleEntry, localizeExampleDoc, categoryLabel } from '@/i18n/examples';
 
 export interface ExampleEntry { path: string; name: string; category: string; description: string; thumb?: string; tags?: string[]; /** web build: the circuit names a vendor model that the web app does not ship */ needsVendor?: boolean }
 
@@ -23,7 +24,9 @@ function norm(r: Record<string, unknown>): ExampleEntry {
   return { path, name: s(r.name ?? r.title) || path, category: s(r.category) || 'Other', description: s(r.description ?? r.summary), thumb: s(r.thumb) || undefined, needsVendor: r.needsVendor === true || undefined, tags: Array.isArray(r.tags) ? r.tags.filter((t): t is string => typeof t === 'string') : undefined };
 }
 
-export const examples = signal<ExampleEntry[]>((sample.examples as Record<string, unknown>[]).map(norm));
+const rawExamples = signal<ExampleEntry[]>((sample.examples as Record<string, unknown>[]).map(norm));
+/** The Examples browser rows as shown: Chinese names/descriptions when the language is Chinese. */
+export const examples = computed<ExampleEntry[]>(() => rawExamples.value.map(localizeExampleEntry));
 export const examplesSource = signal<'sample' | 'repo'>('sample');
 /** Preferred category order from the index (counts are always computed from the entries). */
 const order = signal<string[]>(sample.categories.map(c => c.name));
@@ -32,7 +35,7 @@ export const categories = computed(() => {
   const counts = new Map<string, number>();
   for (const e of examples.value) counts.set(e.category, (counts.get(e.category) ?? 0) + 1);
   const names = [...order.value.filter(n => counts.has(n)), ...[...counts.keys()].filter(n => !order.value.includes(n))];
-  return names.map(name => ({ name, count: counts.get(name) ?? 0 }));
+  return names.map(name => ({ name, label: categoryLabel(name), count: counts.get(name) ?? 0 }));
 });
 
 let loaded = false;
@@ -41,7 +44,7 @@ export async function loadExamples() {
   if (D.isDesktop()) {
     try {
       const list = await D.listExamples();
-      if (list.length) { examples.value = list.map(x => ({ path: x.path, name: x.name, category: x.category || 'Other', description: x.description })); examplesSource.value = 'repo'; return; }
+      if (list.length) { rawExamples.value = list.map(x => ({ path: x.path, name: x.name, category: x.category || 'Other', description: x.description })); examplesSource.value = 'repo'; return; }
     } catch { /* fall back to the bundled index */ }
   }
   const key = Object.keys(indexFiles)[0];
@@ -50,7 +53,7 @@ export async function loadExamples() {
     const raw = (await indexFiles[key]()) as RawIndex;
     const list = Array.isArray(raw) ? raw : raw.examples ?? [];
     if (list.length) {
-      examples.value = (list as Record<string, unknown>[]).map(norm);
+      rawExamples.value = (list as Record<string, unknown>[]).map(norm);
       examplesSource.value = 'repo';
       if (!Array.isArray(raw) && Array.isArray(raw.categories))
         order.value = (raw.categories as unknown[]).map(c => (typeof c === 'string' ? c : String((c as { name?: string }).name ?? '')));
@@ -75,6 +78,8 @@ export async function openExample(e: ExampleEntry, replace: boolean) {
   if (!d) {
     if (examplesSource.value === 'repo') { showToast(`Could not load ${e.path}`); return; }
     d = { ...(structuredClone(sampleCircuit) as unknown as Doc), name: e.name, category: e.category, description: e.description };
+  } else {
+    d = await localizeExampleDoc(e.path, d);
   }
   // Shift+Enter replaces the open circuit, but never one with unsaved changes: replacing clears its undo history
   const keep = replace && !docSaved.peek();

@@ -1,0 +1,118 @@
+{
+  "power-and-drives/h-bridge-motor.bsc": {
+    "name": "分立 H 桥驱动直流电机正反转",
+    "description": "M1 + M4 使电机正转 10 ms，随后 M3 + M2 使其反转，中间有 0.2 ms 死区。观察电机电流反向，以及每个死区期间电流经体二极管回馈到电源。"
+  },
+  "power-and-drives/totem-pole-gate-driver.bsc": {
+    "name": "图腾柱栅极驱动与电阻驱动对比",
+    "description": "两个 MOSFET 都经 1 kΩ 接收相同的 0/12 V、20 kHz 信号。M1 的栅极直接经电阻充电（1 kΩ × 1.5 nF 给出 1.5 µs 时间常数），其漏极约 1 µs 下降。M2 由 Q1/Q2 射极跟随器（TIP31 / TIP32 类：2N3904 / 2N3906 额定 200 mA）提供 0.3 A 栅极电流，漏极约 0.1 µs 下降。"
+  },
+  "power-and-drives/inductive-load-flyback.bsc": {
+    "name": "继电器线圈：续流二极管与二极管 + 稳压管对比",
+    "description": "两个 100 mH 继电器线圈同时关断。仅用 D1 把线圈 1 钳在约 12.9 V，但电流衰减很慢（τ = L/R = 1 ms）。在线圈 2 上增加 24 V 稳压管 D3 后，漏极可升到约 37 V，电流消失速度快约三倍，继电器释放更早。"
+  },
+  "power-and-drives/electronic-load.bsc": {
+    "name": "运放电子负载（恒流沉）",
+    "description": "U1 驱动 M1，直到 RS 上的电压等于设定电压，因此无论源电压如何，I = V_SET / RS。V_SET 在 0.2 V 与 0.5 V 之间阶跃（200 mA / 500 mA）。内阻 1 Ω 的 12 V 电源相应跌落。"
+  },
+  "power-and-drives/solenoid-pwm-hold.bsc": {
+    "name": "电磁铁吸合后 PWM 保持（或门）",
+    "description": "U1 将 30 ms 吸合脉冲与 20 kHz、30 % 的 PWM 相或。线圈先得到全电流吸合，随后 PWM 将其保持在约三分之一电流，使线圈耗散降低近 90 %。D1 在 PWM 脉冲之间承载线圈电流。"
+  },
+  "power-and-drives/pmos-reverse-polarity.bsc": {
+    "name": "P-MOSFET 反接保护",
+    "description": "M1 串在电源线上，体二极管正向朝前。极性正确时栅极被拉到比源极低 12 V，沟道将二极管短路，负载得到几乎全部电源电压（仅有 I·R_DS(on) 压降）。当 V1 反接时，栅极高于源极，体二极管阻断：负载保持 0 V。"
+  },
+  "power-and-drives/servo-pwm-sweep.bsc": {
+    "name": "50 Hz PWM 驱动的 RC 舵机",
+    "description": "PWM 调制器把 V ctrl 变成 50 Hz 脉冲：0.25 V 给出 1 ms（0°），0.5 V 给出 2 ms（180°）。V ctrl 从 1 ms 扫到 2 ms 再返回，舵机摇臂以 600 °/s 的速率跟随。观察舵机运动时电源电流跳升、到位后降回静态电流。"
+  },
+  "power-and-drives/stepper-uln2003.bsc": {
+    "name": "ULN2003 驱动的单极步进电机",
+    "description": "四路相位信号通过 ULN2003 达林顿吸收器依次给 28BYJ-48 型单极步进电机的绕组 A1、B1、A2、B2 通电（单相激励，每步 5 ms）。公共端接 +5 V。ULN2003 的 COM 钳位二极管把每个绕组关断尖峰钳在约 5.7 V。观察各相电流轮流出现，输出短暂跳到钳位电压。"
+  },
+  "power-and-drives/spwm-full-bridge-inverter.bsc": {
+    "name": "正弦 PWM 全桥逆变器（带 LC 输出滤波）",
+    "description": "两个比较器将 1 kHz 正弦（及其反相）与 200 kHz 三角波比较，驱动两个互补的 P/N MOSFET 桥臂，电源 12 V。两桥臂平均电压在 1 kHz 下相差 9.6 V 峰值。两个 100 µH 电感和 1 µF 电容滤除开关分量，在 16 Ω 负载上留下由单一 12 V 电源产生双极性的正弦。同一桥臂的两个 MOSFET 共用一个栅极信号，其阈值（6.5 V，加起来超过电源电压）留下两者都关断的空隙。若用普通 3 V 阈值，两者在每个边沿都会同时导通约 30 ns，2.9 W 负载时电源峰值达 42 A。"
+  },
+  "power-and-drives/three-phase-inverter-six-step.bsc": {
+    "name": "三相逆变器，六步（180° 导通）",
+    "description": "24 V 供电的三个互补 P/N MOSFET 桥臂由彼此相差 120° 的 50 % 方波驱动（此处 1 kHz），每个开关有独立栅极驱动和 10 µs 死区（若共用一个栅极信号，每个边沿两管会同时导通约 2 µs，电流达 300 A）。星形连接的 R-L 负载得到熟悉的六步线电压波形，幅值为 24 V，相电流滞后电压一个 L/R 时间常数。"
+  },
+  "power-and-drives/push-pull-inverter-12v-to-120v.bsc": {
+    "name": "推挽逆变器：12 V DC 到 120 V 级交流方波",
+    "description": "两个低边 MOSFET 以 60 Hz 交替把中心抽头变压器初级的两端拉到地（各 47 % 占空比，中间留空隙）。60 Hz 铁芯变压器（励磁电感 2 H）把 ±12 V 升压约 10 倍，在 1 kΩ 负载上形成近似方波。修正正弦波逆变器基于同一原理。"
+  },
+  "power-and-drives/triac-lamp-dimmer.bsc": {
+    "name": "双向可控硅相位控制调光器",
+    "description": "在 120 V、60 Hz 市电的每个半周，C1 经 100 kΩ 电阻充电，直到双向触发二极管转折（额定 32 V，仿真中 C1 上为 30.3 V）并触发双向可控硅，后者导通直到电流过零。因此灯泡（144 Ω，100 W）只得到每个半周的末尾部分。电阻越小触发越早，灯越亮。"
+  },
+  "power-and-drives/scr-half-wave-phase-control.bsc": {
+    "name": "SCR 半波相位控制",
+    "description": "当栅极电流（经 R1 和 D1 从市电取得）达到触发值时 SCR 导通，正半周约 100 V 处触发，并保持导通直到阳极电流过零。负载得到每个正半周的尾部。减小 R1 可提前触发。负半周被阻断。"
+  },
+  "power-and-drives/high-side-pmos-switch-level-shifter.bsc": {
+    "name": "3.3 V 逻辑驱动的高边 P-MOSFET 负载开关",
+    "description": "3.3 V 逻辑信号无法关断源极在 12 V 的 P-MOSFET。输入为高时 Q1（NPN）经 R2 把栅极拉低，使负载导通。其他情况下 R3 把栅极保持在 12 V（关断）。R1 限制基极电流。"
+  },
+  "power-and-drives/mosfet-gate-resistor-switching-speed.bsc": {
+    "name": "栅极电阻与开关速度（密勒平台）",
+    "description": "同一 MOSFET 在 12 V 下开关 12 Ω 负载，栅极电阻分别取 10 Ω（上）和 220 Ω（下）。漏极下降期间栅极电压停在密勒平台上。大电阻把过渡从几十纳秒拉长到几百纳秒，降低 dV/dt 和 EMI，代价是开关损耗。"
+  },
+  "power-and-drives/mosfet-gate-drive-ringing-gate-resistor.bsc": {
+    "name": "MOSFET 栅极驱动：没有栅极电阻时走线电感与栅极电容会振铃",
+    "description": "栅极驱动器经 20 nH 回路电感开关一个 MOSFET（栅极电容 1.5 nF）。栅极电阻很小时，电感与栅极电容形成阻尼极低的 29 MHz 谐振：用 0.5 Ω 时栅极电压从 12 V 驱动过冲到 22.5 V，超过 20 V 栅极额定值并振铃。10 Ω 栅极电阻大于临界阻尼 2 sqrt(L / C) = 7 Ω，栅极干净地升到 12 V，代价是开关边沿变慢。"
+  },
+  "power-and-drives/low-side-mosfet-floating-gate-at-boot.bsc": {
+    "name": "低边 MOSFET 开关：栅极电阻与下拉电阻应对启动时的浮空栅极",
+    "description": "微控制器引脚在启动过程中并不是驱动器：它呈高阻或弱 50 k 上拉。两个相同的逻辑电平 MOSFET 在 12 V 下开关 24 Ω 灯负载。右侧那个带栅极电阻和 10 k 下拉，弱上拉只能到 0.55 V，启动期间灯保持熄灭。错误的那侧没有下拉，上拉把栅极抬到 3.3 V，灯在固件接管前吸取 0.5 A。"
+  },
+  "power-and-drives/inductive-load-without-clamp-avalanche-energy.bsc": {
+    "name": "电磁铁有钳位与无钳位关断：未钳位的 MOSFET 发生雪崩",
+    "description": "一个 24 V 电磁铁（0.2 H，40 Ω）由额定 60 V 的 MOSFET 关断。没有钳位时电感电流无处可去，漏极电压飞升直到晶体管在额定 60 V 处雪崩，由晶体管自身吸收储能，即 ½ L I²。续流二极管则接过电流，漏极保持在 25.0 V，能量消耗在线圈电阻上。雪崩能量由本次运行积分得到。"
+  },
+  "power-and-drives/switch-node-ring-rc-snubber-sized-from-ring.bsc": {
+    "name": "开关节点振铃：按实测振铃设计 RC 缓冲器",
+    "description": "一个 12 V 阶跃经 1 µH 走线到达带 200 pF 的节点。节点在 11.2 MHz 振铃，过冲到 23.9 V。振铃给出缓冲器参数：特征阻抗 sqrt(L / C) 为 71 Ω，缓冲电容应约为节点电容的五倍。合适的缓冲器（68 Ω、1 nF）把峰值降到 16 V，振铃在 0.8 µs 内消失。缓冲电阻过小或过大都会留下大部分振铃。"
+  },
+  "power-and-drives/bootstrap-capacitor-droop-on-long-on-time.bsc": {
+    "name": "高边 N-MOSFET 自举：小电容在长导通期间会跌落",
+    "description": "高边 N-MOSFET 由自举电容驱动，该电容在低边开关把节点拉低时经二极管充电。导通期间驱动器从电容漏走 100 µA。用 1 µF 时栅极电压几乎不变，用 47 nF 时下降数伏，MOSFET 在仍承载负载时就离开完全增强区。前 21 µs 以 100 kHz 开关给电容充电，之后输出保持导通 4 ms。"
+  },
+  "power-and-drives/half-bridge-dead-time-shoot-through.bsc": {
+    "name": "半桥死区：有与没有死区时的直通电流",
+    "description": "两个半桥把 24 V 母线加到感性负载。第一个半桥的高低边栅极同时切换，几十纳秒内两管同时导通：母线电流尖峰达到负载电流的许多倍。第二个半桥在关断一管与开通另一管之间等待 200 ns，期间负载电流经另一管的体二极管续流（节点下探到 −0.7 V）。母线电流通过 50 mΩ 电阻测量。"
+  },
+  "power-and-drives/igbt-pwm-chopper-dc-motor-48v.bsc": {
+    "name": "IGBT 斩波器：用 5 kHz PWM 栅极驱动控制 48 V 直流电机转速",
+    "description": "低边 IGBT 以 5 kHz 开关 48 V 有刷直流电机。电机两端的续流二极管在 IGBT 关断时维持电流。电机得到开关电压的平均值，因此 50 % 占空比给出约一半电源电压和一半转速。栅极经 10 Ω 以 15 V 驱动。带负载转矩时电机平均取 3.3 A，含纹波为 2.7 A 至 3.9 A，IGBT 导通时只降约 1.3 V，损耗远低于线性控制。"
+  },
+  "power-and-drives/adjustable-rail-jumper-board.bsc": {
+    "name": "可调电源板：焊接跳线选择 3.3 V 或 5 V",
+    "description": "LM317 型可调稳压器的输出由 ADJ 引脚上的电阻分压器决定。三路焊接跳线把 330 Ω（3.3 V）或 604 Ω（5.0 V）接入下臂，因此整板在装配时用一个焊点设定。输入经 2 脚排针引入，三个测试点分别位于输入、ADJ 节点和输出，另有两个安装孔和三个基准点。"
+  },
+  "power-and-drives/supply-link-current-test-point.bsc": {
+    "name": "电源中的零欧姆链路：抬起它即可测量板电流",
+    "description": "一块 12 V 板在电源串联一个零欧姆链路（一对跳线焊盘），两侧各有一个测试点。装上链路时电源只经毫欧级电阻通过。抬起链路即可在原位接入电流表，无需切断走线就能读取板电流。120 Ω 负载和 100 µF 储能电容代表整板，图上还有一个安装孔和两个基准点。"
+  },
+  "power-and-drives/kelvin-remote-sense-net-tie.bsc": {
+    "name": "远端采样：稳压器反馈取自电缆的负载端",
+    "description": "一个以地为参考的分压器设定 4.96 V（1.24 V × (1 + 3k / 1k)）的可调稳压器，但它与 10 Ω 负载之间各有 5 m 长、0.5 mm2 的电缆。反馈电阻 R1 通过网络连接（net tie）接到负载焊盘，因此稳压器会抬高输出，直到负载本身看到设定电压，而不只是稳压器引脚处。采样线不载电流、没有压降。回流线仍会降几十毫伏，这是该采样线无法消除的。"
+  },
+  "power-and-drives/isolated-gate-drivers-half-bridge-deadtime-buck.bsc": {
+    "name": "带死区模块和两个隔离栅极驱动的同步 Buck 级",
+    "description": "50 kHz PWM 经过死区模块产生互补的 HIN 和 LIN，间隔 300 ns。两个隔离栅极驱动器把它们送到半桥的两个 N 沟道开关，高边驱动器配有自己的浮动 12 V 电源、跟随开关节点 SW。该桥经 100 µH 电感把 24 V 变成 6 Ω 负载上的 12 V 输出。"
+  },
+  "power-and-drives/phase-shift-full-bridge-two-deadtime-blocks.bsc": {
+    "name": "移相全桥，每个桥臂一个死区模块",
+    "description": "两个 20 kHz 方波，第二个延迟 7.5 µs，经每个桥臂一个死区模块驱动全桥的两个桥臂。每个模块保证其两个开关有 200 ns 不共同导通。负载为 4 Ω 串联 100 µH，接在两个开关节点之间。只有当两桥臂不一致时全桥才把全部 24 V 加在负载上，因此延迟决定输出功率。"
+  },
+  "power-and-drives/mcu-time-proportional-heater-control-dc-ssr.bsc": {
+    "name": "直流固态继电器的时间比例加热控制",
+    "description": "3.3 V 微控制器引脚经 270 Ω 驱动直流固态继电器的输入 LED，7.8 mA 对继电器所需的 5 mA 足够。继电器输出开关 12 V、18 W 加热器。2 Hz、30 % 占空比的极慢 PWM 使加热器每 0.5 s 导通 0.15 s，从而以永不磨损的继电器获得 30 % 的全功率。"
+  },
+  "power-and-drives/mcu-burst-fire-heater-control-zero-cross-ssr.bsc": {
+    "name": "过零型交流固态继电器的市电加热器周波控制",
+    "description": "微控制器使过零型交流固态继电器的输入导通 100 ms、关断 100 ms。继电器在 230 V、50 Hz 市电的过零点附近开通、在电流过零时关断，因此 100 Ω 加热器（530 W）得到完整的市电周波，十周中五周导通，功率为全功率的一半，且没有相位切割产生的无线电噪声。"
+  }
+}

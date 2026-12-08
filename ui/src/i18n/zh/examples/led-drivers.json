@@ -1,0 +1,42 @@
+{
+  "led-drivers/constant-current-led-two-transistors.bsc": {
+    "name": "两个晶体管构成的恒流 LED 驱动器",
+    "description": "Q2 检测 33 Ω 电阻上的电压，一旦达到其基极-发射极电压（该电流下 0.65 到 0.68 V）就从调整管 Q1 抽取基极驱动，因此无论电源如何变化，电流都稳定在约 0.67 V / 33 Ω ≈ 20 mA。电源从 6 V 升到 15 V：普通电阻会使 LED 电流变化三倍，而该电路只变化几个百分点（整个斜坡内 19.5 到 20.4 mA）。"
+  },
+  "led-drivers/lm317-constant-current-led-source.bsc": {
+    "name": "LM317 恒流 LED 源",
+    "description": "可调稳压器在其 OUT 与 ADJ 引脚之间保持 1.25 V，因此两引脚间的电阻设定恒定电流 1.25 V / 62 Ω = 20 mA，并流入负载（ADJ 引脚电流可忽略）。三个红色 LED 串联由 9 V 电源供电；换成不同 LED 或改变电源，电流仍为 20 mA。"
+  },
+  "led-drivers/led-pwm-dimmer-comparator-triangle.bsc": {
+    "name": "比较器与三角波构成的 LED PWM 调光器",
+    "description": "比较器将 1 kHz 三角波与控制电压比较，输出占空比随控制电压变化的 PWM 信号。MOSFET 开关 LED，因此亮度（平均电流）与占空比成正比，而没有模拟调光的色偏和发热。控制电压从 0.5 V 扫到 4.5 V。"
+  },
+  "led-drivers/bicolor-led-polarity-drive.bsc": {
+    "name": "极性反转驱动的双色 LED",
+    "description": "两引脚双色 LED 内部是反向并联的红色和绿色 LED，颜色取决于其两端电压的极性。两个反相驱动的门输出使 330 Ω 与 LED 对上的电压双向摆动：P1 为高时红，P2 为高时绿。这里时钟为 200 Hz，两种颜色混合；放慢到约 2 Hz 即可看到交替。"
+  },
+  "led-drivers/rgb-led-colour-cycle-ctrl.bsc": {
+    "name": "PWM 通道驱动的 RGB LED 色彩循环",
+    "description": "控制器用三个 PWM 通道驱动共阴极 RGB LED 的三色，占空比为相差 120° 的正弦波，因此混合颜色沿色轮滑动（红、黄、绿、青、蓝、品红），每 50 ms 一圈（已压缩，实际渐变需数秒）。三个 330 Ω 电阻设定电流。"
+  },
+  "led-drivers/led-strip-series-parallel-12v.bsc": {
+    "name": "LED 灯带：12 V 下多串并联",
+    "description": "12 V 灯带由相同的三颗白色 LED 串（该电流下每颗约 3.3 V）组成，每串各带一个 47 Ω 电阻：(12 V - 9.9 V) / 47 Ω ≈ 每串 45 mA（若 LED 仅降 3.1 V 则为 57 mA）。由于每串都有自己的电阻，各串不会像 LED 直接并联那样相互抢电流。"
+  },
+  "led-drivers/led-current-shared-resistor-versus-one-per-led.bsc": {
+    "name": "并联 LED：共用电阻会让最低正向压降的 LED 抢走电流",
+    "description": "三个正向压降相差常见 50 mV 的 LED 由 5 V 供电。共用一个电阻时它们处于同一电压，而电流随电压呈指数关系，正向压降最低的 LED 拿走大部分电流：最后一个 LED 的电流是第一个的五倍，该比例由饱和电流决定，并被 LED 的串联电阻拉平。每个 LED 各用一个电阻时，电流各自由其电阻设定，同样的 50 mV 差异只使电流变化 2%。"
+  },
+  "led-drivers/selectable-led-current-jumper-board.bsc": {
+    "name": "LED 电流选择：焊锡跳线接入第二个电阻",
+    "description": "红色 LED 经 470 Ω 电阻由 5 V 供电，电流约 6 mA。第二个 470 Ω 电阻与焊锡跳线串联后与其并联：闭合跳线可将电流加倍到约 12 mA，获得更亮的灯，而无需更改物料清单。电源和 LED 节点上的测试点、两个非金属化安装孔和两个本地基准点使它成为一块完整的小板。"
+  },
+  "led-drivers/led-driver-boost-cc-three-white-leds-from-5v.bsc": {
+    "name": "峰值电流 Boost LED 驱动器：5 V 驱动三个白色 LED，约 0.5 A",
+    "description": "电流模式 LED 控制器在每 300 kHz 时钟边沿开通开关，当开关路径中 0.15 Ω 电阻上的电压达到 0.2 V 时关断，47 µH 电感中的峰值为 1.33 A。电感、肖特基二极管和 10 µF 电容把 5 V 升到三个白色 LED 所需的 10.8 V，灯串电流为 0.48 A。由于控制器只限制峰值电流而不测量 LED，LED 电流会随电源变化。"
+  },
+  "led-drivers/led-driver-buck-cc-pwm-dimmed-two-white-leds.bsc": {
+    "name": "DIM 引脚 PWM 调光的峰值电流 Buck LED 驱动器",
+    "description": "电流模式 LED 控制器从 12 V 驱动高边开关，接入 220 µH 电感和两个串联白色 LED（7.2 V）。LED 回流路径中的 0.5 Ω 电阻为控制器提供电流检测，每个周期在 0.2 V 时结束，因此电流峰值为 0.4 A。DIM 引脚上的 200 Hz 方波使变换器在每个 5 ms 中导通 30%，LED 亮度约为 30%。"
+  }
+}

@@ -6,7 +6,7 @@ import { exCategory } from './state';
 
 export function exampleMenuExtras(): Command[] {
   return categories.value.map(c => ({
-    id: `examples.cat.${c.name}`, label: `${c.name} (${c.count})`, group: 1,
+    id: `examples.cat.${c.name}`, label: `${c.label} (${c.count})`, group: 1,
     run: () => { exCategory.value = c.name; openDialog('examples'); },
   }));
 }

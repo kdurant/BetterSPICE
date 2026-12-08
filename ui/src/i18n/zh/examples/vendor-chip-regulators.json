@@ -1,0 +1,34 @@
+{
+  "vendor-chip-regulators/offline-flyback-uc3843-230vac-12v.bsc": {
+    "name": "隔离式市电反激，230 V AC 到 12 V 2 A（UC3843、TL431、光耦）",
+    "description": "完整的市电反激：整流桥和大容量电容，约 100 kHz 的 UC3843 电流模式控制器（厂商模型），8:1 变压器带偏置绕组，650 V MOSFET 配 RCD 钳位，肖特基输出级配 LC 滤波器，以及 TL431 加光耦反馈和 Type 2 补偿。次级地仅通过 Y 电容与初级地相连。"
+  },
+  "vendor-chip-regulators/sepic-uc3843-12v-slope-compensation.bsc": {
+    "name": "SEPIC 11 到 16 V 输入、12 V 1 A 输出，带斜率补偿（UC3843）",
+    "description": "一个可在输出之上或之下工作的 SEPIC：约 107 kHz 的 UC3843 电流模式控制器（厂商模型）驱动低边 MOSFET，两个 100 µH 电感和一个 10 µF 耦合电容传递能量，肖特基二极管馈送输出。RSL 把振荡器斜坡加到电流检测信号上。没有它，50% 及以上占空比的 SEPIC 会让电流环在长脉冲和短脉冲之间交替。"
+  },
+  "vendor-chip-regulators/buck-tps40195-type3-loop-measured.bsc": {
+    "name": "带 Type III 补偿器及实测环路的电压模式 Buck 12 V 到 3.3 V 5 A（TPS40195）",
+    "description": "TPS40195 平均厂商模型提供电压模式同步 Buck 的调制器和误差放大器，因此 Simulate 可用 AC 分析扫描环路。L1 和两个输出电容是分立件，Type III 网络（R2 C1 C2、R3 C3）在 LC 谐振处放两个零点、在 300 kHz 附近放两个极点。VINJ 在反馈分压器顶端断开环路：环路增益为 -V(OUT) / V(N)。负载阶跃在时域展示同一环路。"
+  },
+  "vendor-chip-regulators/boost-uc3843-12v-24v-current-limit.bsc": {
+    "name": "带斜率补偿和限流的 Boost 12 V 到 24 V 1 A（UC3843）",
+    "description": "经典峰值电流模式 Boost：UC3843（厂商模型）以约 100 kHz 驱动低边 MOSFET，L1 储能，D1 把能量送到输出。检测电阻 RCS 借助芯片 1 V 阈值设定 3 A 的逐周期限流，RSL 与 CSL 加入斜率补偿，因为 12 V 到 24 V 的 Boost 工作在 50% 占空比。更重的负载展示限流生效：输出下降而不是开关管烧毁。"
+  },
+  "vendor-chip-regulators/boost-tps40210-rhp-zero-loop-measured.bsc": {
+    "name": "带实测环路和右半平面零点的电流模式 Boost 5 V 到 12 V 0.5 A（TPS40210）",
+    "description": "TPS40210 平均厂商模型包含电流模式 PWM 开关、Boost 二极管和误差放大器。L1 和输出电容是分立件。Boost 变换器在 (1 - D)² × R / (2πL) 处有右半平面零点，负载阶跃 1 A 时为 33 kHz、0.5 A 时为 66 kHz，它增加增益并损失相位，因此穿越频率必须远低于它。VINJ 在分压器顶端断开环路，以便 Simulate 扫描：环路增益 = -V(OUT) / V(N)。负载阶跃在时域展示同一环路。"
+  },
+  "vendor-chip-regulators/hv-buck-tps54160-48v-5v-loop-measured.bsc": {
+    "name": "带实测环路的高压峰值电流模式 Buck 48 V 到 5 V（TPS54160）",
+    "description": "TPS54160 平均厂商模型（60 V、1.5 A、415 kHz）是 48 V 输入的 Buck 稳压器，模型中包含电流模式调制器和跨导误差放大器。模型假设 L = 27 µH，因此 L1 取该值。COMP 上的 Type II 网络（RC、CC、CP）设定环路。VINJ 在反馈分压器顶端断开环路，以便 Simulate 扫描：环路增益 = -V(OUT) / V(N)。负载阶跃在时域展示同一环路。"
+  },
+  "vendor-chip-regulators/sync-buck-lm5116-48v-5v-loop-measured.bsc": {
+    "name": "带实测环路的同步 Buck 控制器 48 V 到 5 V 3 A（LM5116）",
+    "description": "LM5116 平均厂商模型（80 V 仿真峰值电流模式同步 Buck 控制器，高边和低边开关在平均模型内部）提供调制器和电压误差放大器。模型假设 L = 15 µH、166 kHz，因此 L1 取该值。误差放大器周围的 Type II 网络（COMP 与 FB 之间的 RZ、CZ、CP）设定环路。VINJ 在反馈分压器顶端断开环路：环路增益 = -V(OUT) / V(N)。负载阶跃在时域展示同一环路。"
+  },
+  "vendor-chip-regulators/dcm-boost-pfc-uc3843-230vac-400v.bsc": {
+    "name": "固定导通时间 Boost PFC，230 V AC 到 420 V 120 W，UC3843 作固定导通时间控制器",
+    "description": "单开关 Boost PFC，采用能获得良好功率因数的最简控制：整个工频周期内导通时间恒定，电感工作在断续导通模式，因此输入电流自行跟随输入电压。UC3843（厂商模型）不使用电流反馈：CS 只看到振荡器斜坡，因此 COMP 设定导通时间（电压模式）。慢速电压环（CCP，4.7 µF）目标为 400 V，但在此轻载下 CS 斜坡允许的最短脉冲已给出 424 V（注释说明了原因）。大容量电容以初值（ic）预充电，因此几个工频周期即可测量功率因数和谐波。"
+  }
+}

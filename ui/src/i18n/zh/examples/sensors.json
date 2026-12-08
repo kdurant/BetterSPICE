@@ -1,0 +1,302 @@
+{
+  "sensors/wheatstone-strain-gauge.bsc": {
+    "name": "带放大器的惠斯通电桥应变片",
+    "description": "三个 1 kΩ 电阻和一个 1 kΩ 应变片（RG，此处受力变为 1002 Ω）在 5 V 上构成电桥。2.5 mV 的不平衡经差分放大器（RF / RA = 100，但实际为 95，因为电桥 500 Ω 输出电阻叠加到 10 kΩ 输入电阻上）放大到约 0.24 V。修改 RG 可看到输出跟随应变变化。电阻相等时输出为 0 V。"
+  },
+  "sensors/ntc-thermostat.bsc": {
+    "name": "带迟滞的 NTC 热敏电阻恒温器",
+    "description": "RNTC（25 °C 时 10 kΩ，50 °C 时约 3.6 kΩ，在上）与 R1（在下）对电源分压。传感器升温时电阻下降，V sense 升高超过 2.6 V，比较器点亮风扇 LED。只有低于 2.4 V 时才再次关闭。VT 对分压电源的缓慢斜坡用来代替温度扫描。修改 RNTC 可看到同样效果。"
+  },
+  "sensors/photodiode-tia.bsc": {
+    "name": "光电二极管跨阻放大器",
+    "description": "I1 模拟光电二极管：5 µA 环境光加上 4 µA、1 kHz 调制信号。运放使二极管保持在 0 V（虚地），并将电流转换为电压：V out = I·RF = 0.5 V ± 0.4 V（I1 从求和节点抽取光电流）。CF 保持环路稳定并设定 160 kHz 带宽。"
+  },
+  "sensors/thermocouple-amplifier.bsc": {
+    "name": "热电偶放大器（K 型，×101）",
+    "description": "K 型热电偶约产生 41 µV/°C：VTC 在 100 °C 时代表 4.1 mV，另加 0.2 mV 的 50 Hz 拾取。同相放大器（增益 1 + RF/RG = 101）给出 10 mV/°C，即约 0.41 V。CF 使增益在 16 Hz 以上滚降，从而抑制工频干扰。"
+  },
+  "sensors/low-side-current-sense.bsc": {
+    "name": "低边电流检测放大器",
+    "description": "负载电流经 0.1 Ω 分流电阻 RS 返回。同相放大器（增益 21）将每安培 0.1 V 转换为每安培 2.1 V。负载在 0.5 A 与 1.5 A 之间切换，因此 V out 在约 1 V 与 3.2 V 之间阶跃。"
+  },
+  "sensors/rtd-pt100.bsc": {
+    "name": "电流激励的 PT100 RTD",
+    "description": "1 mA 电流源激励 PT100（100 °C 时 138.5 Ω），产生 138.5 mV。放大器计算 26·V_RTD − 25·V_OFS。VOFS = 104 mV 抵消 PT100 在 0 °C 时的 100 Ω，留下 10 mV/°C，因此 100 °C 时 V out ≈ 1.0 V。"
+  },
+  "sensors/bss138-level-shifter.bsc": {
+    "name": "BSS138 双向 3.3 V ↔ 5 V 电平转换器",
+    "description": "I²C 风格的电平转换：M2（3.3 V 侧的开漏输出）将 LV 拉低。M1 的源极跟随，V_GS 升过阈值，沟道也将 HV 拉低。M2 释放后，两个上拉电阻各自将本侧拉高。3.3 V 信号以完整 5 V 摆幅出现在 5 V 侧。"
+  },
+  "sensors/hall-switch-and-linear.bsc": {
+    "name": "霍尔开关与线性霍尔传感器",
+    "description": "两个传感器都受到 15 mT 磁场（参数 b）作用。U1 为单极霍尔开关，超过其 10 mT 动作点即导通：开漏输出将 OUT 拉低，LED 点亮。只有低于 7 mT 时才释放。U2 为线性传感器（14 mV/mT），输出 2.5 V + 0.21 V = 2.71 V。修改两个器件的 b 可移动磁铁。"
+  },
+  "sensors/ldr-night-light.bsc": {
+    "name": "LDR 夜灯",
+    "description": "LDR（10 lux 时 15 kΩ，γ 0.7）与 R1 对 5 V 分压。夜间（lux = 2）LDR 约 44 kΩ（按幂律为 46 kΩ，再与 1 MΩ 暗电阻并联后略低），V light 降到 0.92 V，低于 2 V 基准，因此比较器输出变高，LED 点亮。将 LDR 的 lux 设为 100（日光，约 3 kΩ）：V light 升到 3.8 V，灯熄灭。"
+  },
+  "sensors/thermocouple-k-amplifier.bsc": {
+    "name": "K 型热电偶配 ×101 放大器",
+    "description": "TC1 为 K 型热电偶，热端 200 °C，冷端（参考端）25 °C：约产生 41 µV/K × 175 K ≈ 7.1 mV。同相放大器（1 + 100 k / 1 k = 101）将其变为约 0.72 V。修改 t_hot 可看到输出每 10 °C 变化 41 mV。实际设计还需为 t_cold 加入冷端补偿。"
+  },
+  "sensors/slot-interrupter-schmitt.bsc": {
+    "name": "带施密特触发器的槽型光电开关",
+    "description": "槽型光电开关 U1 的红外 LED 穿过间隙照射其光电晶体管，后者将集电极拉低（CTR 20 %）。施密特反相器 U2 将其变为 OUT 上的干净高电平。点击 U1 或设置 blocked = 1 在槽中插入挡片：光电晶体管关断，集电极经 RC 上升，OUT 变低，如同轴编码器或纸张传感器。"
+  },
+  "sensors/lm35-temperature-gain-stage.bsc": {
+    "name": "带增益级的线性温度传感器",
+    "description": "LM35 风格传感器每摄氏度输出 10 mV。40 度时仅 0.4 V，因此增益为 1 + 40 k / 10 k = 5 的同相运放将其缩放到每度 50 mV，供 ADC 输入：40 度时 OUT = 2.0 V。在检查器中修改传感器温度可看到输出变化。"
+  },
+  "sensors/ntc-bridge-amplifier.bsc": {
+    "name": "带差分放大器的 NTC 热敏电阻电桥",
+    "description": "由三个 10 kΩ 电阻和一个 10 kΩ NTC 热敏电阻构成的惠斯通电桥在 25 度时平衡。40 度时 NTC 降到约 5.3 kΩ，电桥失衡，增益为 3 的仪表放大器将差值变为 2.3 V 的单端输出。电桥使参考温度下输出为零。放大器为轨到轨型（输出距电源轨 0.05 V 以内，而非默认的 1.2 V，否则约 31 度以下每种温度都会把输出钳在 1.2 V）。"
+  },
+  "sensors/current-loop-4-20ma-transmitter.bsc": {
+    "name": "4-20 mA 电流环发送器与接收器",
+    "description": "工业传感器以电流传送数值：零为 4 mA，满量程为 20 mA，因此断线（0 mA）可被检测，线路电阻也不影响结果。一个运放和晶体管通过 50 Ω 检测电阻将环路电流调节为 4 mA + 16 mA × VIN，接收器再将其转换为 250 Ω 上的 1 到 5 V。VIN 从 0 斜坡到 1 V。"
+  },
+  "sensors/load-cell-instrumentation-amplifier.bsc": {
+    "name": "带仪表放大器的称重传感器",
+    "description": "称重传感器是由应变片构成的电桥，满量程时每伏激励仅产生 2 mV。半载、5 V 激励时为 5 mV，叠加在 2.5 V 共模电压上，Rg = 100 Ω（增益 1 + 2·24.7 k / Rg = 495）的仪表放大器将其提升到约 2.5 V，同时抑制共模。满载（10 mV）时 495 × 10 mV 应为 4.95 V，但输出止于 3.8 V（5 V 电源减去 1.2 V 余量）。"
+  },
+  "sensors/microphone-preamp-envelope-detector.bsc": {
+    "name": "带包络检波器的驻极体麦克风前置放大器",
+    "description": "驻极体麦克风需要一个接到电源的偏置电阻。耦合电容将其几毫伏的 1 kHz 声音送到以 2.5 V 为中心、增益 470 的反相运放级，二极管峰值检波器将放大后的音调变为直流包络，比较器用其在电平超过阈值时点亮 SOUND 灯。"
+  },
+  "sensors/ultrasonic-distance-echo-timer.bsc": {
+    "name": "带回波计时的超声波测距传感器",
+    "description": "TRIG 上 10 µs 的脉冲使 HC-SR04 模块发出一串超声波并拉高 ECHO，持续时间为往返时间：目标距离 0.5 m 时为 2.9 ms（2 × 0.5 m / 343 m/s）。ECHO 为高期间，门电路将 100 kHz 时钟脉冲送到 CD4040 计数器，因此计数器保持约 291 个计数，每计数 10 µs，即每计数 1.7 mm。每次测量前计数器被清零。"
+  },
+  "sensors/hall-current-sensor-acs712.bsc": {
+    "name": "霍尔电流传感器（ACS712 风格）",
+    "description": "霍尔传感器无需接触导体即可测量电流：一次电流流过封装内 1.2 mΩ 的路径，电气隔离的输出给出 2.5 V 加上每安培 185 mV（5 A 型号）。±5 A 的 50 Hz 交流电流产生 2.5 V ± 0.93 V 摆动的输出，ADC 可直接读取。"
+  },
+  "sensors/log-amplifier-photodiode-decades.bsc": {
+    "name": "用于宽范围光测量的对数放大器",
+    "description": "运放反馈路径中的二极管使输出与输入电流的对数成正比：约每十倍程 −60 mV。此处光电流跨越四个数量级，从 100 pA 到 1 µA（电压斜坡经 10 MΩ 代表光电二极管），而输出每个十倍程只均匀变化 0.24 V：一台从月光到阳光、无需切换量程的照度计。"
+  },
+  "sensors/thermistor-linearisation-lut.bsc": {
+    "name": "用查找表线性化的热敏电阻分压器",
+    "description": "NTC 分压器给出强非线性电压。查找表（如微控制器所用）将分压电压映射为每度 10 mV 的线性刻度，范围 −10 到 100 度。40 度时分压器读数约 1.7 V，表输出为 0.40 V。"
+  },
+  "sensors/solar-cell-iv-curve.bsc": {
+    "name": "太阳能电池 I-V 曲线",
+    "description": "单二极管太阳能电池模型（Isc 100 mA，Voc 0.6 V）由电压斜坡从短路扫到开路：电流保持在 100 mA 附近，然后在 0.5 V 附近急剧下弯（拐点），并在 Voc 处降为零。功率峰值（最大功率点）正好在拐点之前。MPPT 变换器会跟踪该点。"
+  },
+  "sensors/photodiode-tia-feedback-capacitor-peaking.bsc": {
+    "name": "光电二极管放大器：反馈电容决定振铃与速度之间的取舍",
+    "description": "结电容 100 pF 的光电二极管接到带 100 k 反馈电阻和 1 MHz 运放的跨阻放大器。没有反馈电容时，输入电容给噪声增益增加一个零点，电流阶跃过冲 82 %。约 sqrt(Cin / (2 pi Rf GBW)) 的 12 pF 电容给出 16 % 过冲和 2.2 µs 上升时间。100 pF 电容消除过冲，但上升慢十倍，为 21.6 µs。"
+  },
+  "sensors/ratiometric-pot-reading-supply-sag.bsc": {
+    "name": "电位器位置：比率式读数忽略电源，固定基准则不然",
+    "description": "处于中间位置的电位器由电池电源供电，电池耗尽时电源从 5.0 V 跌到 4.0 V。滑臂电压跟随电源。使用固定 3.3 V 基准的 ADC 报告滑臂电压除以 3.3 V，因此旋钮未动，位置读数却从 256 计数中的 194 漂到 155。使用同一电源作基准的 ADC 报告滑臂与电源之比，恒为 256 计数中的 128，无论电源如何变化。这些码值由波形计算得出。"
+  },
+  "sensors/ground-loop-single-ended-versus-differential-measurement.bsc": {
+    "name": "地环路：单端读取拾取电缆地压降，差分读取则不会",
+    "description": "距转换器 10 m 的传感器相对其自身地输出 1.000 V。电缆屏蔽层和保护地承载其他电流，因此传感器地比转换器地高 0.3 V，另加 0.3 V 的 50 Hz 工频干扰。相对转换器地读取信号会把这些全部加上：读数在 1.0 V 到 1.6 V 之间变化。对信号线和传感器地线使用差分放大器将其相减，输出为 1.000 V，工频干扰小于 1 µV。"
+  },
+  "sensors/current-transformer-burden-resistor-open-secondary.bsc": {
+    "name": "电流互感器：负载电阻产生信号，二次开路产生危险电压",
+    "description": "1:100 电流互感器读取 10 A 峰值、50 Hz 线路电流。二次侧是电流源：接 10 Ω 负载电阻时输出 0.1 A，产生 1 V 峰值信号。同一互感器二次侧开路时，电流无处可去。励磁电感承担该电流，二次电压升到 313 V 峰值。CT 二次侧必须始终接负载或短路，带钳位保护的负载电阻才是安全设计。"
+  },
+  "sensors/difference-amplifier-current-sense-resistor-matching.bsc": {
+    "name": "用差分放大器做高边电流检测：1 % 电阻把母线电压变成电流误差",
+    "description": "24 V 母线上的 0.1 Ω 分流电阻由三个增益 10 的差分放大器（100 k 和 1 M 电阻）读取。理想的一个在 1 A 时读 1.00 V。一个电阻偏差 1 % 时共模抑制仅约 60 dB，因此仅母线电压变化、负载电流不变，输出移动量就与信号相当。0.1 % 电阻使误差小十倍。集成电流检测放大器因此使用激光修调电阻，并具备包含电源轨的共模范围。"
+  },
+  "sensors/instrumentation-amplifier-rfi-filter-capacitor-matching.bsc": {
+    "name": "仪表放大器输入滤波：电容失配把射频共模变成信号",
+    "description": "传感器线路以共模形式承载 1 V、1 MHz 干扰，以及 10 mV、1 kHz 信号。每个输入端有 1 k 保护电阻和 1 nF 接地电容。如果两个电容相差 5 %，两个输入延迟不同，干扰变成差分信号并被放大器放大。输入端之间 10 nF 电容对差分电压的滤波比对共模强约二十倍，使转换量很小。放大器为理想增益 10 模块，以便只考察滤波器的影响。"
+  },
+  "sensors/quarter-bridge-nonlinearity-half-bridge.bsc": {
+    "name": "电阻电桥：四分之一桥是非线性的，半桥则不是",
+    "description": "350 Ω 电桥、5 V 激励读取 10 % 的电阻变化，之所以选这样大的信号是为了让误差可见（应变片变化为 0.1 到 0.5 %）。单臂工作时（四分之一桥）输出为 V x / (4 + 2x)，比通常计算增益所用的小信号 V x / 4 低 4.8 %。两个极性相反的有源臂（半桥）时输出恰为 V x / 2，灵敏度翻倍。两种电桥都驱动增益 10 的理想差分放大器。"
+  },
+  "sensors/thermistor-divider-linearising-parallel-resistor.bsc": {
+    "name": "NTC 热敏电阻分压器：并联电阻拉直响应",
+    "description": "B = 3950 的 10 k NTC 与 10 k 电阻在 3.3 V 下分压，得到随温度呈 S 形的电压。给 NTC 并联 33.2 k 并将串联电阻降到 9.76 k，可使 0 到 50 度范围内的响应接近直线。每个电路都用三个不同环境温度的热敏电阻副本在 0、25 和 50 度处评估。中点相对两端点连线的偏差：普通分压器为量程的 3.6 %，线性化后为 0.006 %。"
+  },
+  "sensors/pir-night-light-ldr.bsc": {
+    "name": "带 PIR 模块和光敏电阻的运动感应夜灯",
+    "description": "PIR 模块检测到运动时输出升到 3.3 V。只有当光敏电阻分压器判断为黑暗时，与门才让信号通过，功率 MOSFET 开关 12 V、5 W 的灯。黑暗中且有运动时，灯消耗 0.42 A。日光下与门阻断 PIR，灯保持关闭。"
+  },
+  "sensors/rtd-pt100-bridge-inamp.bsc": {
+    "name": "电桥中的 Pt100 温度传感器配仪表放大器",
+    "description": "Pt100 铂传感器（0 度 100 Ω，100 度 138.5 Ω）位于电桥一臂，另一臂为固定 100 Ω，两臂各经 1 kΩ 从 5 V 供电。电桥在 0 度时平衡。Rg = 5.49 kΩ（增益 10）的仪表放大器将微小差值变为 100 度时约 1.5 V。"
+  },
+  "sensors/strain-gauge-cantilever-full-bridge.bsc": {
+    "name": "悬臂梁称重传感器：四个应变片构成全桥",
+    "description": "四个 350 Ω 应变片粘贴在弯曲梁上：两个在上方拉伸，两个在下方压缩，因此电桥信号是单个应变片的四倍。应变系数 2、500 微应变时，电桥输出为 5 V × 2 × 500 µε = 5 mV，Rg = 100 Ω（增益 495）的仪表放大器将其提升到约 2.5 V。"
+  },
+  "sensors/mq2-smoke-gas-alarm.bsc": {
+    "name": "带比较器的 MQ-2 烟雾与气体报警器",
+    "description": "MQ-2 传感器有一个需要 5 V 的 33 Ω 加热器，以及一个电阻随气体出现而下降的敏感元件：574 ppm LPG 时为 10 kΩ。配 10 kΩ 负载电阻时，分压输出随气体浓度升高。与 2.0 V 阈值比较的比较器在浓度超过约 230 ppm 时点亮报警 LED。"
+  },
+  "sensors/photodiode-lux-meter-tia.bsc": {
+    "name": "带跨阻放大器的光电二极管照度计",
+    "description": "零偏置的 BPW34 风格光电二极管每勒克斯输出 50 nA。带 100 kΩ 反馈电阻的跨阻放大器将其变为每勒克斯 5 mV，因此 400 lux 时读数为 2.0 V。电阻两端 10 pF 电容使该级对二极管电容保持稳定。"
+  },
+  "sensors/phototransistor-light-switch.bsc": {
+    "name": "光电晶体管暗开关控制灯",
+    "description": "光电晶体管经 22 kΩ 电阻接地：光照使它导通电流并抬高节点，黑暗使节点降到零。施密特触发反相器清理缓慢边沿，NPN 晶体管在环境变暗时点亮 5 V 灯。20 lux 时传感器节点约 0.4 V，灯亮。"
+  },
+  "sensors/peltier-tec-pwm-drive.bsc": {
+    "name": "由 12 V 降压级驱动的帕尔贴制冷器",
+    "description": "2 Ω 的热电（帕尔贴）模块由小型 Buck 变换器供电：高边 P 沟道 MOSFET 以 20 kHz、50 % 占空比开关 12 V，肖特基二极管续流，100 µH 电感与 47 µF 电容将结果平滑到约 6 V。模块随后承载稳定的 3 A 电流，比原始 PWM 电流对 PN 结更温和。"
+  },
+  "sensors/thermocouple-type-j-inamp-single-supply.bsc": {
+    "name": "用 5 V 单电源仪表放大器读取 J 型热电偶",
+    "description": "J 型热电偶在热端与板上冷端之间每度约产生 51 µV。200 度、板温 25 度时差值为 9.5 mV，增益 100 的仪表放大器将其变为 0.95 V。冷端温度是独立误差，实际设计必须测量并补偿。"
+  },
+  "sensors/hall-switch-door-sensor-led.bsc": {
+    "name": "霍尔开关作为门磁传感器并带指示 LED",
+    "description": "单极霍尔开关（A3144 风格）具有开漏输出，存在高于 10 mT 的磁场时被拉低。门上的磁铁靠近传感器时，输出变低，LED 经其电阻点亮。10 kΩ 上拉为控制器提供干净的逻辑电平。"
+  },
+  "sensors/acs712-overcurrent-comparator.bsc": {
+    "name": "带过流比较器的霍尔电流传感器",
+    "description": "ACS712-5B 风格传感器输出 2.5 V 加上每安培 185 mV。比较器在输出超过 3.2 V，即电流超过 3.8 A 时触发报警 LED。3 A 负载时输出为 3.05 V，报警关闭。5 A 时为 3.43 V，报警开启。"
+  },
+  "sensors/cccs-current-transformer-burden-rectifier.bsc": {
+    "name": "电源线上的电流互感器：1000 比 1 电流源、负载与整流器",
+    "description": "夹在电源线上的开合式电流互感器给出的二次电流为一次电流的千分之一。增益 0.001 的电流控制电流源为其建模。330 Ω 负载电阻将二次电流变为电压，桥式整流器和 10 µF 电容将其变为控制器可读取的直流电平。50 Hz、10 A rms 负载电流在二次侧产生 14.1 mA 峰值，负载电阻上 4.3 V 峰值，直流约 2.8 V。"
+  },
+  "sensors/mq135-air-quality-ventilation-fan.bsc": {
+    "name": "带迟滞的 MQ-135 空气质量传感器控制通风风扇",
+    "description": "MQ-135 传感器对 CO2、氨及其他室内空气污染物响应，5 V 上有一个 33 Ω 加热器，敏感元件电阻随浓度升高而下降。配 10 kΩ 负载电阻时，分压输出随浓度升高。带迟滞的比较器在传感器电压超过 0.7 V（约 225 ppm）时通过晶体管开启 12 V 风扇。400 ppm 时传感器电压为 0.88 V，风扇运行。"
+  },
+  "sensors/mq7-co-alarm-heater-cycle-sample-window.bsc": {
+    "name": "在低加热阶段末读取传感器的 MQ-7 一氧化碳报警器",
+    "description": "MQ-7 传感器在低加热温度下测量一氧化碳，因此其加热器在 5 V 与 1.4 V 之间循环：60 s 高温清洁元件，90 s 低温测量。此处循环被缩短一千倍，为 60 ms 和 90 ms。传感器电压 SIG 与 0.8 V 比较，报警 LED 只能在低温阶段末尾读数有效的短窗口内点亮。窗口内 400 ppm 时 SIG 为 1.06 V，报警点亮；100 ppm 时为 0.49 V，不点亮。"
+  },
+  "sensors/tmp36-thermostat-fan-hysteresis.bsc": {
+    "name": "TMP36 温度传感器恒温器，带迟滞地开关 12 V 风扇",
+    "description": "TMP36 类模拟温度传感器（0.5 V 加每度 10 mV）经 10 kΩ 送入比较器。分压器将基准设为 0.80 V，1 MΩ 正反馈给出约 5 度迟滞。比较器驱动 N 沟道 MOSFET：传感器读数高于 31 度时开启 12 V 风扇，低于 26 度时再次关闭。35 度时风扇运行，消耗其额定 50 mA。"
+  },
+  "sensors/pressure-sensor-window-detector-two-alarms.bsc": {
+    "name": "带窗口检测器的压力传感器：低压与高压报警灯",
+    "description": "MPX5010 类压力传感器（0.2 V 加每千帕 0.45 V，与其 5 V 电源成比例）监测一个罐体。两个比较器将其输出与 1.53 V 低基准和 3.80 V 高基准比较，对应 3 kPa 和 8 kPa。两者之间两个灯都灭，高于 8 kPa 红灯亮，低于 3 kPa 黄灯亮。9 kPa 时传感器读数为 4.25 V，红灯亮。"
+  },
+  "sensors/load-cell-scale-instrumentation-amp-overload-alarm.bsc": {
+    "name": "称重秤：仪表放大器与过载报警",
+    "description": "额定 2 mV/V 的 350 Ω 称重传感器以 5 V 激励，满量程输出为 10 mV。带 124 Ω 增益电阻（增益 400）的仪表放大器将其变为 0 到 4 V。基准 3.59 V 的比较器在略低于额定负载 90 % 时点亮过载灯。75 % 负载时电桥输出 7.5 mV，输出为 3.0 V，灯灭。"
+  },
+  "sensors/pressure-bridge-sensor-offset-trim-0-5-to-4-5-v.bsc": {
+    "name": "带偏置修调的 0.5 到 4.5 V 输出压力电桥传感器",
+    "description": "3.5 kΩ 压力电桥（满量程 4 mV/V，零压力偏置 0.4 mV/V）由增益 200 的仪表放大器放大。98 mV 基准经运放缓冲后加到 REF 引脚，抵消传感器偏置，使零压力时输出为 0.50 V，满量程时为 4.49 V。输出端 1 kΩ 和 100 nF 滤波器适合 ADC 输入。满量程 60 % 时输出为 2.90 V。"
+  },
+  "sensors/linear-hall-magnet-polarity-and-strength-indicator.bsc": {
+    "name": "线性霍尔传感器作为磁极性与强度指示器",
+    "description": "线性霍尔传感器（SS49E 风格）无磁场时输出 2.5 V，每毫特斯拉变化 14 mV。基准为 2.77 V 和 2.23 V（即正负 19 mT）的窗口检测器，在北极磁场强于 19 mT 时点亮绿灯，南极磁场强于 19 mT 时点亮红灯。35 mT 的北极磁场下传感器给出 2.99 V，绿灯亮。"
+  },
+  "sensors/acs712-motor-stall-detector-delayed-alarm.bsc": {
+    "name": "带 ACS712 霍尔电流传感器和延时报警的电机堵转检测器",
+    "description": "12 V 有刷电机（堵转电流 3 A）穿过 ACS712-5B 风格霍尔传感器的一次侧，其输出为 2.5 V 加上每安培 185 mV。100 kΩ 和 2.2 µF 滤波器对读数平均约 0.2 s，比较器在 2.77 V（即 1.5 A）时触发。自由电机的启动电流峰值太短，不会触发；卡住的转轴使电流保持 3 A，约 0.15 s 后点亮报警。"
+  },
+  "sensors/ldr-sun-tracker-direction-indicator.bsc": {
+    "name": "两个光敏电阻作为太阳跟踪器，判断转动方向",
+    "description": "两个光敏电阻（CdS 光敏元件，10 lux 时 15 kΩ）在 5 V 与地之间构成分压器，一个朝左，一个朝右。两者光照相同时中点位于 2.5 V。限值为 2.86 V 和 2.14 V 的窗口检测器在左侧明显更亮时点亮绿灯，右侧更亮时点亮黄灯，使跟踪器知道该往哪转。左侧 200 lux、右侧 100 lux 时中点为 3.1 V，绿灯亮。"
+  },
+  "sensors/mems-microphone-sound-level-alarm-peak-detector.bsc": {
+    "name": "带放大器和峰值检波的 MEMS 麦克风声级报警器",
+    "description": "3.3 V 电源上的模拟 MEMS 麦克风（灵敏度 −38 dBV/帕，输出偏置 0.9 V）经交流耦合进入以 1.65 V 中点为中心、增益 21 的反相放大器。肖特基峰值检波器和比较器在 1 kHz 声音响于约 97 dB SPL 时点亮报警灯。94 dB 时峰值检波达到 1.86 V，报警关闭；100 dB 时达到 2.20 V，报警开启。"
+  },
+  "sensors/electret-microphone-1khz-tone-detector-band-pass.bsc": {
+    "name": "带 1 kHz 带通滤波器的驻极体麦克风音调检测器",
+    "description": "经 2.2 kΩ 偏置的驻极体麦克风监听 1 kHz 蜂鸣声。多路反馈带通滤波器（中心 1 kHz，Q 为 8，增益约 36）提升该音调，峰值检波器和比较器点亮灯。94 dB SPL 时 1 kHz 音调在滤波器输出产生 0.40 V 峰值，灯亮；同样响度的 3 kHz 声音被衰减 22 dB，灯保持熄灭。"
+  },
+  "sensors/photodiode-light-beam-intruder-alarm-schmitt-trigger.bsc": {
+    "name": "带光电二极管、跨阻放大器和施密特触发器的光束入侵报警器",
+    "description": "红外光束照射光电二极管（每勒克斯 50 nA，800 lux 光束光给出 40 µA）。22 kΩ 跨阻放大器将其变为 0.88 V，低于 0.52 V 触发、高于 0.71 V 释放的比较器在光束存在时保持报警灯熄灭。有人遮挡光束时只剩 50 lux 室内光，放大器输出 55 mV，灯亮。"
+  },
+  "sensors/photodiode-logarithmic-light-meter-diode-feedback.bsc": {
+    "name": "跨四个数量级对数响应的光电二极管照度计",
+    "description": "硅光电二极管（每勒克斯 50 nA）送入以二极管为反馈元件的运放，因此输出电压跟随光的对数：从 1 lux 到 10 000 lux 约每十倍程 60 mV，1 nF 电容保持该级稳定。同一输出覆盖昏暗房间与充足阳光，适合带 1.1 V 基准的 MCU ADC。100 lux 时输出为 0.52 V。"
+  },
+  "sensors/phototransistor-dusk-switch-relay-lamp.bsc": {
+    "name": "光电晶体管黄昏开关，闭合继电器点亮 12 V 灯",
+    "description": "带 10 MΩ 基极-发射极电阻的光电晶体管位于 470 kΩ 上拉之下。日光（200 lux）下它导通 200 µA，将节点拉到约 0.2 V，MOSFET 保持关断，继电器断开。基极电阻使光电晶体管在 30 到 50 lux 之间急剧导通。低于约 45 lux 时节点升到 12 V，MOSFET 导通，继电器接通 12 V 灯。"
+  },
+  "sensors/phototransistor-light-to-frequency-converter.bsc": {
+    "name": "带施密特触发器的光电晶体管光频转换器",
+    "description": "光电晶体管的光电流（每勒克斯 1 µA）对 10 nF 电容线性充电。每当电压达到上限阈值，施密特触发缓冲器就开启一个 MOSFET 放电，因此输出频率与光成正比：100 lux 时约 3.5 kHz，200 lux 时 7 kHz。脉冲输出可由微控制器计数。"
+  },
+  "sensors/pir-intruder-alarm-arming-switch-latched-buzzer.bsc": {
+    "name": "带布防输入、锁存和蜂鸣器的 PIR 入侵报警器",
+    "description": "PIR 模块（3.3 V 逻辑输出）由 ARM 信号选通并置位 SR 锁存器，锁存器通过晶体管开启有源蜂鸣器。运动消失后报警仍然保持，直到 RESET 脉冲清除锁存。从一开始就布防且有运动时，蜂鸣器立即响起。0.3 s 时撤除 ARM，0.35 s 时 RESET 脉冲到来，报警停止并保持关闭，即使 PIR 输出仍为高。"
+  },
+  "sensors/pir-motion-toggle-light-flip-flop-mosfet.bsc": {
+    "name": "PIR 运动翻转灯：每次新检测都切换灯的开关",
+    "description": "PIR 模块（3.3 V 输出）由与门使能并时钟驱动一个翻转触发器，因此每次新检测都翻转由晶体管驱动的 12 V 灯状态。使能输入（例如黑暗信号）在 10 ms 时变高且有运动，触发器翻转一次，灯点亮。此处模块的保持时间设为 10 ms（真实模块输出会保持高电平数秒）。移开运动后再运动一次即可关灯。"
+  },
+  "sensors/kty81-silicon-temperature-sensor-overtemperature-alarm.bsc": {
+    "name": "带过温报警的 KTY81 硅温度传感器",
+    "description": "硅温度传感器（KTY81 风格，25 度时 1 kΩ，每度 +0.79 %）与 2.7 kΩ 电阻在 5 V 下分压，25 度时 1.35 V。基准为 1.78 V（对应 80 度）并带少量正反馈的比较器在高于约 81 度时点亮报警灯。100 度时传感器为 1.7 kΩ，分压给出 1.93 V，报警开启。"
+  },
+  "sensors/ptc-self-regulating-heater-switch-fuse.bsc": {
+    "name": "12 V 自调节 PTC 加热器，带开关和保险丝",
+    "description": "陶瓷 PTC 加热元件（冷态 25 Ω，80 度切换）由 2 A 保险丝保护，由 MOSFET 开关。0.5 s 栅极变高时冷态元件取 0.48 A。升温时电阻先略微下降，电流在 1.3 s 达到峰值 0.76 A，随后电阻陡升，2.5 s 后电流稳定在 0.24 A（2.9 W），此时产生的热量等于散失的热量，无需任何恒温器。本示例将热时间常数设为 2 s，使升温过程落在 12 s 内。"
+  },
+  "sensors/pt100-four-wire-measurement-lead-resistance.bsc": {
+    "name": "忽略引线电阻的四线制 Pt100 测量",
+    "description": "长电缆末端的 Pt100 传感器由 1 mA 电流源经两根激励引线驱动，另两根独立检测引线将传感器本身的电压送到增益 20 的仪表放大器。检测引线不载流，因此每根引线 5 Ω 的电阻无关紧要。100 度时传感器为 138.5 Ω，放大器读 2.76 V，用 50 Ω 引线也得到相同读数。"
+  },
+  "sensors/ni1000-room-thermostat-bridge-comparator-relay.bsc": {
+    "name": "带 Ni1000 传感器、电桥、比较器和继电器的室内恒温器",
+    "description": "Ni1000 镍传感器（0 度 1000 Ω，每度 +0.55 %）与 10 kΩ 分压，固定 1.12 kΩ 电阻与另一个 10 kΩ 分压，将目标设为约 20.4 度。带 2 MΩ 正反馈的比较器在室温低于目标时闭合继电器点亮 12 V 加热灯，并在高于目标约 1 度时断开。18 度时传感器为 1.10 kΩ，加热开启；23 度时关闭。"
+  },
+  "sensors/strain-gauge-dummy-gauge-temperature-compensation-inamp.bsc": {
+    "name": "带温度补偿假应变片和仪表放大器的应变片",
+    "description": "一个有源 350 Ω 应变片和同型号未受力的假应变片共用分压支路，另两个固定 350 Ω 电阻构成另一支路。假应变片紧邻有源片，温度变化使两个应变片同向变化而相互抵消。应变系数 2、1000 微应变时电桥给出 5 V × 2 × 1000 µε / 4 = 2.5 mV，带 124 Ω（增益 400）的仪表放大器将其提升到 1.0 V。"
+  },
+  "sensors/strain-gauge-half-bridge-difference-amplifier.bsc": {
+    "name": "弯曲梁上的半桥应变片配分立差分放大器",
+    "description": "两个应变片粘贴在弯曲梁的相反表面：一个拉伸，另一个同等压缩，因此半桥信号是单个应变片的两倍。应变系数 2、500 微应变时中点从 2.5 V 移动 2.5 mV。运放差分放大器（10 kΩ 和 2 MΩ 电阻）将中点与固定 2.5 V 基准之差放大约 200 倍（计入电桥源电阻为 197），因此输出为 0.49 V。"
+  },
+  "sensors/type-k-thermocouple-cold-junction-compensation-lm35.bsc": {
+    "name": "用温度传感器做冷端补偿的 K 型热电偶放大器",
+    "description": "K 型热电偶在其热端与板上端子之间每度产生 41 µV。板上 LM35 类传感器（每度 10 mV）送入 410 Ω 和 100 kΩ 分压器，在热电偶上串联加入每度板温 40.8 µV，因此总和只跟随热端温度。增益 244 的放大器给出约每度 10 mV：300 度时读 2.98 V，板温 25 度和 40 度时均如此。"
+  },
+  "sensors/peltier-h-bridge-reversible-heat-and-cool.bsc": {
+    "name": "H 桥中的帕尔贴模块，通过换向实现加热、暂停与制冷",
+    "description": "2 Ω 帕尔贴模块接在 12 V H 桥驱动器的两个输出之间。IN1 为高时电流向一个方向流动，冷面制冷；IN2 为高时电流反向，同一面加热。程序先单向运行 0.45 s，暂停 0.2 s，再反向运行 0.5 s。电流起初为 5.45 A，随着温差建立塞贝克电压对抗电源而降到 5.36 A。"
+  },
+  "sensors/peltier-constant-current-driver-op-amp-mosfet.bsc": {
+    "name": "用运放和 MOSFET 恒流驱动帕尔贴模块",
+    "description": "运放将 0.1 Ω 检测电阻上的电压与 0.25 V 设定点比较，驱动与帕尔贴模块串联的 N 沟道 MOSFET，因此无论其电压如何变化，模块都承载 2.5 A。模块升温、电阻和塞贝克电压变化时电流保持不变。MOSFET 承担 12 V 的其余部分，2.5 A 时约 6.7 V，因此需要散热器。设定点 0.1 V 时电流为 1.0 A。"
+  },
+  "sensors/ultrasonic-proximity-switch-pulse-width-comparison.bsc": {
+    "name": "将回波脉宽与 RC 延迟比较的超声波接近开关",
+    "description": "HC-SR04 类测距模块每 30 ms 收到 10 µs 触发，返回宽度为距离两倍除以声速的回波脉冲（每米 5.8 ms）。回波对 25 kΩ 和 100 nF 充电，比较器监视该 RC 电压，D 触发器在回波结束时采样结果。若回波长于 1.7 ms 延迟，则物体远于 0.30 m，否则红灯点亮。0.2 m 时灯亮，0.5 m 时灯灭。"
+  },
+  "sensors/ultrasonic-parking-assistant-echo-averaging-window.bsc": {
+    "name": "超声波泊车辅助：平均回波宽度与窗口检测器",
+    "description": "HC-SR04 类测距模块每 30 ms 触发一次，返回与距离成正比的回波。330 kΩ 和 1 µF 滤波器将 5 V 回波平均为与距离成正比的电压，每 0.3 m 0.29 V。窗口检测器在低于 0.30 m（太近）时点亮红灯，高于 1.0 m（畅通）时点亮绿灯。0.2 m 时平均值为 0.19 V，红灯亮；0.6 m 时无灯；1.5 m 时绿灯亮。"
+  },
+  "sensors/water-level-detector-darlington-probes-led.bsc": {
+    "name": "水位检测器：两个探针、达林顿对和 LED",
+    "description": "两个金属探针浸入水箱。水同时接触两者时，小电流从 5 V 电源经水（此处 100 kΩ）和 1 kΩ 电阻流入达林顿对的基极，后者经 330 Ω 点亮 LED。10 ms 时水到达，LED 电流从 0.7 nA 升到 9.5 mA。探针干燥时 100 kΩ 电阻将基极拉低，并将限制设在约 280 kΩ 的水电阻。"
+  },
+  "sensors/mains-zero-crossing-detector-bridge-optocoupler.bsc": {
+    "name": "市电过零检测器：二极管桥、一个电阻和光耦",
+    "description": "68 kΩ 电阻将 230 V 市电（325 V 峰值，50 Hz）经二极管桥送入光耦的 LED。除每个过零点附近很短时间外 LED 均导通，因此逻辑侧输出几乎一直为低，每个过零点变高约 0.38 ms，每秒 100 个脉冲。调光器和过零开关用该脉冲作为定时基准。"
+  },
+  "sensors/voltage-to-current-converter-0-10v-to-4-20ma-loop.bsc": {
+    "name": "用运放和 MOSFET 的 0 到 10 V 转 4 到 20 mA 转换器",
+    "description": "运放迫使 250 Ω 检测电阻上的电压跟随 1 V + 0.4 × VIN。10 kΩ、20 kΩ 和 10 kΩ 电阻对输入定标并混入 5 V 基准以产生 1 V 偏置。MOSFET 通过所需电流，因此无论负载如何，0 V 输入时环路为 4.00 mA，10 V 输入时为 20.00 mA，直到 24 V 电源耗尽。负载直到 900 Ω 时电流仍为 20.00 mA，1 kΩ 时降到 19.2 mA。"
+  },
+  "sensors/capacitive-humidity-sensor-555-frequency-output.bsc": {
+    "name": "设定 555 振荡器频率的电容式湿度传感器",
+    "description": "电容式湿度传感器（55 %RH 时 180 pF，每 %RH 约增加 0.34 pF）作为 NE555 无稳态电路的定时电容，配 10 kΩ 和 330 kΩ。输出频率为 1.44 / ((R1 + 2 R2) C) = 55 %RH 时 11.93 kHz，90 %RH 时电容为 191.9 pF，频率降到 11.19 kHz。计数器或频率电压转换器可由此读取湿度。"
+  },
+  "sensors/ntc-temperature-to-frequency-converter-555.bsc": {
+    "name": "用 555 定时器的 NTC 热敏电阻温度频率转换器",
+    "description": "10 kΩ NTC 热敏电阻（B = 3950）作为 NE555 无稳态电路的第二个电阻，第一个电阻为 1 kΩ，电容为 10 nF。输出频率在 25 °C 时为 6.79 kHz，50 °C 时为 17.4 kHz，0 °C 时为 2.09 kHz，因此微控制器可通过计数脉冲测量温度，无需模数转换器。"
+  },
+  "sensors/thermocouple-amplifier-open-circuit-burnout-detection.bsc": {
+    "name": "能标记传感器断线的 K 型热电偶放大器",
+    "description": "K 型热电偶（约 41 µV/K）送入 5 V 单电源、增益 100 的同相放大器。10 MΩ 电阻将输入拉向 5 V，因此断线时输出升到顶部电源轨。热端 250 °C、冷端 25 °C 时输出为 0.915 V，约每 °C 4.1 mV。30 ms 时引线断开，输出升到 5.0 V，这是任何真实读数都无法达到的电平。"
+  },
+  "sensors/capacitive-proximity-touch-plate-555-frequency-shift.bsc": {
+    "name": "电容式接近与触摸传感器：改变 555 频率的金属板",
+    "description": "约 10 pF 的铜板作为 NE555 无稳态电路的定时电容，配 10 kΩ 和 1 MΩ，工作频率 71.0 kHz。手靠近铜板会增加几皮法，频率下降：15 pF 时为 47.5 kHz。微控制器可计数频率并与空气值比较来检测手或触摸，无需运动部件，并可透过一层塑料。"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "gate-level-logic/diode-logic-and-or-gates.bsc": {
+    "name": "二极管逻辑：由二极管和电阻构成 AND 与 OR 门",
+    "description": "最古老的逻辑：AND 门输出经电阻上拉到 5 V，任一输入为低时对应二极管把它拉低。OR 门每个输入一个二极管把输出抬高，再由电阻下拉。A 和 B 遍历全部四种组合。AND 门的低电平比 0 V 高一个二极管压降，OR 门的高电平比 5 V 低一个二极管压降，因此这种门级联会损失电平。"
+  },
+  "gate-level-logic/ecl-or-nor-gate-differential-pair.bsc": {
+    "name": "ECL OR / NOR 门：射极耦合电流开关",
+    "description": "射极耦合逻辑从不让晶体管饱和：4 mA 电流源被导向输入晶体管（当 A 或 B 高于 -1.3 V 基准时）或基准晶体管，射极跟随器完成电平移位。输入在 -1.75 V 到 -0.9 V 之间摆动。NOR 取自输入对的集电极，OR 取自基准侧集电极，两者可同时获得。"
+  },
+  "gate-level-logic/nmos-depletion-load-nand-nor-gates.bsc": {
+    "name": "耗尽型负载的 NMOS 逻辑：NAND 与 NOR",
+    "description": "在 CMOS 之前，逻辑只用 N 沟道晶体管：栅极接源的耗尽型器件近似恒流源，将输出上拉；增强型晶体管将其下拉：串联实现 NAND，并联实现 NOR。下拉强度是负载的十倍，因此低电平为几百毫伏，而门在低电平时持续耗电。"
+  },
+  "gate-level-logic/pseudo-nmos-nor3-gate.bsc": {
+    "name": "伪 NMOS 三输入 NOR：栅极接地的 PMOS 负载",
+    "description": "伪 NMOS 逻辑保留 NMOS 逻辑紧凑的下拉网络，但用栅极接地的 PMOS 作负载，因此它始终导通。三个并联的 N 沟道晶体管构成 NOR3，只需四个晶体管而非六个，代价是输出为低时有静态电流，且低电平高于 0 V。A、B、C 遍历全部八种组合。"
+  },
+  "gate-level-logic/cmos-aoi21-gate.bsc": {
+    "name": "CMOS 与或非门（AOI21），六个晶体管",
+    "description": "一个复合 CMOS 门计算 Y = NOT(A·B + C)：下拉网络是 A 与 B 串联后再与 C 并联。上拉网络是其对偶：A 与 B 并联后再与 C 串联。它用六个晶体管替代三个简单门（AND、OR、NOT），标准单元库就是这样构建加法器的。A、B、C 遍历全部八种组合。"
+  },
+  "gate-level-logic/cmos-mux-2to1-transmission-gates.bsc": {
+    "name": "由两个传输门构成的 CMOS 二选一多路复用器",
+    "description": "两个传输门（各由一个 N 沟道和一个 P 沟道晶体管并联）把 A 或 B 接到输出：S = 0 使能第一个，S = 1 使能第二个，反相器提供互补选择。六个晶体管替代 AND-OR 版本的四个门，且完整的 0 V 到 5 V 摆幅都能通过。A、B、S 遍历全部八种组合。"
+  },
+  "gate-level-logic/cmos-domino-and-gate.bsc": {
+    "name": "带预充电和求值阶段的动态（多米诺）CMOS AND 门",
+    "description": "动态逻辑由时钟完成上拉：CLK 为低时 PMOS 把内部节点 X 预充电到 5 V。CLK 上升后，底部晶体管允许 A 和 B 对其放电，但仅当两者都为高。静态反相器把 X 变成 Y = A·B。输入只在时钟为低时变化（多米诺逻辑唯一的要求），Y 在每个求值阶段有效。"
+  },
+  "gate-level-logic/cmos-sr-latch-from-nor-transistors.bsc": {
+    "name": "由晶体管级 NOR 门构成的 CMOS SR 锁存器",
+    "description": "每个 NOR 门为四个晶体管（两个 PMOS 串联、两个 NMOS 并联）。将输出交叉耦合到另一门的输入即可存储一位。S 上的脉冲置位 Q，R 上的脉冲复位，脉冲之间两个输入均为低，锁存器保持其状态。"
+  },
+  "gate-level-logic/carry-lookahead-adder-4bit.bsc": {
+    "name": "4 位超前进位加法器",
+    "description": "行波进位加法器要等待进位逐级传递。这里每一位产生传播 P = A 异或 B 和生成 G = A·B，两级 AND-OR 门直接从输入计算全部四个进位，因此无论位宽多大，和都在约三个门延迟后准备好。A 固定为 11，B 从 0 计到 15，进位输入交替变化。S 和 C4 等于 A + B + Cin。"
+  },
+  "gate-level-logic/bcd-adder-one-digit.bsc": {
+    "name": "一位十进制 BCD 加法器（二进制加法器加 +6 校正）",
+    "description": "二进制加法器不能直接加十进制数字：7 + 5 得到 1100 而不是 12。只要 4 位和超过 9（有进位输出，或第 3 位与第 2 位或第 1 位同时为 1），电路就用第二个小加法器加 6（0110）并产生十进制进位，因此 7 + 5 输出为进位 1、数字 2。数字 A = 7 固定，B 由计数器从 1 步进到 9（普通 4 位计数器无复位：t = 0 的第一个时钟沿使它从 0 到 1，9 ms 的运行在 B = 10 到 15 之前结束，因为这些不是十进制数字）。"
+  },
+  "gate-level-logic/full-subtractor-gates.bsc": {
+    "name": "由门构成的全减器（差与借位）",
+    "description": "A - B - Bin：差为三输入 XOR；当 B（加上输入借位）大于 A 时需要借位：Bout = NOT(A)·B + NOT(A 异或 B)·Bin。A、B、Bin 的全部八种组合依次运行，从 0 - 0 - 0 = 0 直到 1 - 1 - 1 = 1 且有借位。"
+  },
+  "gate-level-logic/decoder-2to4-nand-with-enable.bsc": {
+    "name": "带使能端的 2 到 4 线译码器，低有效 NAND 输出",
+    "description": "两个地址位和使能端从四个低有效输出中恰好选择一个：Y0 = NAND(EN, NOT A, NOT B)，依此类推。EN = 0 时所有输出保持高。A、B、EN 遍历全部八种组合。它是存储器片选逻辑和 74HC139 的基本构建块。"
+  },
+  "gate-level-logic/priority-encoder-8to3-gates.bsc": {
+    "name": "由门构成的 8 到 3 优先编码器",
+    "description": "八条请求线 I0 到 I7 转换为最高有效请求的 3 位编号，较低优先级的请求被忽略。Y2 = I4+I5+I6+I7，Y1 和 Y0 依优先项确定，V 表示是否有任一线路有效。两个 4 位计数器驱动全部 256 种输入模式，因此所有优先级情形都被覆盖。"
+  },
+  "gate-level-logic/barrel-shifter-4bit-multiplexers.bsc": {
+    "name": "由两级二选一多路复用器构成的 4 位桶形移位器",
+    "description": "桶形移位器可在一步内把字移动任意位数：第一级四个二选一多路复用器（一片 74157）左移 0 或 1 位（控制 S0），第二级移 0 或 2 位（控制 S1），因此 0 到 3 位的移位只需八个多路复用单元且无需时钟。数据字为 1011。移位量依次为 0、1、2、3，右侧补零。"
+  },
+  "gate-level-logic/parity-tree-8bit-xor.bsc": {
+    "name": "8 位奇偶校验发生器：七个 XOR 门的平衡树",
+    "description": "所有位的 XOR 在其中有奇数个 1 时为 1。先两两组合，再两两组合的结果，最后两个合并，形成三级深的树（链式则需七级），因此奇偶输出是字节的快速偶校验。两个计数器呈现全部 256 个字节。每次输出都与 1 的个数对 2 取模相符。"
+  },
+  "gate-level-logic/equality-comparator-4bit-xnor.bsc": {
+    "name": "4 位相等比较器：四个 XNOR 门和一个 AND 门",
+    "description": "每个 XNOR 门判断一对位是否相同。四个结果的 AND 仅在两字完全相同时为 1。字 A 固定为 1010（10），B 从 0 计到 15：EQ 恰在一个计数值（B = 10）时为高。"
+  },
+  "gate-level-logic/excess-3-code-converter-gates.bsc": {
+    "name": "由门构成的 BCD 到余三码转换器",
+    "description": "余三码是 BCD 加三，一种自补码，用于早期十进制机器：其九的补码就是简单的按位取反。四个小表达式完成转换：Y0 = NOT x0，Y1 = x1 xnor x0，Y2 = x2 xor (x1 + x0)，Y3 = x3 + x2 (x1 + x0)。计数器送入数字 0 到 9。每个结果都是输入加 3。"
+  },
+  "gate-level-logic/edge-triggered-d-flip-flop-six-nand.bsc": {
+    "name": "由六个 NAND 门构成的上升沿 D 触发器",
+    "description": "经典的 7474 核心：两对交叉耦合 NAND 加一个输出锁存器。CLK 为低时，两个内部节点按 D 保持为 1 和 0。CLK 的上升沿让其中一个通过，输出锁存器保持该值，因此 Q 取边沿时刻的 D 值，之后忽略 D。D 在边沿之间变化，而输出只在上升沿改变。"
+  },
+  "gate-level-logic/full-adder-nine-nand-gates.bsc": {
+    "name": "仅用九个 NAND 门构成的全加器",
+    "description": "NAND 是通用门，最经济的全加器只用九个二输入 NAND：四个构成 A 与 B 的 XOR，另外四个结合进位输入构成和，第九个把两个中间项合并为进位输出。A、B、Cin 遍历全部八种组合。Sum 和 Cout 给出二进制结果。"
+  },
+  "gate-level-logic/cmos-mirror-full-adder-28-transistors.bsc": {
+    "name": "CMOS 镜像全加器，28 个晶体管",
+    "description": "教科书式 CMOS 全加器：一个 10 晶体管门计算反相进位 NOT(AB + Cin(A+B))，一个 14 晶体管门利用反相进位计算反相和 NOT(ABCin + Cout'(A+B+Cin))，两个反相器恢复极性。上拉网络与下拉网络形状完全相同（镜像），使版图紧凑。A、B、Cin 遍历全部八种组合。"
+  },
+  "gate-level-logic/alu-4bit-gates-and-multiplexers.bsc": {
+    "name": "4 位 ALU：AND、OR、XOR 与 ADD，每位一个多路复用器",
+    "description": "每个位片并行计算 A 与 B、A 或 B、A 异或 B 以及全加器和，74HC151 多路复用器（八选一，用作四选一）按两个操作位 OP1 OP0 选择结果：00 AND、01 OR、10 XOR、11 ADD。A 固定为 1010。B 从 0 计到 15，同时操作依次遍历四种，共 64 种组合（每种操作 16 ms，总运行 64 ms）。"
+  },
+  "gate-level-logic/hamming-7-4-error-correcting-code-gates.bsc": {
+    "name": "汉明 (7,4) 码：由 XOR 门构成的编码器、错误注入器和单错纠正器",
+    "description": "三个校验位保护四个数据位，使七个位中任意单个翻转位都能被找到并修复：校正子（接收位的三个 XOR）就是错误的二进制位置。一个计数器提供数据（0 到 15），第二个计数器选择七个传输位中翻转哪一位（或不翻转）。在全部 128 种组合中解码数据都等于原始数据，且错误标志恰在有位翻转时为高。"
+  },
+  "gate-level-logic/multiplier-3x3-array-gates.bsc": {
+    "name": "由 AND 门、半加器和全加器构成的 3 × 3 二进制阵列乘法器",
+    "description": "九个 AND 门形成部分积 ai·bj，一个小型半加器和全加器阵列按列（权重 1、2、4、8、16、32）把它们相加成六位乘积。两个计数器给出每一对 3 位数的组合（64 种），输出每次均等于 A × B。7 × 7 得到 110001（49）。"
+  },
+  "gate-level-logic/bcd-to-7-segment-decoder-from-gates.bsc": {
+    "name": "由门构成的 BCD 到七段译码器：最小项 AND 门和每段一个 OR 门",
+    "description": "十个四输入 AND 门从四个 BCD 位（及其反相）译出数字 0 到 9。每个段 a 到 g 是点亮它的那些数字的 OR（当不点亮的数字更少时，用它们的 NOR）。编码 10 到 15 不点亮任何段。计数器遍历全部十六个编码，每段输出都与标准七段表一致。"
+  },
+  "gate-level-logic/nor-only-logic-not-or-and.bsc": {
+    "name": "全部用 NOR 门：仅由 NOR 构成 NOT、OR 和 AND",
+    "description": "NOR 是通用门：任何逻辑函数都可由它构成。两输入接在一起即成反相器，NOR 后接反相器即成 OR，把 NOR 的两个输入都反相即成 AND（德摩根定律）。五个 NOR 门给出 A、B 的反相输入、OR 和 AND，这就是早期计算机能用一种门搭建的原因。"
+  },
+  "gate-level-logic/xor-from-four-nand-gates.bsc": {
+    "name": "由四个 NAND 门构成的 XOR，并与 XOR 门对比",
+    "description": "经典的四 NAND 异或：第一个 NAND 组合 A 和 B，接下来两个各把一个输入与该结果组合，最后一个把它们合并。相同输入的第二片 XOR 门作为参考，第三片 XOR 比较两个输出，因此 NAND 版本一致时 DIFF 线保持低。唯一例外是每次输入变化后 7 到 19 ns 的尖峰，因为 NAND 版本需要三个门延迟，而 XOR 门只需一个。"
+  }
+}

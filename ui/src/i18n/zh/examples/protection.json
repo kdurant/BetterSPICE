@@ -1,0 +1,142 @@
+{
+  "protection/tvs-surge-clamp.bsc": {
+    "name": "TVS 二极管钳位 24 V 线路上的浪涌",
+    "description": "一个 500 V、8/20 µs 波形的浪涌（VS）经 2 Ω 布线加在 24 V 电源线上。D1 是 SMBJ24A 类 TVS（击穿约 27 V），24 V 时截止，浪涌期间导通超过 200 A 数微秒，把负载电压钳在 45 V 以下。删掉 D1 就能看到 500 V 全部加到负载上。"
+  },
+  "protection/reverse-polarity-nmos.bsc": {
+    "name": "低边 NMOS 反接保护",
+    "description": "M1 位于地回流路径中，其体二极管方向正确。正确供电时栅极经 RG 得到电池电压，M1 完全导通（只损失几毫伏，不像串联二极管）。10 到 20 ms 电池反接：栅极为负，M1 保持关断，体二极管阻断，负载得不到电压。DZ 保护栅极免受瞬态冲击。"
+  },
+  "protection/fuse-blow-on-short.bsc": {
+    "name": "短路时快断保险丝熔断",
+    "description": "F1 是 1 A 快断保险丝，可长期承载 0.5 A 负载电流。20 ms 时 S1 把输出短路：约 19 A 流过（12 V 受 0.5 Ω 源电阻及保险丝、开关电阻限制），保险丝元件在约 3 ms 内达到 0.7 A²s 的熔断 I²t 并永久断开（控制台出现 W_FUSE_BLOWN）。点击 F1 可更换。"
+  },
+  "protection/fuse-families.bsc": {
+    "name": "同一过载下的特快断、快断和延时保险丝",
+    "description": "三只不同速度的 1 A 保险丝各自从 12 V 为 4.26 Ω 负载供电：2.75 倍额定电流。特快断（FF）约 27 ms 熔断，快断（F）约 0.14 s，延时型（T）约 1.75 s，均在其标准（IEC 60127-2）的限值内。熔断的保险丝显示为开路并标出 BLOWN。点击它（或属性面板中的 Replace fuse）即可换新。"
+  },
+  "protection/mov-mains-surge.bsc": {
+    "name": "压敏电阻钳位市电浪涌",
+    "description": "5 ms 时一个 2 kV、1.2/50 µs 波形的浪涌（VS）经 10 Ω 线阻抗叠加到 230 V 市电峰值上。MOV（1 mA 时 430 V，S14K275 类）在 325 V 峰值时几乎不导通，但浪涌期间通过数十安培，把负载电压维持在 700 V 附近，而不是 2.3 kV。吸收能量被积分（W_RATING 超过其额定值）。"
+  },
+  "protection/scr-crowbar.bsc": {
+    "name": "SCR 撬棍式过压保护",
+    "description": "电源从 5 V 慢慢升向 8 V（稳压器失效）。超过约 6.3 V 时 DZ（5.6 V）导通，RG2 建立 SCR 的栅极电压，SCR1 触发，把电源轨短路。短路电流在几毫秒内熔断 F1，因此 5 V 负载看到的电压不超过约 6.3 V。SCR 一旦触发就保持导通，这正是撬棍电路所需的。"
+  },
+  "protection/ntc-inrush-current-limiter.bsc": {
+    "name": "NTC 热敏电阻浪涌电流限制",
+    "description": "170 V 直流母线接到 470 µF 储能电容上。上支路：串联 10 Ω NTC 把峰值电流限制在约 17 A（随后几秒热敏电阻自热、阻值降到不足 1 Ω，这段短仿真还到不了）。下支路：只有 0.1 Ω 布线，峰值电流 1531 A（170 V 除以 0.1 Ω，按电源 10 µs 边沿仿真）。"
+  },
+  "protection/mosfet-soft-start-inrush-limiter.bsc": {
+    "name": "P-MOSFET 软启动（栅极缓慢导通）",
+    "description": "1 ms 时 12 V 电源接入。串联 P-MOSFET 的栅极经 C1 跟随源极，随后又经 R1 下拉，因此 V_SG 在约 20 ms 内上升：晶体管逐渐导通，1000 µF 负载电容以受限电流充电，而不是产生浪涌。"
+  },
+  "protection/overvoltage-disconnect-pmos.bsc": {
+    "name": "过压断开（齐纳触发的 P-MOSFET 开关）",
+    "description": "R2 与 15 V 齐纳管产生 15 V 基准，Q2 的基极经 R3（1 kΩ）跟随它。输入超过 15.9 V（15 V + 0.7 V + R3 中 9 mA 基极电流的压降）时 PNP 导通，把串联 P-MOSFET 的栅极拉到输入电压而关断，25 V 时基极电流约 9 mA（由 R3 限制，没有 R3 时该结通过 1.8 A）。输入从 5 V 升到 25 V 再回落：负载在 15.9 V 之前跟随输入，之后被切断，回落时在 15.5 V 重新接通。"
+  },
+  "protection/efuse-current-limit-and-shutdown.bsc": {
+    "name": "电子保险丝（eFuse）：限流与热关断",
+    "description": "TPS2595 类 eFuse 把 12 V 通到 10 Ω 负载（1.2 A），R_ILIM = 50 kΩ 设定 2 A 限流。6 ms 时并入 1 Ω 故障：输出电流被钳在 2 A，电压崩溃，故障定时器（1 ms）之后器件锁定关断。与保险丝不同，它可以重新使能。"
+  },
+  "protection/esd-array-surge-clamp.bsc": {
+    "name": "数据线上的 ESD 保护阵列",
+    "description": "一个 1.5 kV、100 ns 的类 ESD 脉冲（330 Ω 源，约 4.5 A）加到受 2 通道 ESD 阵列（5 V 工作电压）保护的 I/O 引脚上。转向二极管和 TVS 把引脚钳在约 8 V 到 12 V，而正常工作时另一通道上的 3.3 V 信号不受影响。"
+  },
+  "protection/uvlo-comparator-load-disconnect.bsc": {
+    "name": "带回差的欠压锁定（负载断开）",
+    "description": "比较器经分压和反馈电阻 Rh 监测电池：负载开关只在约 9.2 V 以上闭合，低于约 8.8 V 再断开，因此下跌的电池不会让负载反复通断。电源在 6 V 到 12 V 之间往返扫描。"
+  },
+  "protection/three-stage-surge-protection.bsc": {
+    "name": "三级协同浪涌保护（GDT、电感、TVS）",
+    "description": "一个 4 kV、1.2/50 µs 波形的浪涌打在 24 V 线路上。气体放电管（直流击穿 90 V，在这种快速浪涌下线路先升到约 420 V 才导通，类似真实管子的冲击击穿电压）泄放大部分能量，10 µH 电感将其与快速钳位隔离，33 V TVS 吸收剩余尖峰。被保护节点保持在约 48 V 以下，而无保护线路会看到上千伏。"
+  },
+  "protection/inductive-kickback-clamp-comparison.bsc": {
+    "name": "感性反冲：无钳位、二极管钳位与齐纳钳位",
+    "description": "三个相同的 10 mH / 20 Ω 线圈由同一脉冲切换。无钳位时漏极尖峰达上千伏（现实中受晶体管雪崩限制，此处已超出量程）。普通二极管把尖峰限制在 0.7 V，但电流衰减慢。二极管串 24 V 齐纳则让线圈释放快得多，代价是约 39 V 的反冲脉冲。"
+  },
+  "protection/automotive-load-dump-clamp.bsc": {
+    "name": "汽车抛负载瞬态与 TVS",
+    "description": "12 V 汽车电源发生抛负载：发电机输出跳到 80 V，在 4 Ω 源电阻后保持 200 ms（ISO 7637-2 / ISO 16750-2 抛负载脉冲 0.5 到 4 Ω 范围的上端）。33 V 关断电压的 TVS（SM8S33A 类：击穿 36.7 到 40.6 V，124 A 时钳位 53.3 V）把模块电源钳在约 40 V（击穿电压加 0.12 Ω 动态电阻，约 9.6 A、380 W 持续 200 ms，在该器件降额脉冲额定值内），下游 60 V 额定转换器得以存活。100 Ω 负载是模块静态电流。在范围的低阻端（0.5 Ω）TVS 要承受约 70 A 持续 200 ms，约为其 6.6 kW、1 ms 脉冲能量的百倍，此时应改用集中式抑制器。"
+  },
+  "protection/reverse-polarity-pmos-orientation-and-diode-loss.bsc": {
+    "name": "反接保护：二极管损耗、P-MOSFET，以及装反的 P-MOSFET",
+    "description": "12 V 电池为 4 Ω 负载（3 A）供电，20 ms 时接反。串联肖特基二极管能阻断，但一直付出正向压降乘 3 A 的损耗。栅极接地、漏极接电池的 P-MOSFET 几乎无损耗地阻断：其体二极管反偏。同一只 P-MOSFET 反装（源极接电池）在正向仍能工作，但体二极管会反向导通，把反接的电池加到负载上。"
+  },
+  "protection/usb-vbus-hot-plug-overshoot-ceramic-damping.bsc": {
+    "name": "USB VBUS 热插拔：线缆电感使陶瓷电容振铃到近两倍电源电压",
+    "description": "把带电的 USB 线插到板子上，相当于 5 V 经线缆电感（1.5 µH，50 mΩ）阶跃到输入电容。22 µF 陶瓷电容时 LC 在约 27 kHz 振铃，板子看到 8.5 V，高于多数 5 V 器件的绝对最大额定值。TVS 二极管把峰值钳在 7.9 V，代价是要承受 4 A。并联一只带 0.5 Ω ESR 的 100 µF 电解电容可把振铃阻尼到 6.3 V 峰值，且没有任何会失效的器件。"
+  },
+  "protection/tvs-standoff-voltage-versus-supply-tolerance.bsc": {
+    "name": "TVS 关断电压：12 V 器件用在 14.4 V 轨上会一直导通",
+    "description": "车辆电源轨在发电机充电时为 14.4 V，20 ms 时到来一个 40 V 浪涌。12 V 关断电压的 TVS 击穿点在 13.3 V 附近，因此在 14.4 V 下已通过 0.5 Ω 源电阻导通约 1 A：发热并把电源轨拖低。16 V 关断电压的 TVS 则不干扰电源轨，钳位浪涌略高。关断电压必须高于含容差在内的最高正常工作电压。"
+  },
+  "protection/hot-swap-current-limit-sense-resistor-transistor.bsc": {
+    "name": "热插拔开关：软启动加检测电阻上的晶体管限流",
+    "description": "正电源轨中的 N-MOSFET 由栅极电阻和电容缓慢导通：470 µF 负载电容以低于 0.6 A 的电流充电。源极的检测电阻与跨接其上的 NPN 构成限流：压降达到基射电压时晶体管把栅极驱动吸走。150 ms 出现 0.1 Ω 短路，电流被限制在 6.7 A，而不是短路本会抽取的 54 A。MOSFET 要承受 12 V 乘该电流，因此实际设计还需加定时器。"
+  },
+  "protection/ptc-resettable-overcurrent-limiter.bsc": {
+    "name": "PTC 热敏电阻作为自复位过流限制器",
+    "description": "2 Ω 陶瓷 PTC 热敏电阻与 10 Ω 负载串联，正常 1 A 时几乎不发热。5 s 负载短路时电流跳升，PTC 在一秒内越过开关温度，阻值上升数个数量级，故障电流在一两秒内从 5.9 A 峰值降到 0.31 A 并保持，直到短路移除、器件冷却。"
+  },
+  "protection/latching-electronic-fuse-12v-ocp-shunt.bsc": {
+    "name": "分流电阻加过流模块的 12 V 锁定型电子保险丝",
+    "description": "地回流中的 20 mΩ 分流电阻和 N 沟道开关保护 12 V 负载。过流模块把分流电压与 0.1 V（即 5 A）比较，越过限值 50 µs 后关断开关，并保持关断直到重新上电。负载取 1 A。20 ms 时故障在其上并入 2 Ω 通路，电流跳升超过 5 A，保险丝断开并保持断开。"
+  },
+  "protection/usb-port-short-circuit-hiccup-ocp.bsc": {
+    "name": "每 5 ms 重试一次的 USB 口短路保护（打嗝模式）",
+    "description": "带 50 mΩ 分流电阻和 N 沟道开关的 5 V 端口为取 0.5 A 的 10 Ω 设备供电。过流模块在 20 µs 后于 2 A（分流电阻上 0.1 V）触发，并每 5 ms 尝试重新导通。15 ms 到 42 ms 的短路只造成每 5 ms 约 20 µs 的电流脉冲，短路移除后端口在第一次重试时即恢复。"
+  },
+  "protection/lamp-inrush-tolerant-overcurrent-trip-csa.bsc": {
+    "name": "忽略冷灯丝浪涌、短路时跳闸的灯泡电路保护",
+    "description": "21 W、12 V 灯泡的冷态灯丝在最初几毫秒可吸取高达十倍的工作电流。10 mΩ 高边分流电阻上的电流检测放大器（增益 50）给出每安培 0.5 V，过流模块在 2.0 V（即 4 A）跳闸，但要求电流持续超过该值 25 ms。浪涌比这短，因此放行；200 ms 的短路在 225 ms 被切断。"
+  },
+  "protection/esd-array-usb-data-line-protection.bsc": {
+    "name": "带 VBUS 电源脚的双通道 ESD 阵列保护 USB 数据线",
+    "description": "一颗带电源脚的双通道 TVS 阵列（USBLC6 类）位于 USB 连接器处，接在 D+、D− 和 VBUS 上。它通过转向二极管和钳位把快速瞬态导向电源轨或地。D+ 上来自 100 Ω 源的 15 V、100 ns 尖峰，在被保护侧被限制在 5.8 V，即 5 V VBUS 轨加一个转向二极管的压降。"
+  },
+  "protection/mov-24v-dc-input-surge-clamp-with-fuse.bsc": {
+    "name": "保险丝加压敏电阻保护的 24 V 直流输入抗电压尖峰",
+    "description": "24 V 工业输入带 5 A 快断保险丝和跨接线路的压敏电阻（1 mA 时 47 V，直流额定 38 V）。一个 150 V、200 µs 的开关尖峰经 2 Ω 线阻抗到来。压敏电阻把电源轨钳在 91 V，峰值电流 25 A，10 µF 输入电容和 24 Ω 负载只看到钳位后的尖峰。没有压敏电阻时电源轨会达到 138 V。"
+  },
+  "protection/usb-port-polyfuse-short-circuit-fault-lamp.bsc": {
+    "name": "带可复位聚合物保险丝和故障灯的 USB 主口，线缆短路时",
+    "description": "5 V USB 主口经聚合物 PTC 保险丝（0.5 A 保持、1 A 触发）为设备（12 Ω，0.42 A）和 100 µF 电容供电。10 ms 时线缆短路把输出拉到地。保险丝承受 17 A 峰值，随发热降到 40 ms 后的 0.4 A，短路持续时最终降到 55 mA。VBUS 低于 4 V 时比较器点亮故障灯。"
+  },
+  "protection/telecom-line-gdt-pptc-tvs-lightning-surge.bsc": {
+    "name": "气体放电管、聚合物保险丝和 TVS 阵列保护的电话线",
+    "description": "一个 1000 V 雷电浪涌（上升 1.2 µs、衰减 50 µs，源阻抗 40 Ω）打在电话线的 tip 线上。两只聚合物保险丝（各 8 Ω）隔离线路卡，卡上的 TVS 阵列把浪涌的第一部分钳在 10 V。1.5 µs 后 tip 达到 208 V，三极气体放电管（直流击穿 90 V）放电，向地泄放 22 A，tip 降到 26 V。卡上只看到 6.8 V。"
+  },
+  "protection/usb-data-lines-common-mode-choke-esd-array.bsc": {
+    "name": "ESD 阵列加共模电感保护 USB 数据线，抗放电与噪声",
+    "description": "USB 线缆的 D+、D− 对在 1 V、20 MHz 共模噪声之上传输 0.6 V 差分信号（10 Mbit/s）。连接器处的 USBLC6 ESD 阵列之后串一个共模电感（每绕组 10 µH），它让数据通过而阻挡噪声：在 45 Ω 接收端接上噪声只剩 60 mV，数据在每线上保留 0.2 V。2 ns 时一个 8 kV 放电经 330 Ω 打在 D+ 上：阵列把 D+ 钳在 6.0 V，共模电感让 3.3 V 到达接收器 60 ns。"
+  },
+  "protection/mains-emi-filter-x2-cmc-y-capacitor-conducted-noise.bsc": {
+    "name": "X2 电容、共模电感和第二只电容组成的市电 EMI 滤波器抗 150 kHz 噪声",
+    "description": "230 V、50 Hz 输入上带有来自线路上其他设备的 10 V、150 kHz 噪声，线阻抗 20 Ω。1 A 保险丝、跨接线路的 100 nF X2 电容、10 mH 共模电感和 470 nF 电容构成低通滤波器，之后接 IRM-05-5 类 5 V、5 W 模块。共模电感的漏感（100 µH，绕组的 1 %）就是滤波器的串联电感，转折在 23 kHz。噪声在保险丝处从 10 V 降到 5 V，在模块输入端降到 0.06 V，而市电和 4.98 V 输出不受影响。"
+  },
+  "protection/mosfet-gate-protection-zener-series-resistor-pulldown.bsc": {
+    "name": "MOSFET 栅极保护：串联电阻、齐纳管和下拉电阻抗电压尖峰",
+    "description": "功率 MOSFET 由驱动器切换 12 Ω 负载，而驱动器输出有过冲：10 V 栅极驱动的边沿上有 28 V 尖峰，功率 MOSFET 栅极额定约 20 V。22 Ω 串联电阻限制电流，栅源之间的 15 V 齐纳管把尖峰钳在 16.2 V，通过 0.54 A，10 kΩ 下拉电阻在驱动器关断时保持栅极为低。没有齐纳管时栅极要承受全部 27.9 V。"
+  },
+  "protection/op-amp-input-protection-series-resistor-schottky-clamps.bsc": {
+    "name": "串联电阻加两只肖特基钳位二极管的运放输入保护",
+    "description": "5 V 运放缓冲器遇到的输入信号在 −20 V 到 +20 V 之间摆动。10 kΩ 串联电阻和两只接到电源轨的肖特基二极管（BAT54 类）把运放引脚保持在 −0.32 V 到 5.31 V 之间，二极管电流最大 1.5 mA。输出在 0 到 5 V 内跟随信号，超出时停留在 0 V 或 5 V，因此运放输入永远不会超过其绝对最大额定值。"
+  },
+  "protection/electronic-fuse-adjustable-current-limit-resistor-short-test.bsc": {
+    "name": "带可调限流的电子保险丝切断短路负载",
+    "description": "一颗 eFuse（TPS2595 类）把 12 V 通到 12 Ω 负载，电流 1 A。其限流为 100 000 / R(ILIM)，40 kΩ 时为 2.5 A。20 ms 时在负载上并入 1 Ω 短路，本会抽取超过 11 A。eFuse 把电流保持在 2.5 A，输出跌到 2.3 V，并在约 2 ms 后关断输出。"
+  },
+  "protection/polarity-insensitive-dc-input-bridge-rectifier-reverse-plug.bsc": {
+    "name": "不区分极性的直流输入：正反插都能工作的桥式整流",
+    "description": "直流插座后的桥式整流让板子无论电源插头正接还是反接都能工作。12 V 电源前 20 ms 正接，之后反接。两种情况输出都是 10.23 V：12 V 减去两只二极管在 85 mA 下共 0.89 V 的压降。100 µF 电容使插头换向期间输出只跌到 10.18 V，而 1 µF 时会跌到 6.4 V。"
+  },
+  "protection/industrial-24v-digital-input-divider-zener-clamp-3v3.bsc": {
+    "name": "3.3 V 单片机的 24 V 数字输入：分压、齐纳钳位与滤波",
+    "description": "工业传感器和开关工作在 24 V，布线上还会拾取浪涌。22 kΩ 和 2.2 kΩ 分压把 24 V 缩到 2.18 V，对 3.3 V 单片机是有效的逻辑高电平。3.6 V 齐纳管钳位浪涌，1 nF 电容滤波。3 ms 时一个 60 V 浪涌到达引脚时只有 3.56 V，齐纳管中 0.95 mA，而单纯分压会给出 5.45 V。"
+  },
+  "protection/ideal-diode-reverse-battery-protection-versus-schottky.bsc": {
+    "name": "理想二极管开关与肖特基二极管的反接电池保护对比",
+    "description": "12 V 电源在 20 ms 后接反（−12 V），为两个 12 Ω 负载供电，一个经理想二极管负载开关（30 mΩ），一个经 1 A 肖特基二极管。两者都阻断反向电压，输出降为零。正向时 1 A 下理想二极管压降 0.03 V，肖特基 0.36 V，因此输出分别为 11.97 V 和 11.64 V。3 Ω 负载（4 A）时为 0.12 V 和 0.48 V。1 A 时理想二极管耗散 0.03 W，肖特基 0.36 W。"
+  }
+}

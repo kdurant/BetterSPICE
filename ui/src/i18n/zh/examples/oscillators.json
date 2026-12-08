@@ -1,0 +1,94 @@
+{
+  "oscillators/wien-bridge.bsc": {
+    "name": "文氏桥振荡器（二极管稳幅）",
+    "description": "R1-C1 / R2-C2 网络在 f = 1/(2πRC) ≈ 1 kHz 处相移为零，衰减为 3。放大器增益初始为 3.5，振荡从 C1 的微小初始电荷逐步建立。随后 D1、D2 分流 RF2，使增益稳定在 3。输出为约 3.2 V 峰值的纯净正弦波（+ 输入端为 2.4 V 峰值）。"
+  },
+  "oscillators/rc-phase-shift.bsc": {
+    "name": "RC 相移振荡器",
+    "description": "三级 RC 高通网络在 f = 1/(2πRC√6) ≈ 650 Hz 处相移 180°（仿真中的运放自身有相位滞后且输出被削顶，实际振荡在约 617 Hz），衰减为 29。反相放大器（增益 −33）提供另外 180° 并补偿衰减。输出幅度增长直到运放限幅。"
+  },
+  "oscillators/opamp-relaxation.bsc": {
+    "name": "运放弛张振荡器（方波与三角波）",
+    "description": "施密特触发器（R1、R2 将阈值设在输出的一半附近）使 C1 经 R 在上下阈值之间来回充放电：f = 1/(2·R·C1·ln 3) ≈ 455 Hz。电容电压为指数形三角波，输出为方波。"
+  },
+  "oscillators/555-astable.bsc": {
+    "name": "555 无稳态多谐振荡器，690 Hz LED 闪烁",
+    "description": "C1 经 RA + RB 充电至 2/3 V_CC，再经 RB 向 DIS 放电至 1/3 V_CC：f = 1.44/((RA + 2·RB)·C1) ≈ 690 Hz，占空比 ≈ 52 %。观察电容在 3 V 与 6 V 之间的锯齿波和输出的方波。"
+  },
+  "oscillators/555-monostable.bsc": {
+    "name": "555 单稳态，110 ms 脉冲",
+    "description": "V2 在 TRIG 上给出一个短低脉冲，使输出变高并释放 DIS。C1 经 R1 充电，当 THR 在 t = 1.1·R1·C1 ≈ 110 ms 后达到 2/3 V_CC 时，输出恢复低电平，C1 被放电。触发脉冲每 300 ms 到来一次。"
+  },
+  "oscillators/ring-oscillator.bsc": {
+    "name": "环形振荡器（三级反相器）",
+    "description": "环路中奇数个反相器没有稳定状态。每级 RC（10 kΩ、1 nF）减缓边沿，使环振频率约为 34 kHz，而不是门延迟极限（三级 0.69 RC 会给出 24 kHz，但边沿到不了电源轨：节点在 0.9 至 4.1 V 间摆动，翻转点来得更早）。观察三个相位相互追逐。"
+  },
+  "oscillators/colpitts-oscillator-bjt.bsc": {
+    "name": "考毕兹振荡器（共基极 BJT，1 MHz）",
+    "description": "由 L1（10 µH）与串联的 C1 = C2 = 5.1 nF 组成的谐振回路谐振于 1 MHz。C1/C2 分压将一部分集电极摆幅反馈到共基极级的发射极。电源接通的阶跃启动振荡，幅度在几十个周期内增长，并由晶体管限幅。"
+  },
+  "oscillators/hartley-oscillator-bjt.bsc": {
+    "name": "哈特莱振荡器（抽头电感，约 1 MHz）",
+    "description": "谐振回路由两个串联的 5 µH 电感与跨接其上的 2.53 nF 电容构成。抽头接电源，因此集电极与基极反相驱动，共射极级再提供额外的 180°。电源阶跃启动振荡，摆幅在 1 MHz 附近稳定到几伏。"
+  },
+  "oscillators/clapp-oscillator-bjt.bsc": {
+    "name": "克拉普振荡器（串联调谐考毕兹，约 3.5 MHz）",
+    "description": "在考毕兹电路的电感上串联一个小电容 C3 = 100 pF：由于 C3 远小于 C1 和 C2，频率（L = 25 µH 时约 3.5 MHz：仅 C3 给出 3.2 MHz，C1 与 C2 串联再略作修正）几乎只取决于 L 和 C3，晶体管电容对它的牵引很小。RFC 为集电极供电。"
+  },
+  "oscillators/bjt-astable-multivibrator.bsc": {
+    "name": "晶体管无稳态多谐振荡器",
+    "description": "两个交叉耦合的 NPN 级：每个集电极经 1 µF 电容驱动另一管的基极，电容再经 47 kΩ 充电。两管轮流导通约 0.69·R·C ≈ 33 和 35 ms（基极电阻为 47 kΩ 和 51 kΩ），因此两个集电极输出约 15 Hz（实测 14.2 Hz）的互补方波（5 V 供电下 0.65 V 的基射压降会拉长每个半周期）。"
+  },
+  "oscillators/bjt-monostable-multivibrator.bsc": {
+    "name": "晶体管单稳态（单次触发）",
+    "description": "Q2 平时通过 100 kΩ 基极电阻导通。正跳变触发（VT 由 0 阶跃到 5 V，经 RT）使 Q1 导通，其集电极下降，C2 把 Q2 基极拉负并使其保持关断，直到 C2 重新充电（触发必须在脉冲结束前撤除，此处为 150 ms 对 76 ms）：每次触发产生一个 0.1 s · ln((5 + 4.25) / (5 − 0.65)) ≈ 75 ms 的输出脉冲（实测 76 ms；理想 0.69·R·C 为 69 ms，但起始时基极在地电位以下 4.25 V 而非 5 V，并且在 0.65 V 时导通）。"
+  },
+  "oscillators/bjt-bistable-flip-flop.bsc": {
+    "name": "晶体管双稳态（Eccles-Jordan 触发器）",
+    "description": "两个带电阻反馈的交叉耦合反相器：一管导通、另一管截止，状态得以保持。SET 输入上的短脉冲在 20 ms 时使 Q1 导通（Q2 截止），60 ms 时 RESET 上的脉冲又将其翻转回来。在 SET 脉冲到来之前，两个集电极都停在对称的不稳定点（1.34 V），因此 20 ms 的 SET 才是第一个真实事件。"
+  },
+  "oscillators/wien-bridge-diode-limited.bsc": {
+    "name": "文氏桥振荡器，1 kHz，二极管软限幅（1.6 V 峰值）",
+    "description": "R = 10 kΩ、C = 16 nF 设定 1 kHz。增益 1 + Rf/Rg 起始高于 3，跨接在部分 Rf 上的二极管随摆幅增大分流更多反馈，因此幅度稳定在约 1.6 V 峰值，失真低，而不会在电源轨上削顶。"
+  },
+  "oscillators/555-low-duty-astable.bsc": {
+    "name": "带二极管的 555 无稳态：占空比低于 50 %",
+    "description": "R_B 上并联的二极管让 C 只经 R_A（1 kΩ）充电、只经 R_B（10 kΩ）放电：高电平时间约 9.5 µs（0.69·R_A·C 为 6.9 µs，但二极管压降把充电目标降到约 4.4 V，ln 2 变为 ln 2.56），低电平时间 0.69·R_B·C ≈ 69 µs（实测 71 µs）：12.4 kHz 下约 12 % 占空比，普通无稳态电路做不到。"
+  },
+  "oscillators/555-voltage-controlled-oscillator.bsc": {
+    "name": "555 压控振荡器：通过控制端调频",
+    "description": "驱动控制端（引脚 5）会改变 555 比较器的阈值，使其偏离通常的 2/3 和 1/3 VCC，无稳态频率因此跟随该处电压。围绕 8 V 的 ±2 V、50 Hz 正弦使 4.8 kHz 的输出（默认 2/3 阈值下为 1.44 / ((RA + 2 RB) C)）在 3.2 至 6.5 kHz 之间变化，约 ±35 %（调频）。"
+  },
+  "oscillators/555-schmitt-trigger.bsc": {
+    "name": "555 用作施密特触发器",
+    "description": "触发端与阈值端相连：输出在低于 VCC/3（1.7 V）时变高、高于 2VCC/3（3.3 V）时变低，因此 4 V 峰峰（0.5 至 4.5 V）的含噪输入正弦变成干净的反相方波，回差为 1.7 V（双极型 555 的高电平输出为 3.3 V，比 VCC 低 1.7 V）。"
+  },
+  "oscillators/555-sawtooth-oscillator.bsc": {
+    "name": "555 锯齿波发生器（恒流充电）",
+    "description": "一个 PNP 恒流源（约 1 mA）对 CC 线性充电，而不是经电阻充电。555 在 2/3 VCC 时放电、1/3 VCC 时释放，因此电容电压是 3.8 V 到 8 V 的近似直线斜坡，而非指数曲线。基极分压把发射极设在 9.1 V：若 PNP 源发射极低于斜坡顶部，它会饱和并停止充电。频率：C·ΔV / I = 100 nF × 4 V / 1 mA，得到 2.5 kHz。仿真显示 2.3 kHz（斜坡为 4.2 V，且电流随集电极升高降到 0.95 mA）。"
+  },
+  "oscillators/triangle-square-function-generator.bsc": {
+    "name": "运放三角波与方波发生器",
+    "description": "施密特触发运放（输出 ±15 V）驱动积分器。积分器输出经 R2 反馈到触发器，三角波达到 ±(R2/R1)·Vsat = ±5 V 时触发器翻转。频率 = R1/(4·R2·R3·C) ≈ 1.6 kHz（仿真中 1.57 kHz）。理想电路恰好停在 0 V 永远不会起振，因此 C1 以 0.5 V 初始电荷启动。实际电路靠噪声起振。"
+  },
+  "oscillators/diac-relaxation-oscillator.bsc": {
+    "name": "双向触发二极管弛张振荡器",
+    "description": "C1 由 50 V 经 R1（470 kΩ）充电，直到达到双向触发二极管的转折电压（32 V）。随后双向触发二极管导通，把电荷以陡峭脉冲泄放到 100 Ω 负载，并在 C1 降到约 26 V 时再次关断。这是调光器的触发电路。"
+  },
+  "oscillators/neon-lamp-relaxation-oscillator.bsc": {
+    "name": "气体放电管弛张振荡器",
+    "description": "150 V 电源经 10 MΩ 给 C1（1 nF）充电（τ = 10 ms）。气体放电管在约 105 V 时起弧，把电容拉到约 82 V 后熄灭，循环重新开始，每秒约 250 次：形成锯齿波，这就是经典的霓虹灯闪烁器（10 ms × ln((150 − 82.7)/(150 − 104.9)) = 每周期 4.0 ms）。增大 C 可让闪烁更慢。"
+  },
+  "oscillators/vco-block-voltage-to-frequency.bsc": {
+    "name": "压控振荡器：控制电压扫描",
+    "description": "一个行为级 VCO（f0 = 1 kHz，每伏 1 kHz）由 0 V 至 4 V 的斜坡驱动：扫描过程中输出频率从 1 kHz 升到 5 kHz，因此控制电压升高时脉冲越来越密。这是每个 PLL 和频率合成器的基本模块。"
+  },
+  "oscillators/joule-thief.bsc": {
+    "name": "焦耳小偷（阻塞振荡器，把 1.2 V 升压点亮 LED）",
+    "description": "一个晶体管加一个双绕组变压器。基极回路中的绕组提供反馈，使晶体管导通，直到磁芯饱和或电流达到峰值。随后磁场塌缩，把集电极电压顶到电池电压之上，仅用 1.2 V 就以约 0.3 ms 的脉冲点亮白色 LED。"
+  },
+  "oscillators/nor-gated-ring-oscillator.bsc": {
+    "name": "带启停 NOR 门的环形振荡器",
+    "description": "一个 NOR 门加两个反相器构成三级反相环路，环路无法稳定，以六个门延迟为周期振荡（此处每个门延迟 50 ns，约 3.3 MHz）。NOR 的空闲输入是使能端：保持高电平时输出被强制为低、环路停止；拉低时环路运行。"
+  }
+}

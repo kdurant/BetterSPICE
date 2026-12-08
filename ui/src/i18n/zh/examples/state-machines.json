@@ -1,0 +1,46 @@
+{
+  "state-machines/traffic-light-counter-gates.bsc": {
+    "name": "由计数器和门电路构成的交通灯",
+    "description": "2 位计数器经过四个状态，三个门对灯进行译码：状态 0 和 1 为绿灯，状态 2 为黄灯，状态 3 为红灯（G = Q1′，Y = Q1·Q0′，R = Q1·Q0）。这是最简单的序列发生器：计数器加译码逻辑，完全没有状态机模块。"
+  },
+  "state-machines/pedestrian-crossing-controller.bsc": {
+    "name": "行人过街控制器",
+    "description": "车辆一直绿灯，直到行人按下 REQ。随后灯变黄，再变红并给行人 WALK 信号，然后回到绿灯。状态机只有在车辆已获得最短绿灯时间之后才响应请求。状态机模块有五个输出：车灯红、黄、绿以及行人 WALK / DONT WALK。"
+  },
+  "state-machines/sequence-detector-1011.bsc": {
+    "name": "1011 序列检测器",
+    "description": "同步状态机监视串行比特流，每次检测到 1011 后把 DET 置起一个时钟，包括重叠出现的情况（1011011 中包含两次）。五个状态记忆已看到图案的多少：这是教科书式的 Moore 状态机示例。"
+  },
+  "state-machines/vending-machine-controller.bsc": {
+    "name": "自动售货机控制器",
+    "description": "零食售价 15 美分。机器接受 5 美分和 10 美分硬币，在状态中累计金额，达到 15 美分时出货，并在 10 美分把金额推到 20 美分时找零 5 美分。输出：DISPENSE、CHANGE 和 CREDIT 指示灯。"
+  },
+  "state-machines/turnstile-controller.bsc": {
+    "name": "旋转闸机控制器",
+    "description": "投币解锁闸机，推杆又将其锁定。推已锁定的闸机或向已解锁的闸机继续投币都不会产生任何变化。两个状态、两个输入：经典的状态机入门示例。激励依次尝试 PUSH、COIN、COIN、PUSH、PUSH。"
+  },
+  "state-machines/combination-lock-fsm.bsc": {
+    "name": "密码锁（2-1-3）",
+    "description": "必须按 2、1、3 的顺序按下三个按键 K1、K2、K3 才能开锁。任何错误按键都会使状态机回到初始状态。密码正确时 UNLOCK 保持 4 ms（电磁铁），随后锁重新待命。激励先尝试错误密码（2、3），再输入正确密码。"
+  },
+  "state-machines/led-dice-fsm.bsc": {
+    "name": "电子骰子",
+    "description": "按住 ROLL 按钮时，六状态状态机以 5 kHz 在 1 到 6 的点数之间循环，速度太快无法分辨。松开后骰子停在一个看似随机的点数上。七只 LED 按骰子的点位排布（四角、两侧、中心）显示点数。本次运行进行两次投掷。"
+  },
+  "state-machines/knight-rider-scanner.bsc": {
+    "name": "霹雳游侠扫描灯",
+    "description": "十状态状态机让一个点亮的 LED 沿六个一排来回移动，并在两端折返，如同 KITT 上的扫描灯：1、2、3、4、5、6、5、4、3、2 再循环。每个时钟一个状态。逻辑分析仪把六个输出显示成来回的阶梯波形。"
+  },
+  "state-machines/two-way-traffic-light.bsc": {
+    "name": "十字路口双向交通灯",
+    "description": "六个定时状态运行一个十字路口：南北绿灯、黄灯、全红，然后东西绿灯、黄灯、全红。全红间隔用于清空路口，使两个方向绝不会同时绿灯。输出为六盏灯：NS 红 / 黄 / 绿和 EW 红 / 黄 / 绿。"
+  },
+  "state-machines/elevator-door-controller.bsc": {
+    "name": "电梯门控制器",
+    "description": "OPEN 按钮启动开门电机。门保持打开 4 ms 后关闭。若关门过程中光幕 SENSOR 被遮挡，控制器则反转并重新开门。输出驱动开门和关门电机绕组。"
+  },
+  "state-machines/washing-machine-cycle.bsc": {
+    "name": "洗衣机程序控制器",
+    "description": "START 脉冲启动定时程序：进水、洗涤、排水、脱水、完成。每个状态切换不同的输出：进水阀、滚筒电机、排水泵和 DONE 指示灯。各步骤时间按毫秒缩放，使整个循环能放进仿真中。"
+  }
+}

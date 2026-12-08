@@ -1,0 +1,170 @@
+{
+  "transistor-amplifiers/common-emitter.bsc": {
+    "name": "共射极放大器（2N3904）",
+    "description": "R1/R2 将基极偏置在 2.1 V，RE 设定约 1.4 mA，CE 对交流旁路 RE，因此增益约为 −RC‖RL / r_e：r_e = 26 mV / 1.4 mA ≈ 19 Ω，对 3.2 kΩ 给出 −168，晶体管的输出电阻（厄利电压 74 V）使仿真值约为 −158。10 mV 输入经反相放大后输出约 1.6 V。去掉 CE 后增益降到 −RC‖RL / (RE + r_e) ≈ −3.1（10 kΩ 负载与 RC 并联，所以不是 RC/RE = 4.7）。"
+  },
+  "transistor-amplifiers/emitter-follower.bsc": {
+    "name": "射极跟随器（共集电极）",
+    "description": "发射极跟随基极，低一个 V_BE，增益略小于 1，但信号源现在只需提供基极电流：1 kΩ 负载由 47 kΩ 内阻的源驱动而几乎没有损失。本次运行输入 2 V 峰值时，2.4 mA 偏置无法提供 2.2 kΩ ‖ 1 kΩ 负载负半周所需的 2.9 mA，因此这些峰值在约 −1.6 V 处被压平（正峰值可达 +1.97 V）。"
+  },
+  "transistor-amplifiers/differential-pair.bsc": {
+    "name": "长尾差分对",
+    "description": "Q1 和 Q2 共用由 RT 设定的 1 mA 尾电流。基极之间 20 mV 的差值使电流从一个集电极转向另一个：每个集电极在 7 V 附近以约 ±1 V 反向摆动（增益 ≈ g_m·RC/2 ≈ 95）。共模信号几乎不使输出移动。"
+  },
+  "transistor-amplifiers/current-mirror.bsc": {
+    "name": "BJT 电流镜",
+    "description": "Q1 接成二极管形式：R1 使其流过约 1.1 mA，V_BE 相同的 Q2 把该电流复制到自己的集电极。将负载电压 V2 从 1 V 扫到 11 V：输出电流维持在 1.1 mA 附近（随厄利效应略微上升），直到 Q2 饱和。"
+  },
+  "transistor-amplifiers/class-ab-push-pull.bsc": {
+    "name": "甲乙类推挽输出级",
+    "description": "Q1 向 8 Ω 负载灌电流，Q2 从负载吸电流。D1 和 D2 使两管基极间保持约 1.2 V，让两管在过零点附近都略微导通：没有交越缺口。将 D1、D2 短接即可看到乙类交越失真出现。"
+  },
+  "transistor-amplifiers/mosfet-common-source.bsc": {
+    "name": "MOSFET 共源极放大器",
+    "description": "RG1/RG2 将栅极偏置在 2.4 V，略高于阈值，因此 50 mV 的栅极信号调制漏极电流，4.7 kΩ 漏极电阻把它变成更大的反相输出。栅极不取直流电流，所以偏置电阻可以取得很大。"
+  },
+  "transistor-amplifiers/jfet-source-follower.bsc": {
+    "name": "JFET 源极跟随器（高阻缓冲）",
+    "description": "JFET 栅极几乎不取电流，因此输出阻抗 1 MΩ 的信号源可以被无损失地缓冲。RS 为 JFET 提供自偏置。输出跟随输入，增益约 0.8，直流偏移约 +1.4 V。"
+  },
+  "transistor-amplifiers/transistor-switch-led.bsc": {
+    "name": "晶体管开关（饱和 NPN）",
+    "description": "3.3 V 逻辑信号经 RB 把 Q1 深度驱动到饱和（I_B ≈ 0.5 mA，是 20 mA 所需值的十倍以上），因此 V_CE 降到约 0.1 V，LED 得到全部电源电压。基极电压不会超过一个 V_BE。"
+  },
+  "transistor-amplifiers/cascode-amplifier.bsc": {
+    "name": "共射共基（cascode）放大器",
+    "description": "Q1（共射）驱动 Q2（共基，基极固定在 6 V）。Q1 的集电极几乎不动，因此其密勒电容不被倍增，该级能在更高频率上保持增益。增益 ≈ −RC / (RE + r_e) ≈ −10。"
+  },
+  "transistor-amplifiers/bjt-bias-fixed-vs-divider.bsc": {
+    "name": "BJT 偏置稳定性：固定偏置与分压偏置对比",
+    "description": "上排：基极电阻接电源（固定偏置）。下排：分压器加发射极电阻。左列 β = 100，右列 β = 300。β 增大到三倍时，固定偏置的集电极电压从约 6 V 跌入饱和，而分压偏置的集电极只移动约 0.1 V。"
+  },
+  "transistor-amplifiers/common-base-amplifier.bsc": {
+    "name": "共基极放大器",
+    "description": "信号从发射极输入、从集电极输出，基极由 C2 交流接地。该级具有高电压增益（中频段 gm·RC‖RL ≈ 115，同相）、低输入电阻（1/gm ≈ 27 Ω）和宽带宽：1 kHz 时 10 µF 输入电容（16 Ω）与该 27 Ω 串联带来 14 % 损失，因此 5 mV 输入给出约 0.49 V 输出（增益约 98）。"
+  },
+  "transistor-amplifiers/common-emitter-degenerated.bsc": {
+    "name": "带发射极退化的共射极放大器",
+    "description": "不旁路 RE 形成局部反馈：增益降到约 −RC‖RL/(RE + r_e) = −3，但变得稳定且线性，输入电阻也高得多。把 0.5 V 输入的输出与旁路版放大器对比，后者的增益取决于晶体管的 1/gm。"
+  },
+  "transistor-amplifiers/two-stage-rc-coupled-amplifier.bsc": {
+    "name": "两级 RC 耦合共射极放大器",
+    "description": "两级部分旁路的共射极电路（每级发射极各有 100 Ω 未旁路）级联：约 −23 的单级增益相乘得到约 500，因此 2 mV 输入给出约 1 V 输出，总体同相。耦合电容决定低频下限。"
+  },
+  "transistor-amplifiers/darlington-emitter-follower.bsc": {
+    "name": "达林顿射极跟随器",
+    "description": "两个晶体管级联，β ≈ β1·β2，V_BE 约 1.3 V。基极只取发射极电流的约 1/40 000（β = 200 时 1/(β + 1)²，仿真中为 0.1 µA 对 2 至 7.5 mA），因此 1 kΩ 负载可由 100 kΩ 源驱动：此时决定输入电阻的是 235 kΩ 偏置分压器，而不是晶体管。"
+  },
+  "transistor-amplifiers/sziklai-pair-follower.bsc": {
+    "name": "Sziklai（互补反馈）对跟随器",
+    "description": "NPN 在反馈环中驱动 PNP：该对管表现如一个 β ≈ β1·β2 的 NPN，但输入与输出之间只有一个 V_BE（约 0.7 V），而不是达林顿的 1.3 V。基极上 3 V 的正弦在发射极上减去 0.65 V 出现。"
+  },
+  "transistor-amplifiers/widlar-current-source.bsc": {
+    "name": "Widlar 电流源",
+    "description": "电流镜输出管发射极的电阻 RE（1 kΩ）使 1 mA 参考电流只产生约 65 µA：V_T·ln(Iref/Iout) = Iout·RE。电源在 5 V 至 15 V 扫描时，参考电流变化 3:1，而输出电流只变化约 ±20 %。"
+  },
+  "transistor-amplifiers/wilson-current-mirror.bsc": {
+    "name": "威尔逊电流镜",
+    "description": "三个 NPN：Q3 作二极管，Q2 镜像它，Q1 作为输出管、其基极接参考节点。反馈使输出电流保持在 1 mA 的 1 % 以内，输出电阻远高于简单电流镜，集电极电压在 2 至 14 V 范围内均如此。"
+  },
+  "transistor-amplifiers/cascode-current-mirror.bsc": {
+    "name": "共源共基电流镜",
+    "description": "Q3 和 Q4 叠在 Q1/Q2 电流镜上，使 Q2 的集电极电压几乎不变，因此输出电流不受厄利效应影响：1 mA 参考电流被复制到 2 % 以内（基极电流所致），输出端从 2 V 变到 14 V 时复制电流仅变化 0.14 %。"
+  },
+  "transistor-amplifiers/mosfet-current-mirror.bsc": {
+    "name": "MOSFET 电流镜",
+    "description": "M1 接成二极管形式，M2 共享其 V_GS，因此 1 mA 参考电流被复制到输出（在沟道长度调制范围内），同时输出端在 2 V 至 14 V 间扫描。输出电流的轻微斜坡就是 λ·V_DS 项。"
+  },
+  "transistor-amplifiers/led-referenced-current-source.bsc": {
+    "name": "以 LED 为基准的恒流源",
+    "description": "红色 LED 将基极保持在约 1.7 V。V_BE 下降 0.65 V，因此 RE = 1 kΩ 上约有 1.05 mA，集电极电流随之而定。电源从 5 V 升到 15 V，负载电流保持平稳（LED 同时充当温度补偿结）。"
+  },
+  "transistor-amplifiers/class-b-push-pull-crossover.bsc": {
+    "name": "乙类推挽级：交越失真",
+    "description": "不带偏置的互补射极跟随器对：|Vin| < 0.65 V 时两管都不导通，在每个过零点附近留下死区。3 V 正弦输入 100 Ω 负载，输出出现平坦缺口。甲乙类电路可消除这些缺口。"
+  },
+  "transistor-amplifiers/class-ab-vbe-multiplier.bsc": {
+    "name": "带 V_BE 倍增偏置的甲乙类输出级",
+    "description": "Q3 与 R3/R4（各 1 kΩ）在输出对管基极之间构成 1.3 V 偏置源，防止两管关断并消除交越缺口。3 V 正弦输入 100 Ω 负载被平滑复现。发射极电阻分担电流并稳定静态电流。"
+  },
+  "transistor-amplifiers/class-a-inductor-load-amplifier.bsc": {
+    "name": "扼流圈负载甲类放大器",
+    "description": "100 mH 扼流圈为偏置在约 20 mA 的单管集电极供电。扼流圈承载直流，且其电流不能突变，因此允许集电极摆到 12 V 电源之上和之下（此处 50 mV 输入下从 8 V 到接近 14 V，理论极限为 2 VCC），这是电阻负载做不到的。"
+  },
+  "transistor-amplifiers/class-c-tuned-amplifier.bsc": {
+    "name": "丙类调谐射频放大器",
+    "description": "基极被驱动信号自偏置为负，因此晶体管只在 1 MHz 驱动的峰值处短暂导通。LC 谐振回路（10 µH、2.53 nF，谐振于 1 MHz）在脉冲之间振铃，在集电极上恢复出接近 2 × VCC 峰峰值的纯净正弦。"
+  },
+  "transistor-amplifiers/class-d-half-bridge-amplifier.bsc": {
+    "name": "丁类放大器：PWM 半桥与 LC 滤波器",
+    "description": "比较器将 1 kHz、2 V 峰值的正弦与 200 kHz 三角波比较，产生 PWM 信号驱动 12 V 的 P/N MOSFET 半桥。100 µH / 1 µF 输出滤波器（截止约 16 kHz）滤除开关分量，在 8 Ω 负载上留下 1 kHz 正弦（耦合电容去掉 6 V 中点直流偏移）。"
+  },
+  "transistor-amplifiers/mosfet-source-follower.bsc": {
+    "name": "MOSFET 共漏极（源极跟随器）",
+    "description": "源极跟随栅极，低一个 V_GS（约 1.5 V 至 2 V），增益略小于 1，输入电阻极高。此处 100 kΩ 源经跟随器驱动 4.7 kΩ 负载而无损失。"
+  },
+  "transistor-amplifiers/mosfet-common-gate-amplifier.bsc": {
+    "name": "MOSFET 共栅极放大器",
+    "description": "信号从源极输入、从漏极输出，栅极交流接地：同相级，增益 ≈ gm·RD，输入电阻低（1/gm），高频特性好，是共基极放大器的 MOSFET 对应电路。"
+  },
+  "transistor-amplifiers/cmos-inverter-transfer-curve.bsc": {
+    "name": "CMOS 反相器：传输曲线与直通电流",
+    "description": "互补对管输入加一个缓慢的 0 V 至 5 V 三角波。输出在 VDD/2 附近翻转，电源电流在该处出现尖锐尖峰，因为两管同时导通（直通）。过渡区之外电流为零。"
+  },
+  "transistor-amplifiers/cmos-inverter-load-capacitance.bsc": {
+    "name": "CMOS 反相器驱动容性负载",
+    "description": "100 kHz 方波输入互补对管，驱动 2 nF：边沿变成由晶体管导通电阻决定的指数曲线（高边 P 沟道较弱，因此上升比下降慢）。电源电流脉冲为负载充放电。"
+  },
+  "transistor-amplifiers/jfet-common-source-amplifier.bsc": {
+    "name": "JFET 共源极放大器（自偏置）",
+    "description": "1 MΩ 栅极电阻将栅极保持在 0 V。源极电阻上的漏极电流压降使 V_GS 为负（自偏置）。源极旁路后增益为 gm·RD，此处约 10：0.1 V 输入，约 1 V 反相输出，输入电阻极高。"
+  },
+  "transistor-amplifiers/jfet-current-regulator.bsc": {
+    "name": "JFET 恒流调节器",
+    "description": "栅极经 RS（220 Ω）接源极的 JFET 充当两端限流器：漏极电压超过夹断区（约 2 V）后电流稳定在 2.5 mA 附近，并在电源从 0 V 扫到 15 V 时保持不变。"
+  },
+  "transistor-amplifiers/bjt-schmitt-trigger.bsc": {
+    "name": "射极耦合施密特触发器",
+    "description": "两管共用 RE。来自 Q1 集电极的分压设定 Q2 基极。输入三角波上升时 Q1 接管，在输入 5.4 V 处输出（Q2 集电极）跃为高电平。下降时在 3.6 V 处跳回低电平，两个阈值相差约 1.8 V。"
+  },
+  "transistor-amplifiers/bjt-phase-splitter.bsc": {
+    "name": "单位增益分相器",
+    "description": "RC = RE = 1 kΩ 时，同一集电极电流在集电极（反相）和发射极（同相）上产生相反信号，各约为输入的 0.98：这是用单管从单端输入驱动推挽级的方法。"
+  },
+  "transistor-amplifiers/mosfet-voltage-controlled-resistor.bsc": {
+    "name": "MOSFET 用作压控电阻",
+    "description": "对小幅漏源信号，晶体管工作在三极管区，作为受栅极控制的电阻：Rds ≈ 1/(kp·(Vgs − Vt))。20 Hz 栅极斜坡（3 V 至 8 V）使其从约 500 Ω 滑到 100 Ω，因此经 1 kΩ 分压器的 5 kHz、0.1 V 信号幅度随之变化。"
+  },
+  "transistor-amplifiers/bjt-switch-base-resistor-forced-beta-saturation.bsc": {
+    "name": "晶体管开关：按典型增益选取的基极电阻会让低增益管子半开",
+    "description": "2N3904 型 NPN 用 3.3 V 逻辑输出开关 12 V 上的 100 Ω 负载（最大 120 mA）。基极电阻可按数据手册增益选取，4.7 k 对应 0.5 mA；也可按强制增益 10 选取，220 Ω 对应 12 mA。典型器件（增益 200）两种都可用，但增益分布低端（60）的器件在第一种方案下驱动不足：它只通过 36 mA，压降 8.4 V，耗散 0.3 W。用 220 Ω 时所有器件都饱和到 0.2 V，即数据手册的集射饱和电压。"
+  },
+  "transistor-amplifiers/common-emitter-noise.bsc": {
+    "name": "共射极放大器的噪声",
+    "description": "2N3904 共射极级的噪声来自何处。RS 是 600 Ω 的信号源电阻。在 20 Hz 至 20 kHz 范围内，输出噪声为 64 µV rms，折合到输入为 0.49 µV：RS 贡献 83 % 的噪声功率，Q1 贡献 11 %（主要是基极电流的散粒噪声），偏置分压器贡献 6 %。1 kHz 时输入噪声为 3.5 nV/√Hz，而仅 RS 为 3.15 nV/√Hz，噪声系数约 1 dB。"
+  },
+  "transistor-amplifiers/p-channel-jfet-source-follower-piezo-pickup-buffer.bsc": {
+    "name": "P 沟道 JFET 源极跟随器缓冲高阻压电拾音器",
+    "description": "压电拾音器相当于内阻几百 kΩ 的源。直接接 10 kΩ 负载会损失几乎全部信号，达 33.6 dB。带 1 MΩ 栅极电阻的 P 沟道 JFET 源极跟随器向拾音器呈现 1 MΩ、向负载呈现几百欧姆，损失降到 5.7 dB。栅极偏置到 12 V 电源，源极比它低 1.36 V，接 10 kΩ 时电压增益为 0.76。漏极接地。"
+  },
+  "transistor-amplifiers/current-mirror-emitter-degeneration-output-resistance.bsc": {
+    "name": "带与不带发射极退化的电流镜：输出电流对集电极电压",
+    "description": "两个 NPN 电流镜由 10 V 电源供电约 1 mA，其输出集电极由斜坡从 0 V 扫到 10 V。普通电流镜因厄利效应使输出电流在 1 V 至 10 V 间上升 12 %，输出电阻约 71 kΩ。每个发射极串 470 Ω 电阻后输出电阻提高到约十八倍，达 1.3 MΩ，电流仅变化 0.7 %。"
+  },
+  "transistor-amplifiers/miller-effect-common-emitter-gain-vs-bandwidth.bsc": {
+    "name": "密勒效应：增益 83 的共射极级带宽只有增益 8 的七分之一",
+    "description": "两个共射极级源电阻均为 10 kΩ，只有集电极电阻不同，分别为 1 kΩ 和 100 Ω。2N3904 的集基电容 3.6 pF 在输入端被乘以 1 加增益，因此增益 83 的那级在基极看上去像 300 pF，增益 8 的那级像 33 pF。从源端测得的 −3 dB 点分别为 0.67 MHz 和 4.5 MHz。"
+  },
+  "transistor-amplifiers/two-transistor-constant-current-sink-supply-sweep.bsc": {
+    "name": "双晶体管电流沉：62 Ω 检测电阻从 4 V 电源起设定 10 mA",
+    "description": "输出管发射极的 62 Ω 电阻承载负载电流。当其上电压达到一个基射结压降约 0.62 V 时，第二个晶体管开始从第一个抽取基极电流，把电流保持在 10 mA。电源从 0 扫到 15 V 显示电流在 4 V 时达到 10.0 mA，之后到 15 V 只缓慢升到 10.8 mA。"
+  },
+  "transistor-amplifiers/mosfet-totem-pole-gate-driver-npn-pnp-switching-speed.bsc": {
+    "name": "NPN/PNP 图腾柱栅极驱动：用 100 ns 而不是 4 µs 开关功率 MOSFET",
+    "description": "源电阻 1 kΩ 的逻辑输出驱动 IRF540 类 MOSFET 的栅极，其栅极电容约 1.5 nF，开关过程中更大。直接驱动时栅极上升需 4.2 µs、下降需 4.7 µs。在逻辑输出与栅极之间加一对 2N3904/2N3906 射极跟随器来提供栅极电流后，边沿变为 100 ns 和 120 ns，晶体管处于半开状态的时间大幅缩短。此时栅极只能到达比 10 V 电源低一个基射压降的位置。"
+  },
+  "transistor-amplifiers/common-emitter-emitter-bypass-capacitor-gain-and-low-frequency-corner.bsc": {
+    "name": "发射极旁路电容：共射极级有无 100 µF 跨接发射极电阻的对比",
+    "description": "两个相同的共射极级，集电极电阻 1 kΩ、发射极 470 Ω，只有旁路电容不同。没有它时发射极电阻几乎反馈全部信号，从 1 kΩ 源看增益仅 1.9，约等于两电阻之比。跨接 100 µF 后发射极对信号接地，增益为 55（35 dB），其低频拐点在 105 Hz，低于此频率电容不再视为短路。"
+  }
+}

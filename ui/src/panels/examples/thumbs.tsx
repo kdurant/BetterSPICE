@@ -21,7 +21,7 @@ const EXS: Record<string, string> = {
 };
 
 function pick(e: ExampleEntry): string {
-  const s = `${e.name} ${e.category}`.toLowerCase();
+  const s = `${e.path} ${e.category}`.toLowerCase();
   const rules: [RegExp, string][] = [
     [/sepic|ćuk|cuk/, 'sepic'], [/flyback|forward|push-pull|isolated|transformer/, 'fly'], [/boost|pfc/, 'boost'], [/buck|converter/, 'buck'],
     [/control|digital control|mcu|pid|rhai|ctrl/, 'ctrl'], [/filter|rc |low-pass|high-pass|notch|rl /, 'rc'], [/oscillat|555|astable|clock/, 'osc'],

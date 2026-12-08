@@ -1,0 +1,122 @@
+{
+  "rf/l-match-50-to-200-ohm.bsc": {
+    "name": "L 型阻抗匹配网络：10 MHz 下 50 Ω 到 200 Ω",
+    "description": "串联电感（1.38 µH）与并联电容（138 pF）把 200 Ω 负载变换为从源看去的 50 Ω（Q = 1.73）。上方电路直接连接源与负载，向负载输送 1.6 V 峰值。匹配网络给出 2 V：负载获得最大可用功率（比直接连接多 25% 电压、56% 功率）。"
+  },
+  "rf/pi-and-t-attenuator-10db.bsc": {
+    "name": "Pi 型与 T 型电阻衰减器：50 Ω 下 10 dB",
+    "description": "50 Ω 源与负载之间的经典 10 dB 衰减器：Pi 型（96 Ω、71 Ω、96 Ω）与 T 型（26 Ω、35 Ω、26 Ω）。两者在输入输出都保持 50 Ω 匹配，并精确衰减 3.16 倍，1 V 输入在各频率（直到寄生参数起作用）都给出 0.316 V 输出。"
+  },
+  "rf/am-modulator-multiplier-with-detector.bsc": {
+    "name": "用模拟乘法器产生 AM 并用二极管检波",
+    "description": "W = X·Y/10 + Z：Y 与 Z 接 100 kHz 载波，X 接 2 kHz、5 V 消息，输出为载波 × (1 + X/10)，即 50% 幅度调制。二极管、1 nF 电容与 20 kΩ 电阻（τ = 20 µs，介于载波与消息周期之间）恢复 2 kHz 包络。"
+  },
+  "rf/crystal-radio-am-receiver.bsc": {
+    "name": "矿石收音机式 AM 接收机（调谐 LC、二极管检波）",
+    "description": "“天线”是 200 kHz 载波加两个 5 kHz 边带（共同构成 50% 调制的 AM 波，由三个串联源组成）。L1 = 1 mH 与 C1 = 586 pF（再加 47 pF 天线电容）调谐到 200 kHz。D1 与 C2 整流并滤除载波，在 R2 上留下 5 kHz 音频，经耦合电容送到耳机电阻。"
+  },
+  "rf/multiplier-mixer-downconversion.bsc": {
+    "name": "混频器：乘法器下变频（110 kHz RF 与 100 kHz LO）",
+    "description": "模拟乘法器对 RF 输入（110 kHz）与本振（100 kHz）求积，产生差频（10 kHz）与和频（210 kHz）。其后的 RC 低通（转折 16 kHz）通过 10 kHz 中频，并把和频衰减约 22 dB。"
+  },
+  "rf/single-diode-mixer.bsc": {
+    "name": "单二极管混频器",
+    "description": "1 MHz 本振（2 V）与 1.1 MHz 信号（0.5 V）相加后加在二极管上。其非线性产生和频、差频（及谐波）。输出端 RC 低通保留 100 kHz 差频。"
+  },
+  "rf/tuned-if-amplifier-10p7mhz.bsc": {
+    "name": "10.7 MHz 调谐中频放大器",
+    "description": "共射级以并联 LC 谐振回路（2.2 µH、100 pF）为负载，谐振在 10.7 MHz：增益在此达到峰值、两侧下降（频率响应图显示频带：-3 dB 为 10.33 至 10.88 MHz，宽 0.55 MHz，峰值在 10.57 MHz、增益 340）。5 mV 幅度的 10.7 MHz 输入在输出给出约 1.3 V（增益约 270）。"
+  },
+  "rf/bias-tee.bsc": {
+    "name": "偏置器：DC 与 RF 的合并",
+    "description": "射频扼流圈（100 µH）把 5 V 直流馈到线上，1 nF 电容通过 10 MHz 信号并阻挡直流进入源。50 Ω 负载同时得到两者：5 V 直流上叠加 1 V RF，两个源互不干扰。"
+  },
+  "rf/crystal-resonance-sweep.bsc": {
+    "name": "石英晶体：串联与并联谐振",
+    "description": "10 MHz 晶体（Butterworth-Van Dyke 模型：动生支路加并联电容）与 50 Ω 源和 50 Ω 负载串联。频率响应显示串联谐振处极窄的通带，其上方不远处并联谐振处有陷波。Q 为数万。串联谐振在 9.9985 MHz，陷波在 10.010 MHz。20 µs 瞬态几乎不振铃（晶体需要约 0.5 ms），因此 AC 扫描才是实质内容。"
+  },
+  "rf/lumped-wilkinson-power-divider.bsc": {
+    "name": "集总元件 Wilkinson 功分器，10 MHz",
+    "description": "每段 λ/4 用其 pi 等效替代（1.13 µH，两端各 225 pF），两个输出经 100 Ω 隔离电阻相连。输入均分：输入电压的 0.707 到达每个 50 Ω 端口，两端口等负载时隔离电阻无电流。"
+  },
+  "rf/lumped-quarter-wave-transformer.bsc": {
+    "name": "集总四分之一波长阻抗变换器：50 Ω 到 100 Ω",
+    "description": "Z = 70.7 Ω（√(50 × 100)）的 λ/4 线把 100 Ω 负载匹配到 50 Ω 源。此处以集总 pi 等效替代（10 MHz 下 1.125 µH，两端各 225 pF）：2 V 源时负载电压升到匹配值 1.41 V，而非直接连接时的 1.33 V。"
+  },
+  "rf/fm-vco-and-frequency-to-voltage.bsc": {
+    "name": "用 VCO 产生 FM 并用二极管泵频率解调",
+    "description": "1 kHz 消息（2.5 V ± 1 V）调谐 VCO 模块（中心 100 kHz，每伏 20 kHz，即 ±20 kHz 频偏）。电容-二极管泵把每个周期变成固定电荷包，因此滤波后的平均电压正比于瞬时频率，从而恢复消息。"
+  },
+  "rf/saw-filter-lna-receiver-chain.bsc": {
+    "name": "433 MHz 接收前端：SAW 滤波器、低噪声放大器与衰减器",
+    "description": "天线信号（以 50 Ω 源建模）经插入损耗 2.5 dB 的 433.92 MHz SAW 滤波器、15 dB 增益放大模块和 6 dB 衰减器，后者设定电平与输出匹配。428 至 440 MHz 的扫描显示窄通带与中心处的净增益。"
+  },
+  "rf/rf-transmitter-pa-pad-dipole.bsc": {
+    "name": "射频发射链：功率增益模块、衰减器、巴伦与偶极天线",
+    "description": "来自 50 Ω 源的 433.92 MHz 载波驱动 20 dB 增益模块，再经把它与天线隔离的 3 dB 衰减器、1:1 巴伦和 73 Ω 半波偶极天线（辐射电阻负载）。巴伦把不平衡电缆变为偶极所需平衡馈电，1 MΩ 电阻为浮空馈电提供到地的直流路径以泄放静电。"
+  },
+  "rf/balun-1-4-folded-dipole-match.bsc": {
+    "name": "1:4 巴伦把 50 Ω 同轴匹配到 200 Ω 折合偶极",
+    "description": "折合偶极天线的辐射电阻约 200 Ω，是电缆 50 Ω 的四倍，且为平衡。1:4 巴伦兼具两者：把阻抗升高四倍（匝比 2）并转为平衡馈电。匹配后源输出其全部可用功率。一腿到地的 1 MΩ 电阻泄放静电。"
+  },
+  "rf/ceramic-resonator-8mhz-impedance-sweep-series-parallel.bsc": {
+    "name": "8 MHz 陶瓷谐振子的阻抗：串联与并联谐振",
+    "description": "陶瓷谐振子有两个相近的谐振：串联谐振处阻抗最小（仅动生电阻 10 Ω），略高处并联谐振处阻抗最大。谐振子串联 100 Ω 电阻把其阻抗变为分压，可由 AC 扫描显示：输出在串联谐振 7.72 MHz 处下陷 17 dB，在并联谐振 8.16 MHz 处回到 0 dB。振荡电路工作于两者之间的频率，这就是该器件标称 8 MHz 位于二者之间的原因。"
+  },
+  "rf/ceramic-resonator-3-pin-8mhz-band-pass-sweep.bsc": {
+    "name": "三引脚陶瓷谐振子作 8 MHz 窄带通滤波器",
+    "description": "三引脚陶瓷谐振子内置两只 15 pF 负载电容，从其输入、输出引脚接到中间接地引脚。置于两只 1 kΩ 电阻之间，它构成具有谐振形状的带通滤波器：AC 扫描显示 7.90 MHz 处 -6.3 dB 峰，其上方 8.1 MHz 处抑制 -35 dB。这就是谐振子无需额外元件即可作窄带中频或参考滤波器的用法。"
+  },
+  "rf/saw-433-mhz-transmitter-harmonic-filter-chip-antenna.bsc": {
+    "name": "433.92 MHz 发射机：增益模块、3 dB 衰减器、SAW 滤波器与片式天线",
+    "description": "钥匙扣发射机的 433.92 MHz 载波经增益模块（12 dB，50 Ω）、3 dB 衰减器、SAW 带通滤波器（宽 1.5 MHz，损耗 2.5 dB）进入片式天线。滤波器通过载波并抑制 867.84 MHz 二次谐波。衰减器使滤波器看到干净的 50 Ω。300 MHz 至 1.5 GHz 的 AC 扫描显示通带与谐波抑制。"
+  },
+  "rf/ferrite-feedthrough-clean-supply-for-433-mhz-receiver-lna.bsc": {
+    "name": "磁珠与穿心电容让 433 MHz LNA 电源免受开关噪声",
+    "description": "小型射频板的 3.3 V 电源轨带有开关变换器产生的 200 mV 峰峰值、2 MHz 噪声。电源轨与低噪声放大器电源引脚之间的 600 Ω 磁珠和 100 nF 穿心电容构成转折 0.5 MHz 的二阶低通。放大器输入为 50 Ω 天线，输出为 50 Ω 负载。AC 扫描显示该滤波器，瞬态显示电源引脚处的噪声。"
+  },
+  "rf/balun-1-1-half-wave-dipole-868-mhz-saw-pad-return-loss.bsc": {
+    "name": "868 MHz 半波偶极经 1:1 巴伦、SAW 滤波器与 3 dB 衰减器馈电",
+    "description": "868 MHz 发射机的同轴不平衡，半波偶极平衡，1:1 巴伦连接二者。偶极辐射电阻 73 Ω，与 50 Ω 线略有失配。SAW 滤波器（宽 2 MHz、损耗 2.5 dB）前的 3 dB 衰减器把发射机看到的反射（以分贝计）减半。AC 扫描显示通带与输入端反射电平。"
+  },
+  "rf/balun-1-2-twisted-pair-100-ohm-balanced-antenna-feed.bsc": {
+    "name": "1:2 巴伦经 5 m 双绞线馈送平衡 100 Ω 天线",
+    "description": "50 Ω 发射机经 5 m 双绞线向 100 Ω 平衡天线馈电。1:2 巴伦把不平衡 50 Ω 变为平衡 100 Ω，这正是双绞线传输（其差分阻抗约 100 Ω）且天线呈现的阻抗。各部分均为 100 Ω 时线路匹配，发射机处电压不随频率变化。天线为 200 Ω 时线路出现驻波。"
+  },
+  "rf/differential-microstrip-pair-100-ohm-termination-reflections.bsc": {
+    "name": "FR-4 上的 100 Ω 差分微带对：匹配时与去掉端接后",
+    "description": "两个 10 Ω CMOS 驱动器把 1 V 差分边沿送入 FR-4 上 20 cm 的边耦合微带对（线宽 0.15 mm、间距 0.2 mm、距平面 0.1 mm）。该对约 100 Ω 差分，两线间 100 Ω 电阻端接，边沿在 1.15 ns 后到达且无反射。去掉电阻后，远端过冲到最终电平的两倍以上，线路振铃。"
+  },
+  "rf/vcxo-pull-against-reference-xor-phase-detector.bsc": {
+    "name": "压控晶体振荡器与参考对比及 XOR 鉴相器",
+    "description": "1 MHz 参考振荡器与 1 MHz 压控晶体振荡器（VCXO，牵引范围 400 ppm）送入 XOR 门和 RC 滤波器。控制电压在电源中点时两者频率相同，滤波器输出不变。1 ms 时控制电压跳到 5 V，VCXO 快 400 Hz，两者相位漂移，滤波器输出以 400 Hz 差频呈三角波起伏。这是晶体锁相环的前端。"
+  },
+  "rf/colpitts-lc-oscillator-10mhz-bjt.bsc": {
+    "name": "双极晶体管 10 MHz Colpitts LC 振荡器",
+    "description": "晶体管与 L1（2.2 µH）及两只串联 220 pF 电容（110 pF）构成的谐振回路振荡于 1/(2π√(LC)) = 10.2 MHz。电容分压 C1、C2 把部分发射极信号反馈到基极。t = 0 加上 9 V 电源后振荡自行起振，约 15 µs 内增长，稳定在输出 6.4 V 峰峰值、频率 10.17 MHz。"
+  },
+  "rf/am-envelope-detector-diode-rc-455khz.bsc": {
+    "name": "455 kHz 载波的二极管 RC 包络检波器",
+    "description": "AM 信号是载波加两个边带。此处 1 V、455 kHz 载波与 454 kHz、456 kHz 的两个 0.2 V 边带（三个串联源）构成被 1 kHz 音调 40% 调制的载波。肖特基二极管配 10 kΩ 与 2.2 nF 滤波器跟随峰值，DET 在 0.31 V 至 1.12 V 间变化，1 µF 电容去除直流，留下 0.83 V 峰峰值的 1 kHz 音调。"
+  },
+  "rf/butterworth-lc-low-pass-7th-order-100mhz-50-ohm.bsc": {
+    "name": "50 Ω 系统中 100 MHz 七阶 Butterworth LC 低通滤波器",
+    "description": "50 Ω 源与 50 Ω 负载之间四个电容（15、56、56、15 pF）与三个电感（100、160、100 nH）构成的梯形网络，形成 -3 dB 点在 100 MHz 的七阶 Butterworth 低通。通带至 80 MHz 平坦在 0.2 dB 内，响应在 120 MHz 比通带低 10.6 dB、200 MHz 低 42 dB、300 MHz 低 67 dB。负载处 6.02 dB 电平来自两个 50 Ω 电阻的分压。"
+  },
+  "rf/pi-matching-network-10-to-50-ohm-13-56-mhz.bsc": {
+    "name": "Pi 匹配网络：13.56 MHz 下把 10 Ω 功放输出匹配到 50 Ω 负载",
+    "description": "最佳负载 10 Ω 的功率放大级须在 13.56 MHz 驱动 50 Ω 天线。按加载 Q 为 5 设计的 2.4 nF、159 nH、1.17 nF Pi 网络把 50 Ω 变换到 10 Ω。13.56 MHz 下源输出其全部可用功率，表现为负载处比直接分压高 +0.97 dB。该网络同时是低通滤波器：27.12 MHz 二次谐波低 25 dB，40.68 MHz 三次谐波低 37 dB。"
+  },
+  "rf/schottky-diode-rf-limiter-protects-receiver-input.bsc": {
+    "name": "肖特基二极管射频限幅器保护接收机输入免受强信号",
+    "description": "50 Ω 线两端反并联的两只肖特基二极管把接收机输入电压限制在约 0.45 V 峰值（即 3 dBm），无论信号多强。50 Ω 后 5 V 峰值的 10 MHz 信号（很强的 24 dBm）在 LNA 处被削到 0.45 V。0.2 V 弱信号原样通过为 0.1 V，1 V 信号则已被限制到 0.35 V。"
+  },
+  "rf/varactor-tuned-lc-tank-voltage-controlled-resonance.bsc": {
+    "name": "变容二极管调谐 LC 回路：直流电压使谐振从 26 移到 46 MHz",
+    "description": "1 µH 电感与变容二极管（0 V 时 40 pF）并联，按 1/(2π√(LC)) 谐振。变容管经 100 kΩ 电阻从调谐电压反偏，并经 1 nF 电容耦合到回路，因此调谐电压改变其电容及谐振频率。AC 扫描显示 0 V 时 25.7 MHz、2 V 时 33.5 MHz、5 V 时 39.8 MHz、10 V 时 46.0 MHz 的峰。"
+  },
+  "rf/transmission-line-open-stub-notch-filter-900mhz.bsc": {
+    "name": "开路传输线短截线作 900 MHz 陷波滤波器",
+    "description": "跨接 50 Ω 线的四分之一波长开路短截线在其谐振频率处呈短路，从而从信号中去除该频率。此处 55 mm 理想线（50 Ω，速度因子 0.66）在 900 MHz 为四分之一波长。AC 扫描显示 900 MHz 处深于 69 dB 的陷波、800 MHz 与 1.0 GHz 处 9.6 dB 衰减，以及 2.7 GHz 处短截线为四分之三波长时的第二个陷波。其余频率电平为两个 50 Ω 电阻的 -6.02 dB。"
+  }
+}

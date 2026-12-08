@@ -1,0 +1,110 @@
+{
+  "batteries-and-charging/battery-internal-resistance.bsc": {
+    "name": "脉冲负载下的电池内阻",
+    "description": "一节锂离子电芯（3.7 V，内阻 50 mΩ）为 10 Ω 待机负载供电。每 50 ms 并上 1 Ω 负载持续 20 ms，脉冲期间端电压下跌 I·R ≈ 0.2 V，这就是手机发射时看到的压降。"
+  },
+  "batteries-and-charging/linear-cccv-charger.bsc": {
+    "name": "锂离子电芯线性 CC/CV 充电器",
+    "description": "限流型 4.2 V 稳压器就是最简单的 CC/CV 充电器：电芯电压低时由 0.5 A 限流决定电流（恒流）；电压接近 4.2 V 后电流逐渐减小（恒压）。电芯用 3.6 V、内阻 0.15 Ω 的电池表示。调高其电压即可看到电流衰减。"
+  },
+  "batteries-and-charging/diode-or-power-path.bsc": {
+    "name": "二极管或路供电：USB 或电池",
+    "description": "D1 和 D2 把较高的那一路送到 3.3 V LDO。USB（5 V）在位时电池不供电；20 ms 时 USB 消失，电池（3.9 V）无缝接管，3.3 V 轨不会跌落。"
+  },
+  "batteries-and-charging/solar-blocking-diode.bsc": {
+    "name": "经阻塞二极管充电的太阳能板",
+    "description": "“太阳能板”是 20 V 电源串 15 Ω，输出模拟一天的光照：夜间 0 V，正午最强。只有板电压高于电池电压加一个二极管压降时，D1 才允许它为 12.6 V 电池充电，并在夜间阻止电池反向灌入太阳能板。"
+  },
+  "batteries-and-charging/low-battery-monitor.bsc": {
+    "name": "用比较器实现的低电量监测",
+    "description": "R1/R2 把电池电压分压到 1/3，比较器将其与 1.2 V 基准比较；电池低于约 3.6 V 时点亮告警 LED（经 R3 接地）。高于该值时比较器输出为低，LED 不亮。V1 模拟从 4.2 V 放到 3.0 V 的电芯。"
+  },
+  "batteries-and-charging/powerbank-boost.bsc": {
+    "name": "移动电源：锂离子电芯经升压模块到 5 V",
+    "description": "行为级 Boost 模块（效率 92 %）把 3.7 V 电芯升到 5 V，供 1 A USB 负载。电芯需提供 P_out / (η·V_cell) ≈ 1.5 A，比负载电流高 50 %。同时观察两者。"
+  },
+  "batteries-and-charging/tp4056-liion-charger.bsc": {
+    "name": "TP4056 单节锂离子充电器",
+    "description": "TP4056 类线性充电器：R_PROG = 1.2 kΩ 设定 1 A（I = 1200/R）。已放电的电芯（荷电 10 %，1 A 电流下端口 3.62 V）先恒流充电，再在 4.2 V 恒压；0.395 s 时电流降到设定值的 10 % 以下，CHRG 输出变高（3.9 V）（本例未接 STDBY）。电芯用 0.1 mAh 的微型模型，满充只需不到一秒的仿真时间。"
+  },
+  "batteries-and-charging/lm317-nimh-constant-current-charger.bsc": {
+    "name": "LM317 恒流 NiMH 充电器",
+    "description": "LM317 配 R1 = 12.5 Ω，向 2 节 NiMH 电池组（标称 2.4 V）强制灌入 100 mA，与其电压无关：200 mAh 电池组充电时电压上升（模型为 0.05 mAh，约一秒充满），电流保持恒定。供电关断时二极管阻止反向电流。"
+  },
+  "batteries-and-charging/solar-cell-iv-power-curve.bsc": {
+    "name": "太阳能板 I-V 与功率曲线",
+    "description": "36 片电池的组件（Isc 1 A，Voc 21.6 V）由斜坡电子负载加载：电流在 17 V 附近的拐点前保持平坦（电流源区），之后在 Voc 处降到零。扫描中各点 V 乘 I 即得功率曲线，在最大功率点达到峰值：17.9 V、0.90 A 时 16.2 W（填充因子 0.75 × 21.6 V × 1 A = 16.2 W）。"
+  },
+  "batteries-and-charging/li-ion-discharge-curve.bsc": {
+    "name": "恒负载下的锂离子电芯放电曲线",
+    "description": "1 mAh 的微型锂离子电芯（满电 4.2 V）为 100 Ω 负载供电：端电压等于该化学体系的开路曲线（3.7 V 附近的平台，3.4 V 以下进入拐点，88 s 到达，100 s 结束时 2.99 V）减去 I·R 压降。荷电状态由电流积分得到。仿真时间经过压缩以便观察。"
+  },
+  "batteries-and-charging/supercap-backup-ride-through.bsc": {
+    "name": "超级电容备份（掉电保持）与二极管或路",
+    "description": "10 F 级超级电容（此处缩放为 1 F）经 10 Ω 电阻和二极管 D3 从 5 V 轨充电（D3 防止电阻把它泄放到已失效的轨上），40 ms 轨消失时通过第二个二极管为负载供电：负载电压只按放电斜率 I/C 加上二极管压降缓慢下降，不会直接掉电。"
+  },
+  "batteries-and-charging/two-cell-shunt-balancing.bsc": {
+    "name": "带齐纳分流均衡的两节串联充电器",
+    "description": "两节荷电不同的锂离子电芯（50 % 和 95 %）由限流电源串联充电。每节各有一个 4.1 V 齐纳分流：较满的电芯达到 4.1 V 后，其齐纳管分流充电电流，另一节继续充到同一水平。"
+  },
+  "batteries-and-charging/liion-undervoltage-cutoff-versus-unprotected.bsc": {
+    "name": "锂离子过放：带切断开关的停在 3.2 V，无保护的电芯继续放电",
+    "description": "两节相同的小型锂离子电芯（起始荷电 30 %）为同一个 10 Ω 负载供电。一节带 3.25 V 阈值、100 mV 回差的比较器：电芯降到 3.2 V 时断开开关，只有回到 3.3 V 才重新闭合，而负载撤掉后电芯电压的恢复达不到 3.3 V。另一节没有保护，一直放到放电曲线末端 2.96 V。受保护的电芯停在 3.2 V，静置后回到 3.23 V，保留了剩余电量。"
+  },
+  "batteries-and-charging/dw01a-liion-protection-short-circuit.bsc": {
+    "name": "DW01A 加两只 MOSFET 的锂离子电芯保护：负载短路",
+    "description": "DW01A 保护 IC 监测单节锂离子电芯。负极回路中两只串联 N 沟道 MOSFET 作为开关：Q1（栅极 OD）切断放电，Q2（栅极 OC）切断充电。IC 通过 CS 检测 MOSFET 两端电压。10 Ω 负载只产生几十毫伏，但 30 ms 发生短路时 CS 超过 0.15 V，IC 在 10 ms 后关断 Q1，使电芯与短路点隔离。"
+  },
+  "batteries-and-charging/dw01a-overcharge-cutoff-wrong-charger.bsc": {
+    "name": "充电器输出过高时 DW01A 的锂离子过充切断",
+    "description": "一节接近满电的锂离子电芯接到错误的充电器上：5.6 V 电源串 1 Ω，没有限流。充电电流升到 1 A 以上，电芯端口超过 4.25 V。DW01A 等过充延时 80 ms 后通过 OC 关断充电 MOSFET Q2，电芯停止进流，稳定在自身的开路电压。"
+  },
+  "batteries-and-charging/dw01a-overdischarge-cutoff-and-charger-release.bsc": {
+    "name": "DW01A 的锂离子过放切断及接入充电器后的恢复",
+    "description": "锂离子电芯经 DW01A 保护开关为 10 Ω 负载供电。电芯电压低于过放阈值（此处设为 3.0 V）时，IC 在 40 ms 后关断放电开关 Q1，断开负载。电芯随后静置在自身电压，直到 1 s 接入充电器：充电电流经 Q1 的体二极管，电芯电压超过 3.1 V，IC 重新导通 Q1。"
+  },
+  "batteries-and-charging/mcp73831-liion-charger-usb-status-led.bsc": {
+    "name": "MCP73831 USB 锂离子充电器带状态 LED",
+    "description": "MCP73831 线性充电器从 USB 口取 5 V 为单节锂离子电芯充电。编程电阻设定快充电流：1000 / 2 kΩ = 500 mA。电芯先恒流充电至 4.2 V，再恒压充电、电流逐渐减小。充电进行中 STAT 引脚把 LED 拉低点亮。小容量电芯模型两秒左右即可充满。"
+  },
+  "batteries-and-charging/offline-flyback-variant-bridge-lead-acid-charger.bsc": {
+    "name": "离线开关电源 IC 配桥式整流，作为 12 V 铅酸电池的 125 mA 充电器",
+    "description": "VIPer22A 类离线开关电源 IC（供电脚为 VDD，10 V）在限流模式下工作，从全波整流的 230 V 市电向 12 V 铅酸电池输出恒定 125 mA，这种涓流充电无需工频变压器。反馈脚接源极。电池电压上升而电流保持 125 mA。该 IC 模型为平均模型：输入电流等于输出电流。"
+  },
+  "batteries-and-charging/tp4056-li-ion-charger-ntc-temperature-window.bsc": {
+    "name": "TP4056 锂离子充电器：超出 NTC 温度窗口即暂停",
+    "description": "TP4056 类线性充电器以 1 A 为锂离子电芯充电（PROG 接 1.2 kΩ）。TEMP 脚分压中的 10 kΩ NTC 热敏电阻使充电仅在引脚电压处于电源的 45 % 到 80 % 之间时进行，此处约为 8 °C 到 46 °C。25 °C 时电芯进 1 A，CHRG 灯亮；NTC 读到 50 °C 时充电器停止，电流降到零。"
+  },
+  "batteries-and-charging/constant-current-battery-discharge-tester-op-amp-mosfet.bsc": {
+    "name": "运放、MOSFET 与分流电阻构成的电池恒流放电测试器",
+    "description": "运放驱动 N 沟道 MOSFET 的栅极，把 0.5 Ω 分流电阻两端电压稳定在 0.25 V，因此无论电池电压如何都以 0.500 A 放电。2 mAh 的微型锂离子模型（使整个放电过程装进 13 s 仿真）从 95 % 荷电开始，电压由起始的 4.06 V 经 3 s 时 3.86 V、9 s 时 3.63 V、12 s 时 3.39 V 下降，13 s 时快速跌到 3.09 V，测试在略高于 3.0 V 截止点处结束。电流乘时间即得容量。"
+  },
+  "batteries-and-charging/coin-cell-pulse-load-voltage-sag-bulk-capacitor.bsc": {
+    "name": "纽扣电池带脉冲负载：小型无线设备为何需要储能电容",
+    "description": "CR2032 类纽扣电池内阻 15 Ω，29 mA 的无线发射脉冲会把电压拉低 0.4 V：每 100 ms 出现 1 ms 的 29 mA 脉冲，电源从 3.0 V 掉到 2.61 V，低于许多芯片的最低电压。并在电池两端的 220 µF 电容承担了大部分脉冲电流，压降减到 0.12 V（脉冲末尾 2.88 V）。脉冲之间电池再慢慢给电容充电。"
+  },
+  "batteries-and-charging/lifepo4-cc-cv-linear-charger-chgctl-pass-fet.bsc": {
+    "name": "带充电控制器的 LiFePO4 电芯充电器：先恒流后恒压",
+    "description": "LiFePO4 电芯（标称 3.2 V，满充 3.6 V）由充电控制器和外部 P 沟道通路开关从 5 V 充电。控制器通过 0.1 Ω 检测电阻测量电流，先保持 0.5 A 直到电芯达到 3.60 V，然后保持 3.60 V，电流低于 50 mA 时结束充电。0.6 mAh 的小电芯模型从 5 % 荷电开始：1 s 内电压由 2.81 V 升到 3.30 V，在 3.3 到 3.4 V 平台上保持到 3.5 s，4.0 s 达到 3.59 V，4.2 s 充电结束。"
+  },
+  "batteries-and-charging/li-ion-fuel-gauge-four-led-comparator-ladder.bsc": {
+    "name": "四只 LED 加比较器阶梯的锂离子电量指示",
+    "description": "电芯电压经电阻阶梯得到四个抽头，四个比较器分别将各抽头与 1.8 V 基准比较。电芯电压下降时四只 LED 依次熄灭：D4 低于 3.98 V、D3 低于 3.78 V、D2 低于 3.58 V、D1 低于 3.29 V。此处电芯电压在 100 ms 内从 4.2 V 降到 3.0 V，LED 分别在 18.5、35.0、51.3 和 76.0 ms 熄灭。点亮时每只 LED 通过 8.4 mA。"
+  },
+  "batteries-and-charging/battery-voltage-measurement-switched-divider-zero-standby-drain.bsc": {
+    "name": "待机零耗流的开关分压式电池电压测量",
+    "description": "两只 470 kΩ 电阻组成的分压把电芯电压减半供 ADC 使用，但它会一直消耗 4.3 µA，对长期休眠的电池供电传感器来说太大。串联的 P 沟道 MOSFET 只在单片机把栅极拉低时接通分压，每 100 ms 接通 2 ms。ADC 节点的 1 nF 电容在脉冲末尾达到 2.03 V，即 4.07 V 电芯电压的一半，电芯平均电流为 0.09 µA。"
+  },
+  "batteries-and-charging/lead-acid-float-charger-chgctl-12v.bsc": {
+    "name": "带充电控制器的 12 V 铅酸电池浮充充电器",
+    "description": "这是充电控制器的浮充版本：经外部 P 沟道开关从 15 V 电源为 12 V 铅酸电池（六节）充电。先限流 1 A，然后把电池保持在 13.0 V。它从不终止：电池充满后仍有约 0.16 A 的涓流，由浮充电压和电池内阻决定。"
+  },
+  "batteries-and-charging/li-ion-cc-cv-linear-charger-chgctl-pass-fet.bsc": {
+    "name": "带充电控制器、P 沟道通路开关和检测电阻的锂离子线性充电器",
+    "description": "充电控制器（chgctl，先恒流后恒压）从 5 V 输入驱动外部 P 沟道开关的栅极，并检测与电芯串联的 0.1 Ω 电阻。深度放电的电芯在 3.3 V 以下先只进 50 mA（预充），然后 0.5 A 直到 4.2 V，之后保持 4.2 V 而电流下降，低于 50 mA 时停止充电。0.3 mAh 的小电芯模型使整个循环装进 3.5 s。"
+  },
+  "batteries-and-charging/solar-lead-acid-float-charger-chgctl.bsc": {
+    "name": "太阳能板经充电控制器为 12 V 铅酸电池浮充",
+    "description": "36 片电池的太阳能板（开路 21.6 V，满日照短路电流 0.6 A）经阻塞二极管、浮充模式的充电控制器和 P 沟道开关为 12 V 铅酸电池充电。弱光（600 W/m²）时太阳能板只有 0.35 A，开关全开。满日照时控制器把电流限制在 0.4 A。电池达到 13.0 V 后即保持在该电压，电流降到约 0.18 A。"
+  }
+}

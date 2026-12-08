@@ -1,0 +1,74 @@
+{
+  "data-converters/flash-adc-3bit.bsc": {
+    "name": "3 位闪速 ADC",
+    "description": "电阻梯产生七个参考电压（5 V 的 k/8），七个比较器同时把输入与每个参考电压比较，结果是温度计码 T1..T7。优先编码器把它转换为 3 位结果 B2 B1 B0。这是最快的 ADC 架构，但需要 2^N − 1 个比较器。输入从 0 斜坡上升到 5 V。"
+  },
+  "data-converters/sar-adc-4bit-ctrl.bsc": {
+    "name": "4 位逐次逼近型 ADC",
+    "description": "SAR ADC 通过二分搜索确定编码：控制器（ctrl 模块）先试最高位，DAC 把试探编码转换为电压，比较器判断输入是否更高。该位被保留或清除，然后试下一位：4 位需要 4 次比较。结果 R3..R0 在每次转换后更新。输入缓慢斜坡上升。"
+  },
+  "data-converters/dual-slope-adc.bsc": {
+    "name": "双斜率积分 ADC",
+    "description": "第一阶段对未知输入积分固定的 2 ms，第二阶段对 −2.5 V 参考积分，直到积分器输出回到零：所需时间与输入成正比，由控制器计数。元件数值在结果中相互抵消，因此台式万用表采用这种方案。VIN 从 0.5 V 阶跃到 1.5 V 再到 2.4 V。DAC 显示数字结果。"
+  },
+  "data-converters/sigma-delta-modulator-discrete.bsc": {
+    "name": "一阶 Sigma-Delta 调制器（分立）",
+    "description": "运放积分器对输入和反馈的输出位求和，比较器检查其符号，D 触发器以 100 kHz 对其采样：反馈使位流的平均值等于输入。1 的密度跟随 1 kHz 正弦波。右侧的 RC 低通把 1 位位流平均回模拟信号。"
+  },
+  "data-converters/ramp-adc-counter.bsc": {
+    "name": "计数器（斜坡）ADC",
+    "description": "4 位计数器驱动 DAC 产生阶梯斜坡。比较器把它与输入比较，当阶梯达到输入时计数器时钟被门控关闭。此时计数值等于输入电压，每级为 5/16 V。计数器每 5 ms 清零一次以开始下一次转换。输入为 3.1 V。"
+  },
+  "data-converters/weighted-resistor-dac.bsc": {
+    "name": "二进制加权电阻 DAC",
+    "description": "四个电阻 10 k、20 k、40 k 和 80 k 把四个计数器位送入反相运放的求和节点，因此每一位贡献的电流是上一位的一半。输出为 −(5 V)(b3 + b2/2 + b1/4 + b0/8)：一个向负方向变化的 16 级阶梯。精密电阻使这种设计难以超过约 8 位，因此 R-2R 梯形网络取代了它。"
+  },
+  "data-converters/pwm-dac-rc-filter.bsc": {
+    "name": "带 RC 滤波的 PWM DAC",
+    "description": "PWM 模块把控制电压变成 20 kHz 方波，其占空比等于该电压（0 到 1 V 对应 0 到 100 %）。两级级联 RC 低通把它平均为 5 V × 占空比的直流输出。控制电压依次为 0.2、0.5 和 0.8 V，因此 OUT 稳定在约 1、2.5 和 4 V。滤波越多纹波越小，但响应越慢。"
+  },
+  "data-converters/dac-sine-generator-lut.bsc": {
+    "name": "由计数器、DAC 和查找表构成的信号发生器",
+    "description": "4 位计数器让 DAC 输出 16 级阶梯斜坡。查找表把该斜坡电压映射为正弦波的一个周期，RC 滤波器平滑这 16 个台阶。16 kHz 时钟得到 1 kHz 正弦波，这是直接数字合成（DDS）思想的缩影：改变查找表就改变波形。"
+  },
+  "data-converters/sample-and-hold-block.bsc": {
+    "name": "采样保持电路",
+    "description": "采样保持电路在控制引脚为高时跟随输入，为低时冻结最后的值，因此 500 Hz 正弦波变成阶梯波，ADC 可以从容地对其数字化。5 kHz 采样脉冲有 20 % 的时间为高。间隔期间输出保持，仅有很小的下垂。"
+  },
+  "data-converters/sample-and-hold-switch-opamp.bsc": {
+    "name": "由开关、电容和缓冲器构成的采样保持电路",
+    "description": "教科书电路：SAMPLE 为高时开关把输入接到 1 nF 保持电容，电压跟随运放读取电容而不对其加载，因此保持的电压几乎不下垂。SAMPLE 下降后，电容保持输入在该时刻的值。"
+  },
+  "data-converters/delta-modulator.bsc": {
+    "name": "增量调制器",
+    "description": "比较器检查输入是否高于阶梯逼近值，触发器以 50 kHz 对该位采样，运放积分器使逼近值按固定步长上升或下降：1 位流 D 就是全部数字输出。只要输入斜率在采样时间内不超过步长，逼近值就能跟随正弦波（否则发生斜率过载）。"
+  },
+  "data-converters/adc-oversampling-moving-average.bsc": {
+    "name": "带过采样和滑动平均滤波的 ADC",
+    "description": "8 位 ADC 以 40 kHz 对带有强 7 kHz 干扰的 200 Hz 正弦波采样，DAC 重建采样值，数字滑动平均滤波模块（FIR，8 抽头）对连续八个采样求平均。7 kHz 分量被衰减到约四分之一，200 Hz 信号通过：FILT 是干净信号，DACOUT 是未经滤波的转换输出。"
+  },
+  "data-converters/adc-driver-rc-filter-charge-kickback.bsc": {
+    "name": "ADC 输入驱动：为采样电容供电的 RC 滤波器",
+    "description": "SAR 转换器经 100 Ω 开关对 20 pF 采样，每次从空电容开始，采集窗口为 300 ns。直接由运放（300 kHz 增益带宽积）驱动时，电荷阶跃把它拉低 0.82 V。33 Ω 和 1 nF 滤波器在本地提供电荷：驱动器输出仅下陷 47 mV，采样值与输入相差在 5 mV 以内。时间常数为 3.3 µs 的滤波器对窗口来说太慢，采样值偏低 46 mV。"
+  },
+  "data-converters/adc-reference-decoupling-pulsed-load.bsc": {
+    "name": "ADC 参考引脚：转换脉冲需要本地电容",
+    "description": "SAR 转换器以 200 kHz 的频率、在 200 ns 的脉冲内从其参考引脚抽取 2 mA。输出电阻为 2 Ω 的廉价 2.5 V 参考在每个脉冲上跌落 4 mV，相当于 12 位转换器的好几个最低有效位。100 nF 电容在本地提供电荷，把纹波降到 2.5 mV。10 µF 配 0.3 Ω ESR 可得到 0.6 mV。参考源及其电容应紧靠引脚放置，并共用同一接地回路。"
+  },
+  "data-converters/anti-alias-filter-before-sampling-aliasing.bsc": {
+    "name": "抗混叠滤波器：以 10 kHz 采样的 9.5 kHz 干扰落到 500 Hz",
+    "description": "9.5 kHz 干扰被 10 kHz 采样保持电路采样。采样把它折叠到 500 Hz，正好落在目标频带中间，此后再也无法去除。没有滤波器时，保持信号在 500 Hz 上携带完整的 1 V。两级转折频率为 1.6 kHz 的 RC 节（加缓冲器使采样开关不对其加载）把混叠降低 30 dB 以上，同时几乎无衰减地通过 500 Hz。"
+  },
+  "data-converters/sample-and-hold-sar-adc-single-point-ground.bsc": {
+    "name": "8 位 SAR ADC 前的采样保持电路，采用单点模拟地连接",
+    "description": "500 Hz 正弦波（2.5 V 偏置，1.5 V 峰值）由采样保持电路每 200 µs 采样 40 µs。8 位 SAR ADC 在保持开始后 60 µs 上升的转换脉冲上转换保持值，因此转换期间输入不会变化。模拟地 AGND 与数字地通过一个网络连接点相连，即混合信号板采用的单点接地。"
+  },
+  "data-converters/battery-state-of-charge-lut-sample-and-hold.bsc": {
+    "name": "电池电量计：查找表把电芯电压转换为荷电状态",
+    "description": "锂离子电芯为负载供电，负载每 20 ms 中有 5 ms 把其电压拉低 0.15 V。采样保持电路仅在每个负载脉冲之前的 5 ms 安静期内采集电芯电压，保存电芯开路曲线的查找表把保持电压转换为荷电状态，比例尺为 1 V 对应 100 %。电芯在 70 ms 内从 4.15 V 降到 3.45 V。"
+  },
+  "data-converters/programmable-gain-amplifier-4052-adc-code-bar.bsc": {
+    "name": "用 4052 多路复用器的可编程增益放大器，由 ADC 读取并以 LED 条形码显示",
+    "description": "0.2 V 传感器信号送入带 10 kΩ 接地电阻的同相运放级。反馈电阻由 4052 模拟多路复用器的 X 半部分从四个值中选择，因此两条选择线把增益设为 2、5、10 或 20。8 位 ADC 读取输出，其编码点亮条形显示中的八只 LED。选择线每 2 ms 前进一步，从 0 计到 3。"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "switching-converters/buck-12v-to-5v.bsc": {
+    "name": "Buck 变换器：12 V 转 5 V，1 A",
+    "description": "M1 以 100 kHz、43.5 % 占空比斩波 12 V，L1 与 C1 将其平均为 5 V。观察三角波电感电流（约 1 A 上叠加 0.6 A 峰峰值）以及 M1 关断时二极管续流的波形。"
+  },
+  "switching-converters/sync-buck.bsc": {
+    "name": "带死区的同步 Buck",
+    "description": "M2 取代二极管：在 M1 关断 100 ns 后导通，并在 M1 再次导通前 200 ns 关断。死区期间由 M2 的体二极管续流。注意 SW 上短暂跌到 0 V 以下的下陷。"
+  },
+  "switching-converters/boost-5v-to-12v.bsc": {
+    "name": "Boost 变换器：5 V 转 12 V",
+    "description": "M1 导通时 L1 从 5 V 储能，关断时电感电压与输入叠加，D1 将其送到 C1。60 % 占空比下理想 Vout = Vin / (1 − D) = 12.5 V，稳定后为 12.4 V（开关与电感损耗），电流约 250 mA。"
+  },
+  "switching-converters/inverting-buck-boost.bsc": {
+    "name": "反相 Buck-Boost：12 V 转 −12 V",
+    "description": "M1 导通时 L1 从 12 V 储能，随后经 D1 把电流从输出节点抽出，因此 VOUT 为负：52 % 占空比下 Vout = −Vin·D/(1 − D) ≈ −12 V。"
+  },
+  "switching-converters/sepic.bsc": {
+    "name": "SEPIC：9 V 转 12 V",
+    "description": "SEPIC 可升压或降压而不反相：C1 将开关节点耦合到 L2，D1 为输出供电。58 % 占空比下 9 V 输入得到约 12 V 输出（仿真 12.2 V，理想 Vin·D/(1 − D) = 12.4 V）。将占空比降到 50 % 以下即可降压：45 % 时输出 7.1 V（理想 7.4 V）。两只电感均为 100 µH，使其电流在 24 Ω 负载下保持连续；若用 47 µH，每周期电流会降到零，45 % 占空比仍输出 9.1 V。"
+  },
+  "switching-converters/cuk.bsc": {
+    "name": "Ćuk 变换器：12 V 转 −12 V",
+    "description": "能量经 C1 传递：两只电感的电流平滑连续，因此输入和输出纹波都很低。50 % 占空比将 12 V 反相为约 −12 V。"
+  },
+  "switching-converters/flyback.bsc": {
+    "name": "带变压器和 RCD 钳位的反激变换器",
+    "description": "M1 导通时 T1 储能，关断时能量释放到次级（注意绕组极性：s1 接地）。D2、C2、R2 钳位漏感尖峰。1:1 匝比、33 % 占空比下，24 V 输入得到约 12 V 输出。"
+  },
+  "switching-converters/two-phase-buck.bsc": {
+    "name": "两相交错 Buck：12 V 转 5 V，2 A",
+    "description": "两相 Buck 相差 180° 汇入同一输出。每只电感电流纹波约 0.6 A，但其和（即输出电流）纹波小得多，且频率为 200 kHz：比较 I L1、I L2 和输出电压纹波。"
+  },
+  "switching-converters/buck-module-block.bsc": {
+    "name": "Buck 模块模型（MP1584 风格）负载阶跃",
+    "description": "一个行为级 Buck 模块（设定 5 V，效率 90 %，1 MHz 纹波）为每 5 ms 从 0.5 A 跳到 1.5 A 的负载供电。输入电流遵循 P_out / (η·V_in)。观察输出下陷并以 τ = 20 µs 恢复。"
+  },
+  "switching-converters/buck-discontinuous-mode.bsc": {
+    "name": "工作在断续导通模式（DCM）的 Buck 变换器",
+    "description": "小电感（4.7 µH）配轻载 10 Ω：电感电流在下一周期前降到零，因此 SW 在每个周期末浮空振荡，输出（约 7 V）高于 D·Vin = 3.6 V。若换成更大的 L（47 µH），同一电路将进入连续模式。"
+  },
+  "switching-converters/boost-discontinuous-mode.bsc": {
+    "name": "工作在断续模式（轻载）的 Boost 变换器",
+    "description": "仅 4.7 µH 电感配 50 Ω 负载时，Boost 电感电流每周期降到零，漏极自由振荡直到 M1 再次开关。输出远高于 Vin/(1 − D)（这里稳定后从约 5 V 升到 20 V，按断续模式公式为 20.9 V；0.8 ms 的仿真中仍在上升，为 17 V），因为每周期能量固定，无处可去。"
+  },
+  "switching-converters/forward-converter-single-switch.bsc": {
+    "name": "带复位绕组的单开关正激变换器",
+    "description": "导通期间变压器经 D1 直接把功率送到输出 LC 滤波器。M1 关断时，第三绕组和 D3 将励磁能量回馈到 48 V 输入，把漏极平台限制在 2Vin（96 V；稳定后漏感尖峰仍可达约 166 V，1 ms 仿真中的启动过程更严重）。理想 Vout = D · n · Vin = 0.45 × 0.5 × 48 = 10.8 V，稳定后实测 10.4 V（1 ms 仿真中仍在振荡）。"
+  },
+  "switching-converters/flyback-rcd-clamp.bsc": {
+    "name": "含漏感和 RCD 钳位的反激变换器",
+    "description": "变压器有 3 % 漏感（k = 0.97）：M1 关断时漏感能量使漏极产生尖峰。D2、C2、R2（RCD 钳位）吸收该能量，把漏极限制在约 Vin + 反射输出 + 钳位电压，而不是破坏性过冲。"
+  },
+  "switching-converters/push-pull-converter.bsc": {
+    "name": "推挽变换器",
+    "description": "初级中心抽头接 12 V。M1 和 M2 交替将两端拉地（每管 40 % 占空比，此处 50 kHz），使磁芯双向励磁。次级经二极管桥和 LC 滤波器整流。开关之间的死区可防止磁芯饱和。"
+  },
+  "switching-converters/half-bridge-converter.bsc": {
+    "name": "带中心抽头次级的半桥变换器",
+    "description": "两只 470 µF 电容将 48 V 输入分压。M1 和 M2 交替把初级一端（经隔直电容 C3）接到上或下母线，使变压器承受 ±24 V。中心抽头次级（总匝比 1:1，每半 ±12 V）与两只肖特基二极管全波整流。LC 滤波器将其平均为 24 V × 0.5 × 2 × 0.4（每管占空比）= 9.6 V 理想值，实测 9.4 V。"
+  },
+  "switching-converters/phase-shift-full-bridge.bsc": {
+    "name": "移相全桥变换器",
+    "description": "两个桥臂均以 50 % 占空比开关。右桥臂滞后左桥臂 54°，只有对角开关重叠时才有功率传输，因此移相角就是控制量。初级电压（PA − PB）是带零区间的准方波。次级整流加 LC 滤波得到约 9 V。"
+  },
+  "switching-converters/interleaved-three-phase-buck.bsc": {
+    "name": "三相交错 Buck",
+    "description": "三个 Buck 桥臂共用输出电容，彼此相差 120° 开关（100 kHz 下偏移 3.3 µs）。每相承担 3 A 负载的三分之一，三路三角波电感电流叠加后，纹波远小于单相，且频率为开关频率的三倍。"
+  },
+  "switching-converters/buck-switch-node-ringing-snubber.bsc": {
+    "name": "开关节点振铃与 RC 缓冲",
+    "description": "12 V 硬开关桥臂带 1 A 电流源负载，含 20 nH 回路电感和慢恢复二极管：开通时二极管电容与回路电感在约 20 MHz 振荡，SW 节点过冲到约 21 V。RC 缓冲（3.3 Ω + 1 nF）可将其阻尼。断开 SN1（点击开关），节点会剧烈振荡到 40 V 以上。"
+  },
+  "switching-converters/bidirectional-half-bridge-converter.bsc": {
+    "name": "双向 Buck/Boost 变换器（电池与母线互充）",
+    "description": "24 V 母线与 12 V 电池（各带 100 mΩ 源内阻）通过半桥和电感相连。PWM 占空比决定方向：低于 50 % 时电池向母线供电（升压），高于 50 % 时母线给电池充电（降压）。控制电压在 1.5 ms 时从 0.45 跳到 0.55，电感电流从约 −6 A 变为 +6 A。"
+  },
+  "switching-converters/led-driver-buck-constant-current.bsc": {
+    "name": "Buck 恒流 LED 驱动",
+    "description": "固定频率（300 kHz）峰值电流型 LED 驱动控制器在每个时钟沿开通 S1，当 0.4 Ω 采样电阻上的电压达到 0.2 V（峰值 0.5 A）时关断，因此三只 LED 串联在 24 V 输入下平均电流约 0.40 A（仿真中 20 V 时 0.38 A，28 V 时 0.39 A）。电感电流为三角形，从峰值降到 0.28–0.33 A 的谷值，具体取决于输入电压。该控制器不是迟滞型。"
+  },
+  "switching-converters/buck-hysteretic-control.bsc": {
+    "name": "迟滞（Bang-Bang）Buck 变换器：12 V 转 5 V",
+    "description": "控制器没有振荡器：FB 低于基准半个迟滞带时开通开关，高于时关断。因此开关频率由 L、C、ESR 和迟滞带决定（此处约 26 kHz），对负载阶跃的响应是即时的。控制器可自软启动（ss_time，1 ms）。其 SS 和 RT 引脚未使用。"
+  },
+  "switching-converters/buck-constant-on-time.bsc": {
+    "name": "恒定导通时间（COT）Buck 变换器：12 V 转 5 V",
+    "description": "每当 FB 低于 0.8 V 基准，控制器就发出一个固定长度的导通脉冲（3.5 µs ≈ Vout/Vin/fsw）。关断时间随负载伸缩，因此轻载时频率下降。COT 环路无需补偿，且能在一个周期内响应。控制器可自软启动（ss_time，1 ms）。其 SS 和 RT 引脚未使用。"
+  },
+  "switching-converters/tps54202-buck-adjustable.bsc": {
+    "name": "TPS54202 Buck（可调反馈）",
+    "description": "TPS54202 等效同步 Buck（12 V 转 5 V，2 A，500 kHz，Vref 0.596 V，开关 148/78 mΩ，10 µH，2×22 µF）。反馈下电阻为 50k 电位器：运行中旋转它，观察 Vout、输出纹波和电感电流的变化。"
+  },
+  "switching-converters/sync-buck-ic-24v-to-5v.bsc": {
+    "name": "同步 Buck 变换器 IC：24 V 转 5 V，1 A",
+    "description": "TPS5430 级同步 Buck IC，内置高边和低边开关，将 24 V 降到 5 V。反馈分压 52.3 kΩ 对 10 kΩ 设定 0.8 V × (1 + 52.3 / 10) = 4.98 V，27 µH 电感和 47 µF 电容平滑 500 kHz 开关，1 A 负载消耗 5 W。电源良好引脚为开漏输出，此处悬空。"
+  },
+  "switching-converters/boost-ic-mt3608-5v-to-12v.bsc": {
+    "name": "Boost 变换器 IC（MT3608 级）：5 V 转 12 V",
+    "description": "MT3608 级 Boost IC 以 1.2 MHz 将 10 µH 电感接地。反馈分压 191 kΩ 对 10 kΩ 从 5 V 输入设定 0.6 V × (1 + 191 / 10) = 12.1 V，肖特基二极管给 22 µF 输出电容充电，100 Ω 负载取约 120 mA。变换器带有软启动。"
+  },
+  "switching-converters/boost-ic-synchronous-3v3-to-5v-hand-placed.bsc": {
+    "name": "单节锂离子电池供电的同步 Boost IC：3.3 V 转 5 V，0.5 A",
+    "description": "TPS61023 级同步 Boost 变换器将电池 3.3 V 升到 5 V。其低边开关给 10 µH 电感充电，内部同步开关以 1.2 MHz 将能量送到 22 µF 输出电容，无需外部二极管。反馈分压 732 kΩ 对 100 kΩ 设定 0.6 V × (1 + 7.32) = 5.0 V。10 Ω 负载取 0.5 A。变换器带有软启动。"
+  },
+  "switching-converters/boost-ic-white-led-driver-constant-current.bsc": {
+    "name": "Boost IC 驱动三只串联白光 LED，恒流 20 mA",
+    "description": "MT3608 级 Boost IC 将 FB 引脚调节在 0.6 V。此处 FB 接在串联三只白光 LED 的 30 Ω 采样电阻上端，因此变换器升高电压直到 LED 电流为 0.6 V / 30 Ω = 20 mA，与电池电压无关。输出稳定在 10.1 V，其中 9.55 V 落在 LED 串上，0.6 V 落在电阻上，电池从 4.2 V 放电到 3.0 V 期间亮度保持不变。"
+  },
+  "switching-converters/sync-buck-ic-power-good-sequencing-5v-then-3v3.bsc": {
+    "name": "由电源良好引脚排序的两片同步 Buck IC：先 5 V，后 3.3 V",
+    "description": "12 V 电源为一片同步 Buck IC 供电产生 5 V。其电源良好（PG）输出上拉到 5 V，用来使能第二片从 5 V 产生 3.3 V 的 Buck IC。3.3 V 只有在 5 V 进入稳压后才启动，绝不会提前。两片 IC 均以 0.5 ms 软启动，开关频率 500 kHz。5 V 在 0.73 ms 到达 4.5 V，PG 在 0.75 ms 拉高，3.3 V 在 1.40 ms 达到 3.0 V。"
+  },
+  "switching-converters/buck-schottky-diode-vs-synchronous-rectifier-efficiency.bsc": {
+    "name": "肖特基二极管与同步 MOSFET 整流 Buck 对比：5 V/2 A，94 % 对 98.5 %",
+    "description": "两个 12 V 转 5 V、100 kHz 的 Buck 变换器向 2.5 Ω 负载输出约 2 A。一个用肖特基二极管续流，另一个用带 100 ns 死区的低边 MOSFET。二极管导通时压降 0.44 V，MOSFET 仅 0.02 V，因此同步版本损耗 0.16 W 而二极管版本 0.61 W，效率为 98.5 % 对 94.0 %（不含栅极驱动）。"
+  },
+  "switching-converters/boost-output-ripple-electrolytic-esr-vs-ceramic-capacitor.bsc": {
+    "name": "Boost 输出纹波：100 µF/0.3 Ω ESR 电解电容对 22 µF 陶瓷电容",
+    "description": "两个 5 V 转 12 V、100 kHz 的 Boost 变换器除输出电容外完全相同。电解电容容量大五倍，但峰值 2.4 A 的二极管电流脉冲流过其 0.3 Ω ESR，使输出纹波达 0.84 V。ESR 仅 5 mΩ 的 22 µF 陶瓷电容将纹波压到 0.29 V，主要是开关导通期间电容放掉的电荷。"
+  }
+}

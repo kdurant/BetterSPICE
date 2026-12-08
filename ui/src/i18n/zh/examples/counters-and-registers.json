@@ -1,0 +1,102 @@
+{
+  "counters-and-registers/ripple-counter-4bit-up.bsc": {
+    "name": "4 位行波加法计数器",
+    "description": "四个 D 触发器各自二分频（反相输出反馈到 D）。每级反相输出作为下一级的时钟，因此各级逐级传递：Q0 每个时钟翻转，Q1 每两个时钟翻转，依此类推，LED 以二进制显示 0 到 15。"
+  },
+  "counters-and-registers/ripple-counter-4bit-down.bsc": {
+    "name": "4 位行波减法计数器",
+    "description": "同样是四个翻转触发器，但每级由前一级的原码输出 Q 而不是反相输出提供时钟：计数从 15 递减到 0 并回绕。只需交换 Q 与 Q-bar 即可改变计数方向。"
+  },
+  "counters-and-registers/sync-counter-3bit.bsc": {
+    "name": "3 位同步计数器",
+    "description": "所有触发器共用时钟，因此每个输出都在同一时刻变化，对计数值译码不会出现行波毛刺。每级在所有低位均为 1 时翻转：D0 = Q0′，D1 = Q1 ⊕ Q0，D2 = Q2 ⊕ (Q1·Q0)。"
+  },
+  "counters-and-registers/sync-up-down-counter.bsc": {
+    "name": "同步加/减计数器",
+    "description": "方向输入控制 3 位同步计数器的翻转逻辑：T1 = Q0 ⊕ DOWN，T2 = T1 · (Q1 ⊕ DOWN)。DOWN 为低时加法计数，为高时减法计数。DOWN 每 8 个时钟翻转一次，因此可以看到一次完整加法计数和一次完整减法计数。"
+  },
+  "counters-and-registers/bcd-decade-counter-74hc161.bsc": {
+    "name": "BCD 十进制计数器（74HC161）",
+    "description": "74HC161 二进制计数器通过在计数 9 之后的下一个时钟沿加载 0000 变成十进制计数器：nLOAD = NAND(Q3, Q0) 检测 9。输出在 0 到 9 之间循环，10 到 15 从不出现。"
+  },
+  "counters-and-registers/divide-by-n-preset-counter.bsc": {
+    "name": "可编程 N 分频计数器",
+    "description": "74HC161 的进位输出 RCO 在下一个时钟把计数器重新加载为预置值。预置值为 6（0110）时它从 6 计到 15，共十个状态，因此 RCO 每十个时钟产生一个脉冲：输入频率除以 10。改动 A..D 的固定接法即可得到其他分频比 N = 16 − 预置值。"
+  },
+  "counters-and-registers/gray-code-counter-3bit.bsc": {
+    "name": "3 位格雷码计数器",
+    "description": "同步计数器的输出序列 000、001、011、010、110、111、101、100 每步只有一位改变，因此译码器或轴编码器绝不会看到错误的中间值。次态逻辑：D0 = XNOR(Q1, Q2)，D1 = Q0·Q2′ + Q1·Q0′，D2 = Q1·Q0′ + Q2·Q0。"
+  },
+  "counters-and-registers/johnson-counter-4stage.bsc": {
+    "name": "约翰逊（扭环）计数器，4 级",
+    "description": "移位寄存器最后一级的反相输出反馈到第一级输入：0000、0001、0011、0111、1111、1110、1100、1000 再回到起点，因此四个触发器构成模 8 计数器，每步只有一位改变。"
+  },
+  "counters-and-registers/johnson-counter-decoded.bsc": {
+    "name": "带译码输出的约翰逊计数器",
+    "description": "八个约翰逊状态各由相邻两位的与门识别，因此八只 LED 依次点亮，形成干净无毛刺的流水灯：仅用四个触发器和八个 AND 门就得到走灯序列。"
+  },
+  "counters-and-registers/ring-counter-self-start.bsc": {
+    "name": "自启动环形计数器",
+    "description": "单热环形计数器在四个触发器中循环传递一个 1。D0 由 NOR(Q0, Q1, Q2) 而不是 Q3 提供，使其具有自校正能力：从 0000 或任何非法状态出发，它会在几个时钟内落入单 1 序列。"
+  },
+  "counters-and-registers/shift-register-74hc164.bsc": {
+    "name": "串入并出移位寄存器 74HC164",
+    "description": "74HC164 在每个时钟沿把串行输入右移一位。A 上三时钟宽的脉冲串在 QA..QH 中移动，因此 LED 显示三个点亮的 LED 沿一排行进。B 接高，因此仅由 A 门控输入。"
+  },
+  "counters-and-registers/shift-register-74hc165.bsc": {
+    "name": "并入串出移位寄存器 74HC165",
+    "description": "八个数据位 A..H（此处为 10110010）在 SH/nLD 为低时并行加载，随后在 QH 上串行移出，最高位在先，每时钟一位。每 12 个时钟 SH/nLD 上出现一个低脉冲重新加载该字，因此同一字节被反复发送。"
+  },
+  "counters-and-registers/lfsr-4bit.bsc": {
+    "name": "4 位 LFSR 伪随机发生器",
+    "description": "线性反馈移位寄存器：四个触发器右移，XNOR(Q3, Q2) 反馈到第一位。它按固定的伪随机顺序经过 15 个不同状态后重复，是一种廉价的噪声或代码发生器。XNOR 反馈使全零状态合法，因此它从复位状态开始工作。"
+  },
+  "counters-and-registers/lfsr-8bit-74hc164.bsc": {
+    "name": "8 位最大长度 LFSR 噪声源",
+    "description": "74HC164 移位寄存器配合来自第 8、6、5、4 抽头的 XNOR 反馈（多项式 x^8 + x^6 + x^5 + x^4 + 1），在重复之前遍历全部 255 个非锁定状态。串行输出 QH 是频谱平坦的伪随机比特流，即测试设备和扩频链路中使用的数字噪声源。"
+  },
+  "counters-and-registers/counter-4040-divider-chain.bsc": {
+    "name": "12 级行波计数器 CD4040 分频链",
+    "description": "CD4040 在 Q1 把时钟二分频，Q2 四分频，直到 Q12 的 4096 分频。4 kHz 时钟在各级输出上依次得到 2 kHz、1 kHz、500 Hz、250 Hz……。Q3 到 Q8 上的 LED 以 500 Hz 到 15.6 Hz 闪烁。复位（RST）保持为低。"
+  },
+  "counters-and-registers/shift-register-74hc595-leds.bsc": {
+    "name": "用 74HC595 驱动 8 只 LED",
+    "description": "74HC595 在 SRCLK 上移入串行数据，并在 RCLK 上将其复制到输出锁存器，因此 LED 每个字节只更新一次，移位过程中绝不显示数据。SER 每四位中携带一个 1。RCLK 每八个时钟产生一次选通。"
+  },
+  "counters-and-registers/frequency-counter-gated.bsc": {
+    "name": "带闸门时间的频率计",
+    "description": "1 ms 的闸门脉冲 G 让未知信号进入 74HC161 计数器，计数器在每个窗口之前被清零。G 下降时，8 位寄存器捕获计数值：Q1..Q4 保存窗口内到达的 SIG 边沿数（7.4 kHz 得到 7 或 8 个计数），这正是所有频率计的原理。"
+  },
+  "counters-and-registers/clock-divider-chain-74hc74.bsc": {
+    "name": "由两片 74HC74 构成的时钟分频链",
+    "description": "四个 D 触发器（两片 74HC74）各自接成二分频，从 16 kHz 时钟得到 f/2、f/4、f/8 和 f/16。每级上的 LED 及逻辑分析仪探头显示频率沿链逐级减半。"
+  },
+  "counters-and-registers/digital-pwm-generator-counter.bsc": {
+    "name": "由计数器构成的数字 PWM 发生器",
+    "description": "自由运行的 4 位计数器在回绕到 0 时置位 SR 锁存器，四个 XNOR 构成的相等检测器在计数值达到占空比设定值 N = 5 时将其复位。因此输出 PWM 每 16 个时钟中有 5 个为高（31 % 占空比）。改变 N 的固定接法即可得到其他占空比。"
+  },
+  "counters-and-registers/serial-adder.bsc": {
+    "name": "串行加法器",
+    "description": "一个全加器和一个进位触发器逐位相加两个数，最低位在先。A = 0101（5）和 B = 0011（3）以串行流到达，和的各位移入 74HC164 寄存器，四个时钟后其中保存 1000（8）。进位触发器在各位时间之间记忆进位。"
+  },
+  "counters-and-registers/shift-register-delay-line.bsc": {
+    "name": "用作 8 时钟延迟线的移位寄存器",
+    "description": "74HC164 每级把串行比特流延迟一个时钟：QH 输出就是 8 个时钟之后的输入图案。一段短脉冲图案 IN 在正好 8 个时钟周期后再次出现在 QH 上，这种数字延迟线用于时序对齐和回声效果。"
+  },
+  "counters-and-registers/digital-stopwatch-seconds.bsc": {
+    "name": "7 段数码管上的 00 到 59 两位计数器",
+    "description": "两个级联的 74HC161 计数器：个位从 0 计到 9（到 10 复位），其进位作为十位时钟，十位从 0 计到 5（到 6 复位），因此显示像时钟秒数一样从 00 运行到 59。两个 CD4511 译码器驱动两位七段数码管。（此处以 1 kHz 运行，因此 60 个计数耗时 60 ms。）"
+  },
+  "counters-and-registers/ripple-divide-by-8-tff.bsc": {
+    "name": "由三个翻转触发器构成的 8 分频行波计数器",
+    "description": "每个翻转触发器在其 T 输入为高时于每个时钟上升沿翻转，因此每级把频率减半。第一级的输出作为第二级的时钟，依此类推：输入 8 kHz 得到 4 kHz、2 kHz 和 1 kHz，三个输出合起来按二进制从 0 计到 7。由于每级都要等待前一级，计数器是行波式的。"
+  },
+  "counters-and-registers/jk-divide-by-3-counter.bsc": {
+    "name": "由两个 JK 触发器和一个反相器构成的三分频计数器",
+    "description": "两个 K 接高的 JK 触发器按 0、1、2 计数然后重新开始，因此 6 kHz 时钟在输出上得到 2 kHz。第一个触发器 J = NOT Q2，第二个 J = Q1，从而跳过普通 2 位计数器的第四个状态。这种非 2 的幂分频器可用于得到非 2 的幂的速率。"
+  },
+  "counters-and-registers/tff-synchronous-counter-enable.bsc": {
+    "name": "由翻转触发器构成的带使能 2 位同步计数器",
+    "description": "在同步计数器中每个触发器收到相同的时钟，因此所有输出同时变化。第一个翻转触发器 T = ENABLE，ENABLE 为高时每个时钟翻转。第二个 T = ENABLE AND Q1，仅当第一个已经为高时才翻转。ENABLE 为低时两个 T 输入都为低，计数值保持。"
+  }
+}

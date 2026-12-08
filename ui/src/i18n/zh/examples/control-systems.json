@@ -1,0 +1,66 @@
+{
+  "control-systems/pid-temperature-controller.bsc": {
+    "name": "带热模型的 PID 温度控制器",
+    "description": "PID 模块将加热体保持在设定值。被控对象是加热器与热容的电气模型：加热驱动经 1 kΩ 注入 10 µF 热容，并通过 1 kΩ 向环境泄漏，时间常数 5 ms（时间尺度已压缩）。设定值从 1 V 阶跃到 2 V。积分项消除比例部分留下的误差。"
+  },
+  "control-systems/bang-bang-thermostat-hysteresis.bsc": {
+    "name": "带迟滞的 bang-bang 温控器",
+    "description": "最简单的控制器：带迟滞的比较器在温度低于设定值减半个迟滞带时把加热器全开，高于时全关。温度不会稳定，而是在 1.5 V 附近的带内循环（极限环），加热器占空比自动适应热损耗。"
+  },
+  "control-systems/p-vs-pi-control-steady-state-error.bsc": {
+    "name": "比例控制与 PI 控制：稳态误差",
+    "description": "两个相同的加热体，一个用纯 P 控制器（kp = 4），一个用 PI。比例控制器必须存在误差才能有输出，因此稳定在 1.5 V 设定值之下（TP 停在 1.0 V，对该对象是三分之一误差）。加入积分项后 TPI 缓慢上升，直到误差恰好为零。"
+  },
+  "control-systems/cruise-control-pid-disturbance.bsc": {
+    "name": "带坡道扰动的巡航控制",
+    "description": "车辆被建模为一阶惯性环节：油门驱动和坡道力都经 1 kΩ 作用于速度节点，阻力经 2 kΩ 泄漏。PI 控制器维持 1.2 V 的速度设定值。坡道在 100 ms 开始时速度下探，积分器增大油门直到速度回到目标值。"
+  },
+  "control-systems/tank-level-on-off-control.bsc": {
+    "name": "带迟滞泵控制器的水箱液位控制",
+    "description": "水箱液位用电容上的电压表示：泵经 10 kΩ 为其充电，泄放电阻放电。带迟滞的比较器在低于 1.75 V 时启动泵、高于 2.25 V 时停止，因此液位在死区内锯齿状上下波动，而不是在设定值附近让泵频繁启停。"
+  },
+  "control-systems/fir-moving-average-filter.bsc": {
+    "name": "FIR 滑动平均滤波器模块",
+    "description": "5 抽头滑动平均滤波器（每个抽头 0.2，采样率 1 kHz）对最近五个样本取平均：它把 20 Hz 方波上叠加的 300 Hz 干扰平滑到约原来的四分之一，而方波只是边沿略微变缓（五个样本）。这是最简单的数字低通滤波器。"
+  },
+  "control-systems/iir-low-pass-filter-block.bsc": {
+    "name": "IIR 低通滤波器模块（数字一阶）",
+    "description": "RC 滤波器的数字等价形式：y[n] = 0.1·x[n] + 0.9·y[n−1]，采样率 1 kHz，时间常数约十个样本（10 ms）。带 200 Hz 干扰的 10 Hz 方波经过后呈指数响应被平滑，而每个样本只需一次乘法。"
+  },
+  "control-systems/biquad-notch-50hz.bsc": {
+    "name": "抑制 50 Hz 工频干扰的数字陷波器",
+    "description": "10 Hz 信号被同样大小的 50 Hz 工频干扰污染。采样率 1 kHz 的双二阶（二阶 IIR）陷波器在 50 Hz 处将零点放在单位圆上、极点紧靠圆内：它去除干扰，几乎不影响 10 Hz 信号。同一结构换用其他系数即可构成低通、高通和带通节。"
+  },
+  "control-systems/step-response-ziegler-nichols.bsc": {
+    "name": "用于 Ziegler-Nichols 整定的对象阶跃响应",
+    "description": "整定控制器前先测量对象：三个带缓冲的 RC 惯性环节（各 5 ms）模拟带传感器延迟的加热器。开环 2 V 阶跃给出 S 形曲线，其拐点处切线的延迟 L 和时间 T 用于 Ziegler-Nichols 规则（PID 的 Kp = 1.2·T/(K·L)）。"
+  },
+  "control-systems/lead-compensator-network.bsc": {
+    "name": "无源超前补偿网络",
+    "description": "电阻与电容并联后再与接地电阻串联构成超前网络：H(s) = R2/(R1+R2) · (1 + sR1C)/(1 + sC·R1R2/(R1+R2))，零点在 1 kHz，极点在 10 kHz。在 AC 分析中，3 kHz 附近相位最多提升 55°，同时增益上升 20 dB，这是控制环路用来获得稳定裕度的相位提升。运行 AC 扫描可查看波特图。"
+  },
+  "control-systems/fan-speed-temperature-control.bsc": {
+    "name": "PWM 温控风扇",
+    "description": "控制器读取 LM35 式温度传感器（10 mV/°C，这里用 25 到 60 °C 的斜坡模拟），并设定 25 kHz PWM 占空比：30 °C 时 20%，50 °C 时升至 100%。低边 MOSFET 配续流二极管驱动 12 V 风扇，温度升高时转速加快。"
+  },
+  "control-systems/servo-position-loop.bsc": {
+    "name": "位置伺服环（积分型对象）",
+    "description": "驱动负载的电机可看作速度惯性环节后接积分器（位置是速度的积分）。比例位置控制器闭合环路：设定值从 1 V 跳到 3 V 时，位置以轻微欠阻尼的阶跃跟随，并稳定在目标值且无稳态误差，因为对象本身包含积分。"
+  },
+  "control-systems/triac-burst-fire-heater-power-control-comparator-ramp.bsc": {
+    "name": "1 kW 加热器的 triac 群发功率控制：与 0.2 s 斜坡比较的比较器",
+    "description": "230 V、50 Hz、1 kW 的加热器由 triac 以整周波群发方式开关，而不是相角控制。比较器将设定值与每 0.2 s（10 个工频周期）重复一次的斜坡比较：斜坡低于设定值时输出为高，因此加热器在每个 0.2 s 内按该比例导通。设定值 0.3 时 triac 在 10 个周期中约导通 3 个，平均功率约 300 W。相角切割会产生无线电干扰，而这种方式没有，所以烤箱和 3D 打印机热床采用它。"
+  },
+  "control-systems/pid-vs-pi-third-order-plant-setpoint-step-tuning.bsc": {
+    "name": "同一迟缓对象上的 PID 与 PI：微分作用以少量超调换取速度",
+    "description": "两个相同对象各由三级 10 kΩ 与 4.7 µF 的 RC 梯形网络构成，类似带慢传感器的加热体，分别由 PI 和 PID 模块控制。50 ms 时设定值从 0 阶跃到 1.5 V：PI 环在 0.2 s 内跟上，PID 环在 0.1 s 内跟上；PID 采用更高的比例增益，并用微分项把超调限制在 8.5%。"
+  },
+  "control-systems/type-ii-compensator-error-amplifier-zero-and-pole.bsc": {
+    "name": "Type II 补偿器：一个零点、一个极点的积分器，电流模式变换器的误差放大器",
+    "description": "运放配 10 kΩ 输入电阻和由 47 kΩ 串联 3.3 nF 再并联 220 pF 构成的反馈网络。它在低频积分，在 1.0 kHz 零点与 16 kHz 极点之间平坦到增益 4.7，随后滚降。两个转折频率之间的相位提升正是变换器环路保持稳定的关键。"
+  },
+  "control-systems/type-iii-compensator-voltage-mode-buck-loop-gain-phase-margin.bsc": {
+    "name": "电压模式 Buck 的 Type III 补偿器：两个零点抵消 LC 谐振，相位裕度 62°",
+    "description": "12 V 到 3.3 V Buck 的平均模型是增益 6 后接 22 µH 与 100 µF 输出滤波器，谐振在 3.4 kHz；用 Type III 补偿器闭环，两个零点在 3.3 kHz 附近，两个极点在 80 kHz 和 100 kHz 附近。环路增益在约 21 kHz 处以 62° 相位裕度穿越 0 dB；1 A 到 2 A 的负载阶跃使输出下凹 58 mV，并在约 0.1 ms 内恢复。"
+  }
+}

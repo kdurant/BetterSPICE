@@ -1,0 +1,82 @@
+{
+  "latches-and-flip-flops/sr-latch-nor.bsc": {
+    "name": "由两个 NOR 门构成的 SR 锁存器",
+    "description": "两个交叉耦合的 NOR 门记忆一位。S 上的脉冲置位 Q 为高，R 上的脉冲将其复位，两个输入都为低时锁存器保持状态。S = R = 1 是禁止输入（两个输出都为低），本次运行未包含。"
+  },
+  "latches-and-flip-flops/gated-d-latch.bsc": {
+    "name": "由 NAND 门构成的门控 D 锁存器",
+    "description": "EN 为高时锁存器透明，Q 跟随 D。EN 变低后它保持最后的值，无论 D 如何变化。四个 NAND 门加一个反相器：前一对把 D 送入交叉耦合的输出对。"
+  },
+  "latches-and-flip-flops/master-slave-d-flip-flop.bsc": {
+    "name": "由门电路构成的主从 D 触发器",
+    "description": "两个处于相反时钟相位上的门控 D 锁存器构成边沿触发触发器：CLK 为低时主锁存器跟随 D，CLK 为高时从锁存器复制主锁存器的值，因此 Q 只在时钟上升沿改变，并显示该沿之前一刻的 D 值。"
+  },
+  "latches-and-flip-flops/dff-74hc74.bsc": {
+    "name": "带预置和清零的 D 触发器 74HC74",
+    "description": "74HC74 双 D 触发器。FF1 在每个时钟上升沿捕获 D，nCLR 上的脉冲将其强制为低。FF2 的 D 接低，nPRE 上的脉冲异步将其置高，下一个时钟沿又使其回到 0。异步输入优先于时钟。"
+  },
+  "latches-and-flip-flops/jk-flip-flop.bsc": {
+    "name": "由 D 触发器和门电路构成的 JK 触发器",
+    "description": "D = J·Q′ + K′·Q 把 D 触发器变成 JK 触发器：J=K=0 保持，J=1 K=0 置位，J=0 K=1 复位，J=K=1 翻转。J 和 K 是慢速方波，在时钟运行期间遍历全部四种组合。"
+  },
+  "latches-and-flip-flops/t-flip-flop-enable.bsc": {
+    "name": "带使能的 T 触发器",
+    "description": "一个 XOR 门把 Q 反馈到 D：T 为高时触发器在每个时钟沿翻转（二分频），T 为低时保持。T 是慢速方波，因此可以看到成串的翻转与保持状态交替出现。"
+  },
+  "latches-and-flip-flops/divide-by-3-counter.bsc": {
+    "name": "三分频计数器",
+    "description": "两个带反馈的触发器构成三状态循环 00、01、10：D0 = NOR(Q0, Q1)，D1 = Q0。Q1 每三个时钟有一个周期为高，因此 3 kHz 时钟得到 1 kHz 输出。任意 N 分频都是同样的思路，只是反馈不同。"
+  },
+  "latches-and-flip-flops/synchronizer-two-flip-flops.bsc": {
+    "name": "两级触发器同步器",
+    "description": "异步输入相对于时钟在任意时刻变化。两个串联的触发器让第一个有完整的时钟周期从亚稳态恢复，因此第二个输出 SYNC 只在时钟沿改变，比 ASYNC 晚一到两个周期。"
+  },
+  "latches-and-flip-flops/monostable-74hc123.bsc": {
+    "name": "74HC123 单稳态触发器",
+    "description": "可重触发单稳态 74HC123 把 B 上的每个上升沿变成约 0.45·R·C = 1 ms 的输出脉冲（REXT/CEXT 引脚上为 22 kΩ 和 100 nF），与触发脉冲宽度无关。脉冲期间 Q 为高，nQ 为低。"
+  },
+  "latches-and-flip-flops/octal-register-74hc574.bsc": {
+    "name": "8 位 D 寄存器 74HC574",
+    "description": "在每个 CLK 上升沿，74HC574 把八个输入复制到输出并保持。D1..D4 来自快速自由运行的计数器，D5..D8 固定为 0101：输出 Q 每个时钟只变化一次，是计数器的一个快照。"
+  },
+  "latches-and-flip-flops/octal-latch-74hc573.bsc": {
+    "name": "8 位透明锁存器 74HC573",
+    "description": "LE 为高时 74HC573 透明，Q1..Q4 跟随 D1..D4 上的快速计数器。LE 下降后输出冻结。因此每个 LE 脉冲期间输出成串更新，脉冲之间保持不变。"
+  },
+  "latches-and-flip-flops/toggle-button-debounced.bsc": {
+    "name": "去抖动的按压开关（按一下开、再按一下关）",
+    "description": "按钮在按下时抖动几毫秒，这会使翻转触发器被时钟触发多次。RC 滤波器和施密特触发反相器把触点信号整形，触发器把反相输出反馈回去，使每次按下都改变灯的状态：按一次开，再按一次关。BTN 源回放两次带触点抖动的按键。"
+  },
+  "latches-and-flip-flops/clock-gating-glitch-free.bsc": {
+    "name": "用锁存器实现无毛刺时钟门控",
+    "description": "用普通 AND 门关断时钟时，只要 EN 在 CLK 为高期间变化，就会切出窄脉冲（GCLK_BAD）。让 EN 通过一个仅在 CLK 为低时透明的锁存器（GCLK_OK），每个被门控的脉冲都能保持完整。"
+  },
+  "latches-and-flip-flops/ripple-counter-decode-glitch.bsc": {
+    "name": "行波计数器译码毛刺",
+    "description": "在行波计数器中各位依次变化，计数器会经过错误的中间状态，其输出上的译码器因此产生毛刺。计数值 0 的译码（所有输出为低）在行波计数器 1 到 2 的跳变处出现尖峰（DEC_RIPPLE），因为 Q0 在 Q1 上升之前先下降。对同步计数器做同样的译码（DEC_SYNC）则保持干净。"
+  },
+  "latches-and-flip-flops/jk-ripple-counter.bsc": {
+    "name": "带清零的 JK 触发器行波计数器",
+    "description": "四个 J、K 均接高的 JK 触发器在收到的每个时钟沿翻转。每个触发器由前一级的反相输出提供时钟，因此 Q3 Q2 Q1 Q0 按二进制从 0 计到 15 并回绕到 0。CLR 上的短脉冲接到各级的异步复位，无需等待时钟沿即可立即清零。"
+  },
+  "latches-and-flip-flops/sr-latch-switch-debouncer.bsc": {
+    "name": "用 SR 锁存器和转换触点消除按键抖动",
+    "description": "转换型（SPDT）开关每个位置各有一个触点，闭合时每个触点都会抖动约一毫秒。两个触点分别驱动锁存器的 S 和 R：第一次接触即完成置位或复位，随后的抖动无法将其撤销，因此 Q 只产生一个干净的边沿。这是把机械开关接入计数器或时钟输入的标准做法。"
+  },
+  "latches-and-flip-flops/alarm-zone-latch-or-srlatch.bsc": {
+    "name": "报警面板：两个传感器防区的 OR 置位锁存器，直到 RESET",
+    "description": "两个门磁传感器由 OR 门合并后置位 SR 锁存器，因此即使门很快又关上，报警仍保持点亮。RESET 按钮将其清除。1 号防区在 1 ms 时触发 0.4 ms，2 号防区在 3 ms 时触发 0.4 ms，6 ms 时按下复位。"
+  },
+  "latches-and-flip-flops/dlatch-bus-hold-port.bsc": {
+    "name": "保持计数总线的输出端口：两个 D 锁存器",
+    "description": "计数器一直在变化，但其后的两个 D 锁存器只在 STROBE 为高时跟随它。STROBE 下降后它们保持，因此端口上的两只指示灯显示总线在选通时刻的值，并在计数器继续运行时保持不变。计算机输出端口就是这样在两次写入之间把值保持在引脚上。"
+  },
+  "latches-and-flip-flops/master-slave-flip-flop-two-dlatch.bsc": {
+    "name": "由两个 D 锁存器构成的边沿触发触发器",
+    "description": "两个处于相反时钟相位上的 D 锁存器构成边沿触发触发器。第一个在 CLK 为低时透明，第二个在 CLK 为高时透明，因此 Q 只在上升沿改变，并取该沿之前一刻的 D 值。数据输入在无关时刻变化，Q 从不显示时钟沿之间的毛刺。"
+  },
+  "latches-and-flip-flops/nand-latch-start-stop-station.bsc": {
+    "name": "启停控制站：两个 NAND 门记忆电机接触器",
+    "description": "电机启动器有两个按钮 START 和 STOP，均为低有效（按下时把对应线拉到地）。两个交叉耦合的 NAND 门构成锁存器：按 START 点亮接触器指示灯，松开按钮后仍保持点亮；按 STOP 则熄灭。同时按下两个按钮是锁存器唯一无法保持的情况，本次运行未包含。运行开始时按一次 STOP，使锁存器进入已知状态。"
+  }
+}

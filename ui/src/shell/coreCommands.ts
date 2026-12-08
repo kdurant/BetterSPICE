@@ -13,6 +13,7 @@ import { fitCurrentSpeed } from './currentSpeed';
 import { bandOn, bandEvery, toggleBand, setBandEvery } from '@/state/band';
 import { resetLayout } from './Resizer';
 import { registerAll, hotkeyParen, type Command } from './commands';
+import { lang, setLang } from '@/i18n';
 import { registerCalcCommands } from '@/calc/commands';
 import {
   viewMode, dialog, openMenu, openDialog, closeDialog, scopeTab, themeId, THEMES, pickTheme, nextTheme, voltageColours, liveLook, pickLiveLook, followAI, agentPresence, takeOver,
@@ -237,6 +238,9 @@ export function registerCoreCommands() {
     { id: 'view.followAI', label: 'Follow AI', hotkey: 'Ctrl+Shift+F', menuPath: 'View/Follow AI', group: 3, run: () => { followAI.value = !followAI.value; }, checked: () => followAI.value },
     ...THEMES.map(t => ({ id: `view.theme.${t.id}`, label: `Theme: ${t.label} (${t.note})`, menuPath: `View/Theme/${t.label}`, group: 3, run: () => pickTheme(t.id), checked: () => themeId.value === t.id })),
     { id: 'view.theme', label: 'Next theme (Dark, Graphite, Slate, Gray, Light)', hotkey: 'Ctrl+Shift+L', menuPath: 'View/Theme/Next theme', group: 3, run: nextTheme },
+    // Interface language (i18n): the source stays English; ui/src/i18n/zh/ui.json carries the Chinese strings.
+    { id: 'view.lang.en', label: 'English', menuPath: 'View/Language/English', group: 3, run: () => setLang('en'), checked: () => lang.value === 'en' },
+    { id: 'view.lang.zh', label: '中文', menuPath: 'View/Language/中文', group: 3, run: () => setLang('zh'), checked: () => lang.value === 'zh' },
     { id: 'view.openBrowser', label: 'Open in browser (the app in a tab of your web browser)', menuPath: 'View/Open in browser', group: 10, enabled: inWindow, disabledHint: 'This tab is BetterSPICE in your browser already.', run: () => { void openInBrowser(); } },
     { id: 'view.vcolor', label: 'Orange and blue voltage colours (off: green and red)', hotkey: 'Ctrl+Shift+K', menuPath: 'View/Voltage colours', group: 3, run: () => { voltageColours.value = voltageColours.value === 'standard' ? 'design' : 'standard'; }, checked: () => voltageColours.value === 'design', enabled: () => liveLook.value === 'classic', disabledHint: 'Voltage colours belong to the Classic live look (View > Live look).' },
     { id: 'view.look.classic', label: 'Live look: Classic (voltage colours scaled to the circuit, even dots)', menuPath: 'View/Live look/Classic', group: 3, run: () => pickLiveLook('classic'), checked: () => liveLook.value === 'classic' },

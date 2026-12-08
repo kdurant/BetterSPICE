@@ -1,0 +1,70 @@
+{
+  "displays/seven-segment-counter.bsc": {
+    "name": "7 段十进制计数器（74HC161 + 4511）",
+    "description": "100 Hz 时钟驱动 74HC161。计数到 9（QA 与 QD 为高）时 NAND 装入 0，因此计数 0–9。CD4511 把 BCD 码译成 a–g 段，经 330 Ω 电阻驱动共阴极显示。在逻辑分析仪中观察 QA–QD 计数，显示数字每 10 ms 变化一次。"
+  },
+  "displays/595-shift-register-led-bar.bsc": {
+    "name": "74HC595 移位寄存器驱动 LED 光条",
+    "description": "SER 上的单个 1 被时钟移入 74HC595，并在每个时钟上升沿（1 kHz）移位一位。RCLK 与 SRCLK 相连，因此输出锁存比移位寄存器晚一个时钟。点亮的 LED 沿 8 段光条移动，每 8 ms 重新开始。改变 SER 脉冲宽度可移入两个或更多 1。"
+  },
+  "displays/rgb-led-pwm-mixing.bsc": {
+    "name": "PWM 混合 RGB LED 颜色",
+    "description": "三路 1 kHz PWM 以 80%、30%、10% 占空比驱动共阴极 RGB LED 的红、绿、蓝芯片：人眼平均后呈橙色。每个芯片各有电阻，因为正向电压不同（红约 2 V，绿、蓝约 3 V）。改变某一路的脉宽可混合出其他颜色。I R / I G / I B 显示各芯片的电流脉冲。"
+  },
+  "displays/charlieplexing-3-pins-6-leds.bsc": {
+    "name": "Charlieplexing：3 个引脚驱动 6 个 LED",
+    "description": "Charlieplexing 利用三态输出，用 n 个引脚点亮 n(n−1) 个 LED：三条线承载六个 LED，每对线之间各有一个、方向相反。每一步一条线驱动为高、一条为低，第三条经其三态缓冲器切为高阻，因此恰好一个 LED 导通。线摆幅特意取 3.3 V：被释放的线浮空，经它串联的两个 LED（各约 2 V）在 5 V 下会产生 0.5 至 0.9 mA 的鬼影电流，而 3.3 V 下不会（此处约 1 µA）。控制器以 6 kHz 轮扫全部六个（人眼看到全部点亮）。"
+  },
+  "displays/led-matrix-8x8-row-scan.bsc": {
+    "name": "8x8 LED 点阵行扫描（心形）",
+    "description": "点阵只需 16 个引脚而非 64 个：控制器每次抬高一行，同时由 330 Ω 限流的列线为该校该点亮的像素吸收电流，并以每秒 1000 次扫描全部八行，借助视觉暂留形成心形图案。探头显示 one-hot 行扫描与列驱动模式（某列像素点亮时该列为低）。"
+  },
+  "displays/seven-segment-4-digit-multiplex.bsc": {
+    "name": "4 位 7 段数码管多路复用",
+    "description": "四位共用一组段线：控制器把某一位的段码加到 a–g，拉低该位共阴极，250 µs 后转到下一位，每秒刷新四位 1000 次，因此用 12 个引脚而非 32 个显示“1234”。各位选线各有 25% 时间为低。"
+  },
+  "displays/keypad-4x4-matrix-scan.bsc": {
+    "name": "4x4 键盘矩阵扫描",
+    "description": "十六个按键只需八个引脚：控制器依次把四条列线拉高，并读取四条行线（由 10 kΩ 电阻保持为低）。按下的键把其列连接到行。此处第 1 行第 2 列的键被按住，扫描找到它并在四个代码 LED 上报告编号 6。"
+  },
+  "displays/led-bar-graph-level-meter.bsc": {
+    "name": "LED 条形电平表（LM3914 风格）",
+    "description": "九个等值电阻构成八个参考电平，八个比较器将输入与各参考比较，经 330 Ω 电阻驱动条形图中的相应 LED：光条随输入电压增长，每 0.56 V 多亮一个 LED。输入从 0 扫到 5 V 再返回。这就是 LM3914 与 VU 表的点/条原理。"
+  },
+  "displays/ws2812-chain-ctrl.bsc": {
+    "name": "控制器驱动 WS2812 可寻址 LED 链",
+    "description": "每个 WS2812 从其数据输入取前 24 位（绿、红、蓝），再用重整后的时序把后续数据传给下一个 LED。控制器的一根数据线设置三个 LED（红、绿、蓝）：0 位是 1.25 µs 时隙内 0.375 µs 的高脉冲，1 位是 0.875 µs 高电平，而 75 µs 低电平（8 MHz 下 600 个控制器时钟，长于 50 µs 复位时间；150 µs 的仿真显示其前 60 µs）锁存该帧。DOUT1 输出 48 个脉冲，DOUT2 输出 24 个。"
+  },
+  "displays/mcu-hd44780-lcd-4bit-hello.bsc": {
+    "name": "微控制器通过 4 位总线在字符 LCD 上显示文本",
+    "description": "微控制器执行 HD44780 启动序列（三个 0x3 半字节，然后 0x2 切换到 4 位总线、功能设置、开显示、入口模式、清屏），随后在第一行写入 HELLO。每个字节经 D4 至 D7 分两个半字节送出，RS 选择命令或字符，E 上的脉冲锁存每个半字节。RW 接地，因为程序从不读取；对比度引脚接地以获得最大对比度；背光串联 150 Ω 电阻。"
+  },
+  "displays/mcu-spi-oled-text-with-dc-and-reset-pins.bsc": {
+    "name": "微控制器驱动 SPI OLED：复位脉冲、命令，然后文本",
+    "description": "四线 SPI OLED 除 SPI 总线外还需两根线：启动时复位脉冲用的 RES，以及告诉控制器下一字节是命令（低）还是显示数据（高）的 DC。微控制器先发出 RES 脉冲，在 DC 为低时发送 SSD1306 启动命令（开电荷泵、水平寻址、开显示），然后把 DC 拉高，发送文本 SPI OK 的 5x7 字模列。一次传输的每个字节共用片选。"
+  },
+  "displays/ws2812-three-led-chain-3v3-level-shifter-bulk-capacitor.bsc": {
+    "name": "3.3 V 控制器经电平转换驱动 5 V 上的三个 WS2812",
+    "description": "WS2812 要求数据高电平至少为其 5 V 电源的 0.7 倍，3.3 V 控制器达不到。由 3.3 V 和 5 V 供电的电平转换器把数据抬到 5 V，330 Ω 电阻阻尼线路，5 V 电源轨上的 470 µF 电容吸收电流阶跃。一帧设置三个 LED：橙、白、紫，电源电流随颜色变化。"
+  },
+  "displays/ws2812-status-led-3v3-data-through-a-diode-dropped-supply.bsc": {
+    "name": "单个 WS2812 状态灯：3.3 V 引脚直接驱动，电源经二极管降压",
+    "description": "WS2812 要求数据高电平为电源的 0.7 倍。经一个压降 0.7 V 的二极管从 5 V 供电时，LED 工作在 4.3 V，DIN 需要 3.0 V，因此 3.3 V 控制器引脚可直接驱动而无需电平转换。控制器在 2 µs 发送红色帧、92 µs 发送蓝色帧。数据电阻为 330 Ω，LED 电源带 100 nF 电容。"
+  },
+  "displays/mcu-four-digit-counter-multiplexed-seven-segment.bsc": {
+    "name": "四位 7 段计数器：多路复用数字与 ULN2003 位驱动",
+    "description": "十二个微控制器引脚驱动 4 位共阴极显示：八条段线经 330 Ω 网络，四条位线由 ULN2003 变为各位阴极的电流吸收器。程序每毫秒点亮一位，因此每位以 250 Hz 的四分之一时间导通。显示从 12.34 起每 100 ms 加一，小数点位于第二位之后。"
+  },
+  "displays/mcu-digital-voltmeter-four-digit-seven-segment-readout.bsc": {
+    "name": "数字电压表：读取模拟输入并显示毫伏",
+    "description": "微控制器每 100 ms 测量一次分压器电压，并在与计数器相同的多路复用四位显示上以三位小数显示伏特值：小数点位于第一位之后，每毫秒点亮一位，ULN2003 吸收各位电流。分压器为 3.3 V 下 10 kΩ 对 12 kΩ，因此显示读数为 1.800。"
+  },
+  "displays/mcu-beating-heart-8x8-led-matrix-row-scan.bsc": {
+    "name": "8x8 LED 点阵上的跳动心形，微控制器扫描",
+    "description": "共阳极行 8x8 点阵需要十六个引脚：八行、八列。微控制器每次抬高一行 1 ms，经 330 Ω 网络把该行需点亮像素对应的八个列引脚拉低，再转到下一行，因此整幅图以 125 Hz 刷新。两帧（大心形与小心形）每 200 ms 交替。"
+  },
+  "displays/mcu-arrow-animation-8x8-matrix-with-uln2803-row-sinks.bsc": {
+    "name": "行阴极 8x8 LED 点阵上的箭头动画，ULN2803 作行吸收",
+    "description": "该点阵的行是阴极。微控制器经 330 Ω 网络把需点亮像素对应的八列拉高，并通过 ULN2803 一次导通一行，由它吸收整行电流（最多八个像素），这是微控制器引脚无法承受的。一行导通 1 ms，因此图像以 125 Hz 刷新。右箭头与左箭头每 150 ms 交替。"
+  }
+}

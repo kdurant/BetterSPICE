@@ -1,0 +1,66 @@
+{
+  "digital-and-mixed/binary-counter-leds.bsc": {
+    "name": "带 LED 的 4 位二进制计数器",
+    "description": "4 Hz 时钟驱动 4 位计数器。每个输出经 330 Ω 点亮一个 LED。Q0 每个时钟翻转，Q1 每两个时钟翻转，依此类推：LED 每 4 秒以二进制从 0 数到 15。"
+  },
+  "digital-and-mixed/comparator-pwm.bsc": {
+    "name": "比较器与三角波产生 PWM",
+    "description": "只要缓慢的 50 Hz 控制信号高于 5 kHz 三角波，比较器就输出高电平，因此占空比跟随控制电压。R1-C1 把 PWM 平均回 50 Hz 正弦的副本：这是每个丁类放大器的原理。"
+  },
+  "digital-and-mixed/r2r-dac-staircase.bsc": {
+    "name": "计数器驱动的 R-2R 梯形 DAC",
+    "description": "计数器输出（0 或 5 V）驱动 10 k / 20 k 的 R-2R 梯形网络。每一位的权重是上一位的一半，因此缓冲后的输出以 5/16 V 的 16 个等台阶上升后回绕：4 位阶梯波。"
+  },
+  "digital-and-mixed/dff-frequency-divider.bsc": {
+    "name": "D 触发器行波分频（÷2、÷4）",
+    "description": "每个 D 触发器的反相输出接回 D（NQ1 / NQ2 标签闭合环路），因此它在每个时钟上升沿翻转，频率减半。两级串联把 10 kHz 时钟变成 5 kHz 和 2.5 kHz。"
+  },
+  "digital-and-mixed/nand-sr-latch.bsc": {
+    "name": "两个 NAND 门构成的 SR 锁存器",
+    "description": "两个交叉耦合的 NAND 门记住一位（Q 和 QN 标签闭合环路）。S̄ 上的短低脉冲使 Q 变高，R̄ 上的短低脉冲使其复位。脉冲之间两输入都为高，锁存器保持状态。R̄ 仅在 t = 0 时为低（VR 起始为低，1 µs 后阶跃上升），使 Q 和 QN 从 0 V 和 5 V 开始，而不是在第一个脉冲前都停在 2.5 V。随后 S̄ 在 10 和 60 ms 出脉冲，R̄ 在 48 和 98 ms 出脉冲。"
+  },
+  "digital-and-mixed/xor-edge-detector.bsc": {
+    "name": "XOR 边沿检测器（倍频器）",
+    "description": "R1-C1 把 1 kHz 方波的副本延迟约 0.7·R·C ≈ 7 µs。只有当原信号与延迟副本不同时 XOR 才输出高电平，即在每个上升沿和下降沿之后产生短脉冲：得到输入频率的两倍。"
+  },
+  "digital-and-mixed/switch-debounce.bsc": {
+    "name": "开关去抖：RC 滤波 + 施密特触发器",
+    "description": "V1 模拟抖动的开关触点：在稳定前 2 ms 内于 0 与 5 V 之间颤动。R1-C1 平滑颤动，带迟滞的比较器（U1，阈值约 1.7 V 和 3.3 V）把缓慢边沿变成一次干净的跳变。"
+  },
+  "digital-and-mixed/cd4017-led-chaser.bsc": {
+    "name": "CD4017 十进制计数器 LED 流水灯",
+    "description": "每个时钟上升沿把 CD4017 约翰逊计数器的单个高电平输出移到 Q0–Q9 的下一个，因此十个 LED 依次点亮（流水灯），Q9 之后重新开始。CO 在前五个计数期间为高。只需一个共用电阻，因为每次只有一个 LED 亮。实际电路板上可用 555 无稳态电路作为时钟。"
+  },
+  "digital-and-mixed/switch-debounce-rc-with-and-without-schmitt.bsc": {
+    "name": "按键去抖：单用 RC 仍有毛刺，RC 加施密特给出一致干净的边沿",
+    "description": "按钮通过约 3 ms 抖动（七个边沿）的触点把线路拉到地。原始线路把它们全部呈现出来。时间常数 0.82 ms 的 RC 滤波器平滑了抖动，但缓慢变化的电压仍会五次穿过普通门的阈值。同样的 RC 后接施密特输入，输出只在第一个触点后 3.4 ms 做一次干净跳变。"
+  },
+  "digital-and-mixed/open-drain-shared-reset-versus-push-pull-contention.bsc": {
+    "name": "共享复位线：开漏监控器可以协同，推挽输出会相互冲突",
+    "description": "三个电压监控器监视分别在 1 ms、4 ms 和 7 ms 建立的电源轨。复位线必须保持低电平直到三者都正常。开漏输出加一个上拉电阻时，该线是它们的线与：在 8.2 ms 最后一条电源轨超过 2 V 阈值时释放。若同样三个监控器是推挽输出，已正常的那个驱动高电平，而另一个仍驱动低电平，线路停在不确定的中间电平，电流从高电平输出流入低电平输出。"
+  },
+  "digital-and-mixed/comparator-open-drain-output-needs-a-pull-up.bsc": {
+    "name": "开漏比较器输出：没有上拉就永远不会变高",
+    "description": "开漏比较器输出只能拉低。输入高于阈值时它释放线路，电压完全由所接电路决定。用 10 k 上拉到 3.3 V 时输出在 0 V 与 3.3 V 之间摆动。忘记上拉时线路浮空，负载电容把它保持在原处，不跟随任何信号：仿真显示线路曾变低一次便停在那里。输出电流和上升沿速度也由上拉决定。"
+  },
+  "digital-and-mixed/clock-gate-burst-and-toggle.bsc": {
+    "name": "时钟门控：与门仅在 ENABLE 为高时放行 10 kHz 脉冲",
+    "description": "10 kHz 时钟与 ENABLE 信号进入与门，因此输出是成串的时钟，中间保持低电平。门控时钟上的翻转触发器使脉冲串速率减半，节能设计正是用这种方式停止时钟让逻辑空闲，同时仍统计放行的脉冲。"
+  },
+  "digital-and-mixed/push-on-push-off-tff-debounced.bsc": {
+    "name": "按一下开、再按一下关：去抖按钮翻转灯",
+    "description": "闭合时会抖动的按钮每按一次可能翻转灯多次。此处转换触点驱动一个 SR 锁存器消除抖动，其干净的上升沿作为翻转触发器的时钟：按一次开灯，再按一次关灯。灯的状态由触发器保存，不需要机械锁存。"
+  },
+  "digital-and-mixed/rising-edge-pulse-and-not.bsc": {
+    "name": "上升沿检测器：一个与门、一个反相器和一个 RC 延迟",
+    "description": "上升沿检测器在输入变高时产生短脉冲。输入直接进入与门，同时也经 RC 延迟和反相器，因此在延迟副本尚未跟上的短时间里与门两个输入都为高。脉冲宽度由 RC 决定，此处为 10 kΩ 和 2.2 nF，约 15 µs。下降沿不产生脉冲。"
+  },
+  "digital-and-mixed/glitch-free-clock-gate-latch.bsc": {
+    "name": "无毛刺时钟门控：锁存器在时钟为高时保持 ENABLE",
+    "description": "ENABLE 来自较慢的逻辑，随时可能变化，甚至在时钟为高时。普通与门会截短时钟脉冲，产生窄脉冲。标准时钟门控在其前面放一个 D 锁存器，仅在时钟为低时透明，因此 ENABLE 只能在时钟脉冲开始时生效。两个门并排画在同一 10 kHz 时钟上。"
+  },
+  "digital-and-mixed/scope-probe-ground-lead-ringing.bsc": {
+    "name": "示波器探头地线过长为何振铃：地线就是电感",
+    "description": "用尖端电容 15 pF、20 cm 长 AWG 24 地线的探头观察来自 50 Ω 源、上升时间 2 ns 的 5 V 边沿。导线部分把地线建模为电阻和约 0.2 µH 的电感，它与探头电容在 78 MHz 附近谐振，因此探头读数过冲约 0.76 V，并在每个边沿后振铃。缩短地线可降低电感与振铃。"
+  }
+}

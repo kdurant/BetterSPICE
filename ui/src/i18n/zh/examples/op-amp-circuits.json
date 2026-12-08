@@ -1,0 +1,318 @@
+{
+  "op-amp-circuits/inverting-amplifier.bsc": {
+    "name": "反相放大器，增益 −10",
+    "description": "增益 = −RF/RIN = −10：0.5 V 正弦输出为反相的 5 V 正弦。反相输入端为 0 V（虚地）。可探头观察。"
+  },
+  "op-amp-circuits/non-inverting-amplifier.bsc": {
+    "name": "同相放大器，增益 11",
+    "description": "增益 = 1 + RF/RG = 11。输入直接驱动高阻同相端，因此信号源不被加载。输出与输入同相。"
+  },
+  "op-amp-circuits/summing-amplifier.bsc": {
+    "name": "反相求和放大器",
+    "description": "三路输入（1 kHz 正弦、200 Hz 方波和 0.5 V 直流）在虚地汇合。所有电阻均为 10 kΩ 时，输出为 −(V1 + V2 + V3)。改变某路输入电阻即可为该路加权。"
+  },
+  "op-amp-circuits/integrator.bsc": {
+    "name": "积分器：方波输入，三角波输出",
+    "description": "电容电流等于 V in / RIN，因此输出以 −V in/(RIN·C1) 的斜率变化：±1 V、1 kHz 方波变为 5 V 峰峰值三角波。RP（1 MΩ）防止微小失调使输出漂向电源轨，它把低频增益限制为 RP/RIN = 100（+40 dB，转折 16 Hz）。信号源为 t = 0 时为 0 V 的分段线性方波，因此工作点为 0 V（若从 −1 V 起跳，经 100 倍直流增益会使运放饱和），C1 初始充电到三角波的中点。"
+  },
+  "op-amp-circuits/differentiator.bsc": {
+    "name": "微分器：三角波输入，方波输出",
+    "description": "输出为 −RF·C1·dV/dt：±1 V、1 kHz 三角波（斜率 ±4 V/ms）产生 ±4 V 方波。RS 限制高频增益，避免快速边沿引起振铃。"
+  },
+  "op-amp-circuits/difference-amplifier.bsc": {
+    "name": "差分放大器抑制共模交流声",
+    "description": "VA 在 2 V、50 Hz 交流声上叠加 50 mV、1 kHz 信号，VB 只有交流声。当 R3/R1 = R4/R2 = 10 时，输出为 10 × (VA − VB)：1 kHz 信号为 0.5 V，交流声被抵消。"
+  },
+  "op-amp-circuits/instrumentation-amplifier.bsc": {
+    "name": "三运放仪表放大器，增益 21",
+    "description": "U1 和 U2 只放大差值（增益 1 + 2·R5/RG = 21），对 1 V 共模交流声保持单位增益；U3 再将其减去。50 mV 差分信号输出约 1.05 V，交流声被去除。"
+  },
+  "op-amp-circuits/schmitt-trigger.bsc": {
+    "name": "反相施密特触发器",
+    "description": "RF 和 R2 将一半输出反馈到 + 端，因此翻转阈值为 ±6.65 V（±13.3 V 输出摆幅的一半）。带噪声的正弦多次过零，但输出每半周期只翻转一次：迟滞忽略了 5 kHz 噪声。"
+  },
+  "op-amp-circuits/precision-rectifier.bsc": {
+    "name": "精密半波整流器",
+    "description": "二极管位于反馈环内，0.6 V 压降被环路增益除掉：即使 200 mV 输入也能干净整流。负半周 VOUT = −V in，正半周为 0。"
+  },
+  "op-amp-circuits/opamp-with-real-supplies.bsc": {
+    "name": "±12 V 实际电源下的同相放大器与削顶",
+    "description": "同样的增益 11 放大器，使用 TL072 和真实 ±12 V 电源（1.5 V 裕量）。将 V1 峰值提高到约 0.9 V 以上，输出在约 ±9.8 V 削顶（仿真 9.79 V）。电源电流取自 VP 和 VN。"
+  },
+  "op-amp-circuits/voltage-follower.bsc": {
+    "name": "电压跟随器（缓冲器）",
+    "description": "单位增益缓冲器：输出复制输入而不从输入取电流。10 kΩ 源接 1 kΩ 负载：直接连接时负载只得到 1 kΩ / 11 kΩ = 9 % 的信号（1 V 仅 0.09 V），经跟随器后完整信号到达负载。"
+  },
+  "op-amp-circuits/precision-full-wave-rectifier.bsc": {
+    "name": "精密全波整流器（绝对值）",
+    "description": "A1 是反相半波级，二极管维持环路闭合；A2 将其与输入按 2:1 相加。100 mV 正弦输出为 |Vin|，没有二极管压降，普通二极管无法做到。"
+  },
+  "op-amp-circuits/precision-peak-detector.bsc": {
+    "name": "精密峰值检波器",
+    "description": "二极管位于 A1 反馈环内，因此以无 0.6 V 压降的方式将 C1 充到真实峰值，即使 100 mV 信号也可。A2 缓冲保持电压。幅度随 5 Hz 调制上下变化。"
+  },
+  "op-amp-circuits/log-amplifier.bsc": {
+    "name": "对数放大器",
+    "description": "反相放大器反馈路径中的二极管使输出与 −ln(Vin) 成正比：相同输入比（一个十倍频程）给出约 0.1 V 的相同输出台阶。输入从 0.01 V 扫描到 10 V。"
+  },
+  "op-amp-circuits/antilog-amplifier.bsc": {
+    "name": "反对数（指数）放大器",
+    "description": "二极管移到反相放大器输入端：输出为 −R·Is·exp(Vin/nVt)，输入每增加 100 mV 约增大 10 倍。0–0.65 V 扫描使其从微伏到几伏。"
+  },
+  "op-amp-circuits/transimpedance-amplifier-compensated.bsc": {
+    "name": "带反馈电容的跨阻放大器",
+    "description": "光电二极管（电流源，结电容 47 pF）接虚地。Rf = 100 kΩ 将 10 µA 转为 −1 V。Cf = 3.3 pF 抵消二极管电容形成的极点，并抑制 100 kHz 方波边沿的过冲。可尝试去掉它。"
+  },
+  "op-amp-circuits/comparator-with-hysteresis.bsc": {
+    "name": "带迟滞的比较器（抗噪声）",
+    "description": "R1/R2 将部分输出反馈到 + 端。阈值为 ±0.45 V（5 V × R2 / (R1 + R2) = 5 V × 1 kΩ / 11 kΩ）。带 0.3 V、30 kHz 噪声的 1 kHz 三角波，使输出每个边沿只翻转一次，而不会在每次噪声过零时抖动。"
+  },
+  "op-amp-circuits/window-comparator.bsc": {
+    "name": "窗口比较器",
+    "description": "两个比较器检测输入是否离开 1–3 V 窗口。二极管或逻辑使输入超出窗口时输出变高。三角波在 0–4 V 扫描，因此每个周期都会越过两个门限。"
+  },
+  "op-amp-circuits/zero-crossing-detector.bsc": {
+    "name": "过零检测器",
+    "description": "基准接地的比较器将 200 mV、1 kHz 正弦变为干净的 0–5 V 方波，其边沿标记每个过零点。该结果是相位计和 PLL 的定时基准。"
+  },
+  "op-amp-circuits/howland-current-source.bsc": {
+    "name": "Howland 压控电流源",
+    "description": "当 R1 = R2 = R3 = R4 = 1 kΩ 时，无论负载如何（此处 470 Ω），负载电流都等于 −Vin/1 kΩ（2 V 峰值正弦给出 2 mA 峰值，放大器输出摆到 2Vx − Vin）。"
+  },
+  "op-amp-circuits/gyrator-simulated-inductor.bsc": {
+    "name": "回转器：运放模拟电感",
+    "description": "C1、R2 和跟随器使节点 A 对地等效为 R1 串联 L = R1·R2·C1 = 1 H（R1 = 100 Ω，R2 = 1 MΩ，C1 = 10 nF）。与 1 µF 电容一起，谐振接近 160 Hz。方波激励后产生振铃。"
+  },
+  "op-amp-circuits/sample-and-hold-opamp.bsc": {
+    "name": "带运放缓冲的采样保持电路",
+    "description": "每 100 µs 一个 15 µs 短脉冲驱动的开关，将 1 nF 保持电容充到 1 kHz 输入。输出缓冲器在采样间保持该值。输出为跟随正弦的阶梯波。下降率由 1 pA 级漏电流决定。"
+  },
+  "op-amp-circuits/voltage-to-current-converter-mosfet.bsc": {
+    "name": "电压-电流转换器（采样电阻接地）",
+    "description": "运放驱动 MOSFET，直到 Rs 上的电压等于 Vin，因此无论 1 kΩ 负载、12 V 电源和晶体管如何变化，负载电流都是 Vin/Rs = 每伏 1 mA。0–5 V 扫描给出 0–5 mA。"
+  },
+  "op-amp-circuits/pi-controller-opamp.bsc": {
+    "name": "运放 PI 控制器阶跃响应",
+    "description": "Rin = 10 kΩ、Rf = 20 kΩ 与 Cf = 100 nF 串联在反馈路径中：增益 −Rf/Rin = −2 加积分项（1/(Rin·Cf) = 1000 每秒）。误差 1 V 阶跃使（反相）输出先变化 −2 V，随后在误差存在期间以 1000 V/s 斜坡下降。"
+  },
+  "op-amp-circuits/single-supply-ac-amplifier.bsc": {
+    "name": "单电源交流耦合放大器",
+    "description": "单 9 V 电源下，两只 100 kΩ 电阻将运放偏置在 4.5 V。C1 和 C3 隔直。增益 1 + Rf/R1 = 11 将 100 mV、1 kHz 信号放大到以半电源为中心的 1.1 V 峰值，两侧均留有余量。"
+  },
+  "op-amp-circuits/charge-amplifier.bsc": {
+    "name": "电荷放大器",
+    "description": "100 pF 传感器电容（压电式）经虚地被 1 V 阶跃驱动。电荷转移到 Cf = 1 nF 上，因此 Vout = −Q/Cf = −0.1 V。Rf = 10 MΩ 以 τ = 10 ms 复位输出，该时间常数决定低频下限。"
+  },
+  "op-amp-circuits/opamp-gbw-slew-limits.bsc": {
+    "name": "运放带宽与压摆率限制",
+    "description": "由 1 MHz 增益带宽、0.5 V/µs 运放构成的增益 −9 反相放大器（噪声增益 10）：闭环带宽为 100 kHz（此处增益下降 3 dB），因此 200 kHz 正弦的增益不到一半（0.45）。10 V 峰峰值、50 kHz 正弦需要 1.6 V/µs，超过压摆率，于是变成三角波。"
+  },
+  "op-amp-circuits/voltage-controlled-amplifier-multiplier.bsc": {
+    "name": "用模拟乘法器实现压控增益",
+    "description": "AD633 型乘法器计算 W = X·Y/10 V。X 为 1 V、5 kHz 音调，Y 为 0–10 V 慢速控制斜坡，输出幅度随控制电压变化：即调幅器或压控衰减器。"
+  },
+  "op-amp-circuits/frequency-doubler-multiplier.bsc": {
+    "name": "用模拟乘法器实现倍频",
+    "description": "乘法器两输入接同一 1 kHz、5 V 正弦，得到 sin² = (1 − cos 2ωt)/2：1.25 V 直流偏置上叠加幅度 1.25 V 的 2 kHz 分量。兼具平方器、倍频器和功率检测器功能。"
+  },
+  "op-amp-circuits/precision-clamp-opamp.bsc": {
+    "name": "精密限幅器（有源削波）",
+    "description": "反相放大器（增益 −2）反馈环中的齐纳二极管将输出锐利限制在 ±(Vz + 0.7)，无软拐点且输出阻抗低。3 V 峰值正弦变为约 ±3.5 V 的平顶波。"
+  },
+  "op-amp-circuits/voltage-to-frequency-integrator.bsc": {
+    "name": "电压-频率转换器（积分复位）",
+    "description": "由 2 V 基准馈入的积分器以 −Vin/(RC) = −2000 V/s 斜坡下降。当达到约 −4 V 时，带迟滞的比较器闭合复位开关使 C1 放电，产生约 −4 V 到 −2 V 的锯齿波，其频率与输入电压成正比。"
+  },
+  "op-amp-circuits/cascaded-stages-vs-single-gain-bandwidth.bsc": {
+    "name": "增益 1000：单级还是两级（增益带宽）",
+    "description": "1 MHz 增益带宽运放的闭环带宽为 GBW / 增益。单级增益 1000 时带宽只有 1 kHz，而两级各增益 31.6 级联可在相同总增益下达到约 20 kHz。打开 AC 分析比较 V one 与 V two。"
+  },
+  "op-amp-circuits/bridge-instrumentation-amplifier.bsc": {
+    "name": "应变片电桥 + 三运放仪表放大器",
+    "description": "5 V 激励的四个 350 Ω 应变片电桥处于 2.5 V 共模。微小失衡（一臂中 5 mV、5 Hz 源，即 2.5 mV 差分）被 1 + 2·25k/500 = 101 放大，共模由匹配差分级抑制。2.5 mV 输入给出约 253 mV 输出，以 0 V 为中心。"
+  },
+  "op-amp-circuits/difference-amp-cmrr-resistor-mismatch.bsc": {
+    "name": "差分放大器：电阻失配如何破坏共模抑制",
+    "description": "两个放大器都看到叠加在 5 V、1 kHz 共模交流声上的 10 mV、100 Hz 信号。电阻精确时（U1）交流声被抵消。当 R8 为 99 kΩ 而非 100 kΩ（U2，1 % 误差）时，5 V × 0.917 % = 46 mV 的交流声泄漏到输出，几乎达到 100 mV 信号的一半。"
+  },
+  "op-amp-circuits/integrator-with-reset-switch.bsc": {
+    "name": "带复位开关的积分器（斜坡与清零）",
+    "description": "1 V 输入经 10 kΩ 和 100 nF 积分，得到 −1 V/ms。每 5 ms 电容两端开关闭合 0.5 ms 放电，因此输出为达到约 −4.5 V 的负向锯齿波。该开关就是每个实用积分器所需的复位。"
+  },
+  "op-amp-circuits/peak-detector-with-hold-and-reset.bsc": {
+    "name": "带保持与复位的精密峰值检波器",
+    "description": "A1 环内的二极管将 100 nF 电容充到输入峰值（1.000 V 峰值时为 1.021 V：环路过冲约 2 %）。5 ms 时输入衰减到 0.5 V，但保持值仍为 1 V：这就是保持。8 ms 的复位脉冲（同时将输入接地）泄放电容，随后检波器锁定新的 0.5 V 峰值。"
+  },
+  "op-amp-circuits/programmable-gain-inverting-amplifier.bsc": {
+    "name": "可编程增益反相放大器（切换反馈）",
+    "description": "四个反馈电阻（10k、20k、50k、100k）可切入 10 kΩ 输入电阻的反相放大器环路，得到增益 −1、−2、−5、−10。100 mV、1 kHz 正弦被放大。每 3 ms 控制器选择下一增益，输出从 100 mV 增大到 1 V。"
+  },
+  "op-amp-circuits/transistor-log-amplifier-npn.bsc": {
+    "name": "反馈环中使用晶体管的对数放大器",
+    "description": "基极接地、集电极接虚地的 NPN 晶体管取代简单对数放大器中的二极管：Vout = -(kT/q) ln(Iin / Is)，可在多个数量级内成立，因为每个集电极电流比都给出相同的基极-发射极台阶。Vin 以 0.01、0.1、1、10 V 阶跃输入 100 kΩ（100 nA 到 100 µA）：每个十倍频程使输出变化约 60 mV。"
+  },
+  "op-amp-circuits/high-side-current-sense-opamp-mosfet.bsc": {
+    "name": "运放与 MOSFET 构成的高边电流检测",
+    "description": "0.1 Ω 采样电阻位于负载的 12 V 供电线上。运放在 100 Ω 电阻上建立相同电压。P-MOSFET 将该小电流（I·0.1/100）经 4.7 kΩ 送到地，因此 Vout = I × 0.1 × 4.7k/100 = 每安培 4.7 V，即使采样电阻处于 12 V 也以地为参考。5 ms 时接入第二个负载。"
+  },
+  "op-amp-circuits/4-20ma-current-loop-transmitter.bsc": {
+    "name": "4-20 mA 电流环变送器（输入 0–5 V）",
+    "description": "运放和 MOSFET 构成带 100 Ω 采样电阻的电流沉：运放强制 V(SENSE) = 0.4 V + 0.32 × Vin，因此环路电流在 0 V 输入时为 4 mA，5 V 输入时为 20 mA，与 24 V 环路所接负载（此处接收端 250 Ω）无关。Vin 依次阶跃 0、2.5、5 V。"
+  },
+  "op-amp-circuits/4-20ma-receiver-with-fault-detect.bsc": {
+    "name": "4-20 mA 接收器：0–5 V 输出与断线报警",
+    "description": "环路电流流过 250 Ω 电阻（4–20 mA 对应 1–5 V）。差分放大器减去 1 V 活零点并施加 1.25 增益，使 4–20 mA 对应 0–5 V。当环路低于 3.6 mA（0.9 V）时比较器拉高 FAULT，只有断线或变送器失效才会如此。电流在 0–22 mA 扫描。理想运放无电源轨钳位，因此低于 4 mA 时输出变负（0 mA 时 −1.25 V）。"
+  },
+  "op-amp-circuits/electronic-load-constant-current.bsc": {
+    "name": "恒流电子负载",
+    "description": "运放驱动功率 MOSFET，直到 0.5 Ω 采样电阻上的电压等于设定电压，因此无论被测电源如何，负载都吸取 Vset / 0.5 Ω。被测电源（8–16 V 三角波串 1 Ω）电压扫描，同时设定电压从 0.5 V 阶跃到 1.0 V：电流保持 1 A，随后为 2 A。"
+  },
+  "op-amp-circuits/rail-splitter-virtual-ground.bsc": {
+    "name": "电源分轨器：单 12 V 电源产生虚拟地",
+    "description": "分压器设定半电源（6 V），运放跟随器缓冲它，使其既能灌电流也能拉电流：5 ms 内，120 Ω 对地负载从缓冲器抽取 50 mA；随后 120 Ω 接 12 V 的负载向其灌入 50 mA。两种情况下人工地都保持在 6 V 的数毫伏以内。"
+  },
+  "op-amp-circuits/analog-computer-damped-oscillator.bsc": {
+    "name": "模拟计算机：用运放求解阻尼振荡器",
+    "description": "两个积分器、一个反相器和一个加法器求解 x'' = -ω²x - 2ζωx'，其中 ω = 1000 rad/s、ζ = 0.1：第二积分器从 1 V（初始位置）开始，其输出以 159 Hz 振荡，幅度每周期衰减 0.53 倍，正好是 e^(-ζωT)。改变 RD（阻尼电阻）即可改变 ζ。"
+  },
+  "op-amp-circuits/opamp-class-ab-output-booster.bsc": {
+    "name": "带互补射极跟随器助推级的运放",
+    "description": "反馈环内的互补 NPN/PNP 对使运放能驱动 8 Ω 负载，峰值 125 mA。若只有该对管，会有 ±0.6 V 死区（交越失真）。环路闭合后，运放快速跨越死区，1 V、1 kHz 输出保持纯净正弦，增益 2。"
+  },
+  "op-amp-circuits/comparator-pwm-modulator.bsc": {
+    "name": "比较器 PWM 调制器：三角波与控制电压比较",
+    "description": "10 kHz 三角波（0–5 V）与直流控制电压比较：控制电压高于三角波时输出为高，因此占空比等于 Vc / 5 V。控制电压阶跃到 1 V、2.5 V、4 V，对应 20 %、50 %、80 % 占空比。这就是每个 PWM 控制器内部的调制器。"
+  },
+  "op-amp-circuits/bipolar-to-unipolar-level-shifter.bsc": {
+    "name": "用于 ADC 输入的双极性转单极性电平移位",
+    "description": "只接受 0–5 V 的 ADC 无法接收 ±5 V 信号。两只 10 kΩ 电阻将信号与 5 V 基准平均为 (Vin + 5 V) / 2，再由跟随器缓冲：±5 V、100 Hz 正弦变为以 2.5 V 为中心、0–5 V 的正弦，输出不会低于地。"
+  },
+  "op-amp-circuits/zener-feedback-precision-limiter.bsc": {
+    "name": "精密限幅器：反馈路径中的背靠背齐纳二极管",
+    "description": "增益 −2 的反相放大器，反馈电阻两端反接两只齐纳二极管：低于齐纳电压时线性，高于时齐纳导通，输出钳位在约 ±(Vz + Vf)，此处约 ±5.9 V。5 V、1 kHz 输入（未限幅时输出 10 V）两侧峰值均被削平。"
+  },
+  "op-amp-circuits/riaa-phono-preamp-equalization.bsc": {
+    "name": "RIAA 唱头均衡级",
+    "description": "反相级的反馈网络（100k、14.54k + 21.87n 与 7.5n 并联）产生 RIAA 放音的三个时间常数 3180 µs、318 µs 和 75 µs：相对 1 kHz，20 Hz 为 +19 dB，20 kHz 为 −19.6 dB，正好是刻录曲线的逆变换。打开 Bode 图查看。"
+  },
+  "op-amp-circuits/ac-voltmeter-average-responding-rectifier.bsc": {
+    "name": "平均值响应交流电压表：精密整流、滤波与校准增益",
+    "description": "精密全波整流器产生 |Vin|，RC 滤波器取平均（峰值为 Vp 的正弦均值为 2Vp/π = 0.637 Vp），增益 1.1107 = π / (2√2) 将该均值缩放，使直流输出读数等于正弦有效值：2 V 峰值、1 kHz 正弦给出 1.414 V。大多数廉价交流表就是这样工作的（也因此会误读非正弦波）。"
+  },
+  "op-amp-circuits/peak-to-peak-detector-two-opamp-peaks.bsc": {
+    "name": "峰峰值检波器：正负精密峰值保持与减法器",
+    "description": "两个精密峰值检波器（每个运放环内一个二极管、一个保持电容和一个跟随器），分别检测正峰和负峰，送入差分放大器：无论信号直流电平如何，输出都是 Vpp。输入为叠加 0.3 V 直流的 1 V 幅度、1 kHz 正弦。峰值为 +1.3 V 和 −0.7 V，输出读数 2.02 V（每个保持峰值与真实值相差 10 mV 以内：二极管环略有超调）。"
+  },
+  "op-amp-circuits/dc-servo-amplifier-offset-removal.bsc": {
+    "name": "直流伺服：积分器消除增益 100 放大器的失调",
+    "description": "增益 100 的同相放大器放大叠加 5 mV 直流失调的 1 mV、1 kHz 信号：若不处理，输出带有 0.5 V 直流。慢速积分器（0.1 s）监测输出并向输入网络反馈校正，直到直流输出为零，同时 1 kHz 信号仍获得完整增益。失调以 0.1 s 时间常数消失。"
+  },
+  "op-amp-circuits/capacitance-multiplier-miller-opamp.bsc": {
+    "name": "电容倍增器：1 nF 电容等效为 101 nF",
+    "description": "1 nF 电容接在增益 −100 反相放大器的输入与输出之间。密勒效应使输入端看到 1 nF × (1 + 100) = 101 nF。配 10 kΩ 源和放大器 10 kΩ 输入电阻，阶跃响应时间常数为 5 kΩ × 101 nF = 0.505 ms，而不是下方用作对比的普通 1 nF 电容同样 RC 的 5 µs。"
+  },
+  "op-amp-circuits/schmitt-trigger-noninverting-comparator-thresholds.bsc": {
+    "name": "比较器构成的同相施密特触发器：两个电阻设定阈值",
+    "description": "R1（10 k）将输入接到同相端，R2（100 k）把 0/5 V 输出反馈到同相端，反相端固定在 2.5 V。Vin 达到 2.5 × (1 + R1/R2) = 2.75 V 时输出翻高，降到 2.5 × (1 + R1/R2) − 5 V × R1/R2 = 2.25 V 时翻低：迟滞带 0.5 V。100 Hz 三角波越过两个阈值，边沿正好出现在这些值上。"
+  },
+  "op-amp-circuits/gyrator-lc-band-pass-filter.bsc": {
+    "name": "用回转器替代电感的带通滤波器",
+    "description": "回转器（跟随器、100 Ω、1 MΩ 和 10 nF）使节点 A 等效为串联 100 Ω 的 1 H 电感。并联 1 µF 电容并配 10 kΩ 源，在约 160 Hz 形成并联谐振带通，无需真实线圈。AC 分析与该网络精确传递函数的偏差在零点几 dB 以内。"
+  },
+  "op-amp-circuits/t-network-inverting-amplifier-gain-1000.bsc": {
+    "name": "用适中电阻实现 −1000 增益：T 型反馈网络",
+    "description": "增益 −1000 的反相放大器通常需要 10 MΩ 反馈电阻。T 型网络（100 k、100 k 及 1 kΩ 对地支路）给出相同等效反馈电阻 100 k + 100 k + (100 k × 100 k) / 1 k = 10.2 MΩ，因此增益为 −10.2 MΩ / 10 kΩ = −1020，而电阻不超过 100 kΩ。1 mV、100 Hz 输入给出 1.02 V。"
+  },
+  "op-amp-circuits/lossy-integrator-bounded-dc-gain.bsc": {
+    "name": "有损积分器：电容并联电阻限制直流增益",
+    "description": "真实积分器会因直流失调不断积分而漂到电源轨。在 1.59 nF 反馈电容两端并 100 kΩ 电阻，使其成为直流增益 −10（20 dB）、转折频率 1 / (2π · 100 k · 1.59 nF) = 1 kHz 的一阶低通：转折以上积分（−20 dB/十倍频程），转折以下为普通放大器，不会因失调饱和。"
+  },
+  "op-amp-circuits/wide-band-pass-filter-two-first-order-stages.bsc": {
+    "name": "宽带通滤波器：一阶高通与低通级联",
+    "description": "当通带跨越数个十倍频程时无需谐振滤波器：转折 100 Hz 的反相高通级后接转折 10 kHz 的反相低通级（各级增益 1），在两者之间形成 40 dB 宽的平坦通带，裙边为 20 dB/十倍频程。AC 分析显示两个转折处 −3 dB，外侧一个十倍频程处 −20 dB。"
+  },
+  "op-amp-circuits/programmable-gain-instrumentation-amplifier.bsc": {
+    "name": "开关选择增益的仪表放大器（11、21、51、101）",
+    "description": "三运放仪表放大器增益为 1 + 2R / RG，因此一个电阻即可设定。四个电阻（5 k、2.5 k、1 k、500 Ω）依次接入两个输入运放之间，得到增益 11、21、51、101，同时 10 mV、1 kHz 差分信号叠加在 2.5 V 共模上。输出从 110 mV 增大到 1.01 V，共模始终不出现在输出。"
+  },
+  "op-amp-circuits/thermocouple-amplifier-type-k-with-cold-junction.bsc": {
+    "name": "带冷端补偿的 K 型热电偶放大器：每摄氏度 10 mV",
+    "description": "K 型热电偶在热端与冷端（端子）之间每摄氏度产生约 41 µV。冷端源补上端子块在 25 °C 时热电偶本应给出的 1.025 mV，因此放大器（增益 244）看到 41 µV × T，从 0 °C 起每摄氏度输出 10 mV：25、50、100、150、200、300 °C 分别对应 0.25、0.5、1.0、1.5、2.0、3.0 V。"
+  },
+  "op-amp-circuits/bidirectional-current-sense-amplifier-with-reference.bsc": {
+    "name": "双向电流检测：以 2.5 V 为基准的差分放大器",
+    "description": "负载电流双向流过 0.1 Ω 采样电阻（电源在 −10 V 到 +10 V 间摆动，驱动 10 Ω，因此为 ±1 A，共模移动 ±10 V）。增益 20、基准引脚为 2.5 V 的差分放大器将采样电压转为 2.5 V ± 2 V，居中于单电源 ADC 的范围：−1 A 时 0.5 V，0 A 时 2.5 V，+1 A 时 4.5 V。"
+  },
+  "op-amp-circuits/synchronous-detector-in-phase.bsc": {
+    "name": "参考同相的同步（锁相）检波器",
+    "description": "1 V 幅度的 1 kHz 信号淹没在 0.5 V、1.7 kHz 干扰中。符号切换放大器（增益在 1 kHz 参考方波控制下取 +1 或 −1）使输入与信号同步乘以 ±1，RC 滤波器取均值：参考同相时 |signal| 的均值为 2/π = 0.637 V，而干扰平均为零。"
+  },
+  "op-amp-circuits/synchronous-detector-quadrature.bsc": {
+    "name": "参考相差 90° 的同步检波器：输出消失",
+    "description": "与同相电路相同的锁相检波器，但信号相对参考移了四分之一周期。此时信号在保持同一符号期间被 +1 和 −1 相乘的次数相同，因此一周期内均值为零：相敏检波器只报告与参考同相的信号分量，锁相放大器正是借此从噪声中提取信号并测量相位。"
+  },
+  "op-amp-circuits/bootstrapped-zener-reference-10v-opamp.bsc": {
+    "name": "精密 10 V 基准：自举齐纳与增益 1.6 运放",
+    "description": "6.2 V 齐纳由放大器自身稳定的 10 V 输出而非原始电源偏置，因此电源变化时其电流（3.8 mA）几乎不变。运放将齐纳电压乘以 1 + 6.1k / 10k = 1.61 得到 10 V。运放由同一电源供电（输出限制在 0 V 以上），启动电阻将环路拉出 0 V 死锁状态。电源从 12 V 扫描到 18 V，输出（9.997 V）仅变化 1.5 mV，即 0.015 %。"
+  },
+  "op-amp-circuits/comparator-sine-to-pulse-adjustable-duty.bsc": {
+    "name": "比较器将正弦变为占空比随阈值变化的脉冲串",
+    "description": "比较器将 1 kHz、2 V 峰值正弦与直流阈值比较：正弦高于阈值时输出为高，因此占空比为 1/2 - asin(Vth / 2 V) / π。阈值从 0 V（50 %）阶跃到 +1 V（33.3 %）再到 −1 V（66.7 %）：与 PWM 调制器思路相同，只是用正弦代替三角波，也是相位切割和切片电路的基础。"
+  },
+  "op-amp-circuits/led-current-sink-opamp-npn.bsc": {
+    "name": "LED 驱动：运放与 NPN 电流沉，由控制电压设定",
+    "description": "运放驱动 NPN 晶体管，直到 100 Ω 发射极电阻上的电压等于控制电压，因此无论 LED 正向电压或电源如何，LED 电流都是 Vctl / 100 Ω：0.5、1、2 V 对应 5、10、20 mA。20 mA 时需要 2 V（RE）+ 约 1.9 V（LED）+ 3 V（150 Ω）+ 0.2 V（晶体管）= 7.1 V，因此电源取 9 V。若用 5 V，电流会止于约 7.7 mA。集电极电流与发射极电流仅差基极电流（不到 1 %）。"
+  },
+  "op-amp-circuits/opamp-capacitive-load-isolation-resistor.bsc": {
+    "name": "运放驱动 10 nF：裸跟随器振铃，单加隔离电阻无效，双反馈可解决",
+    "description": "1 MHz 增益带宽、50 Ω 输出电阻的电压跟随器驱动 10 nF 电缆电容。输出电阻与负载在 318 kHz 形成位于环路带宽内的极点，因此 1 V 阶跃过冲 38 %。仅加 100 Ω 隔离电阻且反馈取自负载侧会更糟，达 58 %。隔离电阻配双反馈（从负载取 1 k，从放大器输出取 10 nF）在负载极点之前取高频反馈，将过冲降到 6 %。"
+  },
+  "op-amp-circuits/half-wave-precision-rectifier-clamp-diode.bsc": {
+    "name": "精密半波整流器：钳位二极管使运放不进入饱和",
+    "description": "反相半波整流器只需反馈路径中一个二极管即可工作，但在被阻断的半周，运放输出冲向负电源轨，必须在下一半周开始前摆回来（此处 1 V/µs）。从反相输入端到输出的第二个二极管将输出钳在零以下一个二极管压降处，使环路保持闭合。20 kHz、1 V 峰值时，带钳位的版本平均输出 0.314 V（理想 0.318 V），而无钳位二极管时仅 0.097 V。"
+  },
+  "op-amp-circuits/op-amp-input-overvoltage-series-resistor-and-clamps.bsc": {
+    "name": "运放输入保护：钳位二极管需串电阻才能承受 24 V",
+    "description": "5 V 运放跟随器的输入端到电源轨有钳位二极管，内部 ESD 结构和多数外部保护都是如此。输入 24 V 故障时两种电路都会钳到电源轨以上一个二极管压降，但只有带 1 k 串联电阻的能存活：钳位二极管流过 19 mA。没有电阻时，同一钳位承受源内阻允许的全部电流，超过 1.8 A。在高阻输入的电压跟随器中，该电阻没有代价。"
+  },
+  "op-amp-circuits/split-supply-virtual-ground-divider-versus-buffer.bsc": {
+    "name": "单电源虚拟地：电阻分压带载会下陷，运放缓冲可保持",
+    "description": "三种从 12 V 产生 6 V 中点电源、供约 10 mA 负载的方法。两只 1 k 电阻的源内阻为 500 Ω，负载使中点偏移近 3 V。运放跟随器将 6 V 保持在数毫伏内。输出带 10 µF 的跟随器与裸跟随器只在负载接通时的毛刺大小上有差别。"
+  },
+  "op-amp-circuits/single-supply-bias-divider-needs-a-filter-capacitor.bsc": {
+    "name": "单电源交流放大器：未滤波的偏置分压器会以放大器增益传递电源纹波",
+    "description": "9 V 电源上的增益 11 交流耦合放大器，由 100 k 源馈入，用一对 100 k 电阻偏置到半电源。反相输入端接接地电容，因此交流上从偏置点到输出的增益为 11。当分压器直接驱动输入时，电源上 100 mV、1 kHz 纹波以其三分之一出现在输入端（100 k 信号源加载分压器），再被放大 11 倍输出。更好的电路在下电阻两端并 10 µF，并在分压器与输入间串 100 k，使信号不经过该电容，纹波在进入输入前被旁路。"
+  },
+  "op-amp-circuits/opamp-capacitive-load-loop-gain.bsc": {
+    "name": "驱动容性负载运放的环路增益",
+    "description": "增益 2 的放大器，其运放（1 MHz 增益带宽、50 Ω 输出电阻）驱动 47 nF。输出电阻与电容在 68 kHz 增加第二个极点，低于环路自身本应穿越的 500 kHz。在运放反相输入端断开的环路增益分析发现穿越频率为 178 kHz，相位裕度 20.9°：输入 0.1 V 阶跃过冲 50 %，并以同样的 178 kHz 振铃。"
+  },
+  "op-amp-circuits/rnet-iso4-matched-difference-amplifier.bsc": {
+    "name": "用单个电阻网络实现四电阻匹配的差分放大器",
+    "description": "只有当四个电阻相等时，差分放大器的增益才精确，其共模抑制能力也取决于匹配程度。在一片芯片上同时制作四个同值电阻的单个电阻网络是标准选择。此处隔离网络（10 kΩ）的四个电阻设定增益恰为 1：输出为 V2 - V1 = 0.4 V - 0.2 V sin。两输入共有的 2.5 V 不会出现在输出。"
+  },
+  "op-amp-circuits/r-2r-ladder-4-bit-dac-op-amp-buffer-counting-ramp.bsc": {
+    "name": "带运放缓冲的 R-2R 梯形 DAC：四位计数产生 16 级阶梯",
+    "description": "四个 5 V 方波，周期分别为 2、4、8、16 ms，驱动 10 kΩ 与 20 kΩ 的 R-2R 梯形网络。梯形网络输出 5 V 乘以二进制数再除以 16，TL072 跟随器将其与负载隔离，因此输出从 0 以每级 0.3125 V、每毫秒一级的 16 级阶梯升到 4.69 V。"
+  },
+  "op-amp-circuits/triangle-square-function-generator-integrator-schmitt-trigger.bsc": {
+    "name": "三角波与方波发生器：积分器与施密特触发器构成单环路",
+    "description": "当积分器输出达到约 ±5 V 时，施密特触发器翻转方波，积分器再把方波变成线性斜坡。该组合以 1.42 kHz 振荡，三角波峰峰值 9.8 V，方波峰峰值 26 V，频率由 R2/R1 和积分时间常数决定。"
+  },
+  "op-amp-circuits/inverting-amplifier-gain-1000-input-offset-voltage-null-trim.bsc": {
+    "name": "增益 1000 放大器的输入失调电压：未调零时 2 mV 在输出变为 2 V",
+    "description": "1 kΩ 与 1 MΩ 的反相放大器将 1 mV、100 Hz 信号放大 1000 倍，但运放 2 mV 输入失调被放大 1001 倍，在输出产生 2 V 直流误差。电源之间的 10 kΩ 电位器向同相输入端注入最高 3.2 mV 的反向电压将其调零。"
+  },
+  "op-amp-circuits/guitar-overdrive-diode-clipper-in-feedback-loop.bsc": {
+    "name": "吉他过载：反馈环中两只二极管的运放将 100 mV 信号削波到 0.54 V",
+    "description": "TL072 同相级的小信号增益为 1 + 100 kΩ / 2.2 kΩ = 46.5。两只反并联 1N4148 跨接在 100 kΩ 反馈电阻上，当反馈电压达到约 0.6 V 时接管，增益骤降，100 mV、400 Hz 输入被削波到 0.54 V 而非 4.6 V。100 pF 电容柔化最高次谐波。"
+  },
+  "op-amp-circuits/electret-microphone-preamp-op-amp-gain-100.bsc": {
+    "name": "驻极体麦克风前置放大器：偏置电阻、耦合电容与增益 100 反相放大器",
+    "description": "驻极体话筒芯需要直流偏置电流，此处为经 2.2 kΩ 的 5 V。94 dB SPL（近距离大声说话）时其信号仅约 9 mV 峰值，因此 1 µF 电容隔断偏置，TL072 反相级（10 kΩ 与 1 MΩ）将其放大 100 倍到 0.92 V 峰值。输入电容与电阻使 16 Hz 以下衰减。"
+  },
+  "op-amp-circuits/op-amp-relaxation-oscillator-square-wave-450hz.bsc": {
+    "name": "单运放弛豫振荡器：一个电阻、一个电容和分压器产生 450 Hz 方波",
+    "description": "运放输出经 10 kΩ 给 100 nF 电容充电。当电容电压越过两只 10 kΩ 分压电阻设定的阈值（输出的一半）时，输出翻到另一电源轨，电容反向充电。结果得到 450 Hz 方波，电容两端为 ±6.6 V 之间的三角波。"
+  }
+}

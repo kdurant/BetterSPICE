@@ -4,6 +4,7 @@ import { closeDialog } from '@/state/ui';
 import { allCommands, commandsVersion, fuzzyScore, runCommand, type Command } from './commands';
 import { MENUS } from './MenuBar';
 import { showToast } from '@/state/ui';
+import { translateZh } from '@/i18n';
 
 /** Why a command without its own hint cannot run (palette: Enter on a dimmed row closed it without a word). */
 function whyNot(id: string): string {
@@ -45,7 +46,7 @@ export function Palette() {
       const rest = cmds.filter(c => !recent.includes(c.id));
       return [...recent.map(id => cmds.find(c => c.id === id)).filter((c): c is PaletteItem => !!c).map(c => ({ ...c, path: 'Recent' })), ...rest.filter(usable), ...rest.filter(c => !usable(c))].slice(0, 60);
     }
-    return all.map(i => ({ i, s: Math.max(fuzzyScore(q, i.label), fuzzyScore(q, i.path + ' ' + i.label) - 5) - (i.disabled ? 40 : 0) }))
+    return all.map(i => ({ i, s: Math.max(fuzzyScore(q, i.label), fuzzyScore(q, translateZh(i.label)) - 0.5, fuzzyScore(q, i.path + ' ' + i.label) - 5) - (i.disabled ? 40 : 0) }))
       .filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 60).map(x => x.i);
   // models: the catalog loads while the palette is open (search asks for every shard): its results fill in as it does
   }, [q, commandsVersion.value, models.value]);

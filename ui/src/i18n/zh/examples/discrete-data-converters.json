@@ -1,0 +1,74 @@
+{
+  "discrete-data-converters/r2r-dac-8bit-counter-ramp.bsc": {
+    "name": "计数器驱动的 8 位 R-2R 梯形 DAC，带缓冲输出",
+    "description": "16 个仅两种阻值（100 k 和 200 k）的电阻把 CD4040 计数器的八个输出变成 256 个等间隔电压：每个梯形节点向左和向右都看到 2R，因此每一位的权重是上一位的一半。跟随器缓冲高阻梯形网络。计数器以 100 kHz 运行，输出是 5/256 = 19.5 mV 步进的 256 级阶梯（仿真中 127 到 128 的步进为 15.5 mV）。"
+  },
+  "discrete-data-converters/r2r-current-mode-dac-4bit-opamp.bsc": {
+    "name": "带开关和求和运放的 4 位电流模式 R-2R DAC",
+    "description": "梯形网络由 3.2 V 基准供电，其 2R 支路在地与运放虚地（均为 0 V）之间切换，因此梯形电压从不移动，梯形本身不会带来建立时间或毛刺。支路电流为 Vref/2R、/4R、/8R、/16R。运放求和得到 Vout = -3.2 V × 码值 / 16：每计数 0.2 V。"
+  },
+  "discrete-data-converters/resistor-string-dac-3bit-decoder.bsc": {
+    "name": "带译码器选择开关树的 3 位电阻串 DAC",
+    "description": "八个等值电阻把 5 V 分成八级，八个模拟开关中恰好一个把所选抽头接到输出。74HC138 译码器把 3 位计数器变成独热控制。电阻串 DAC 结构上单调（更高编码绝不会给出更低电压），只需匹配电阻。跟随器缓冲抽头。输出 0、0.625……4.375 V。"
+  },
+  "discrete-data-converters/pwm-dac-second-order-filter-ripple.bsc": {
+    "name": "PWM DAC：一阶 RC 与二阶 Sallen-Key 滤波器对比",
+    "description": "20 kHz、30% 占空比的 PWM 波（0 或 5 V）实际上是伪装成数字信号的 1.5 V。1 kHz 的 RC 低通在其上留下可见纹波。同样 1 kHz 转折频率的单位增益 Sallen-Key 巴特沃斯级（C3 = C2 / 2 = 11.25 nF）因以每十倍频 40 dB 滚降而把纹波降低一个数量级，代价是建立时间略长。"
+  },
+  "discrete-data-converters/current-steering-dac-4bit-binary-sources.bsc": {
+    "name": "4 位电流舵 DAC：二进制加权电流源和开关",
+    "description": "1、2、4、8 mA 的电流源由开关导向输出电阻或相同的泄放电阻，因此从电流源抽取的总电流始终不变（这就是该架构最快、毛刺最干净的原因）。输出电压每计数 0.1 V，泄放电压为其补码，二者之和恒为 1.5 V。"
+  },
+  "discrete-data-converters/r2r-dac-8bit-msb-resistor-mismatch.bsc": {
+    "name": "MSB 电阻有 0.5% 误差的 8 位 R-2R DAC（中刻度处的 DNL）",
+    "description": "与 8 位计数器 DAC 相同的梯形网络，但最高有效位的 2R 电阻大了 0.5%（201 k 而非 200 k）。主进位处（127（0111 1111）到 128（1000 0000））的步进从 19.5 mV 缩小到 3.1 mV：此处 DNL = -0.84 LSB（仅 0.5% 会给出 -0.64 LSB，CD4040 每个输出约 500 Ω，加到 2R 支路而不加到梯形网络，贡献了另外 -0.2 LSB），而其他步进保持在 0.1 LSB 以内。若误差为 1%，该步进会变为负值（DNL = -1.47 LSB，DAC 非单调）。匹配 MSB 电阻正是高分辨率梯形网络的全部难点。"
+  },
+  "discrete-data-converters/dac-major-carry-glitch-skewed-msb.bsc": {
+    "name": "主进位处的 DAC 毛刺：4 位 R-2R DAC 中迟到的 MSB",
+    "description": "当编码从 7（0111）变为 8（1000）时，四个位必须同时变化。如果 MSB 迟到 4.1 µs（其路径中有一个 RC 和施密特缓冲器），DAC 会短暂看到 0000，输出从 2.2 V 冲到 0 V 再回到 2.5 V。电流舵和分段 DAC，以及去毛刺的采样保持电路，正是为消除这种毛刺而存在。"
+  },
+  "discrete-data-converters/sar-adc-4bit-flip-flops-and-gates.bsc": {
+    "name": "由 D 触发器、门、R-2R DAC 和比较器构成的 4 位 SAR ADC",
+    "description": "没有控制器芯片：四级移位寄存器让单个 1 沿线路传递（序列器），另外四个触发器保存试算位。每个时钟，被测试的位若比较器判断输入高于 DAC 电压则保留，否则清除，然后置位下一位。四个时钟得到四位。R-2R 梯形网络产生试算电压。输入 3.1、0.7、4.8、2.3、3.9 和 1.6 V 对应编码 9、2、15、7、12 和 5。"
+  },
+  "discrete-data-converters/sar-adc-8bit-controller-and-r2r-dac.bsc": {
+    "name": "8 位 SAR ADC：逻辑控制器、分立 R-2R DAC 和比较器",
+    "description": "5 V 满量程（每个编码 19.5 mV）的 8 位逐次逼近转换器：时钟逻辑控制器先试第 7 位，分立 R-2R 梯形网络（100 k / 200 k）把试算编码变成电压，比较器判断输入是否高于它，控制器保留或丢弃该位。每次转换八次比较。输入阶跃为 1.30、3.72、0.40 和 4.99 V，结果寄存器显示编码 66、190、20 和 255。"
+  },
+  "discrete-data-converters/flash-adc-4bit-15-comparators-gate-encoder.bsc": {
+    "name": "4 位闪速 ADC：15 个比较器和温度计码到二进制码的门编码器",
+    "description": "16 个等值电阻产生 15 个基准（5 V 的 k/16），15 个比较器同时把输入与全部基准比较，门电路把温度计码 T1..T15 转成四位（B3 = T8，B2 = T4·NOT T8 + T12 等）：无需时钟的一次转换，需要 2^N - 1 个比较器。输入为遍历 16 个编码区间中部的阶梯，输出从 0 计到 15。"
+  },
+  "discrete-data-converters/flash-adc-2bit-three-comparators.bsc": {
+    "name": "2 位闪速 ADC：三个比较器和三个门",
+    "description": "最小的闪速转换器：三个比较器分别对照 1.25、2.5 和 3.75 V（由 5 V 经四个 1 kΩ 电阻分压）给出 3 位温度计码，B1 = T2，B0 = T1·NOT T2 + T3 把它变成两位。与 4 位版本对比：每增加一位，比较器数量翻倍。输入依次步进到四个区间中部。"
+  },
+  "discrete-data-converters/pipeline-adc-three-1p5bit-stages.bsc": {
+    "name": "流水线式 ADC：三个带余量放大器的 1.5 位级",
+    "description": "每一级有两个比较器（阈值在 1 V 基准的 ±0.25 V）、选择 -Vref、0（两个串联开关，两个比较器均为低时闭合）或 +Vref 的开关，以及输出余量 2·Vin - d·Vref 的运放。余量送到下一级，因此每级用三次判断多解出一位，字 4·d1 + 2·d2 + d3（每个 d = -1、0 或 +1）把 Vin 近似到 Vref / 8 以内。输入在 -0.9 V 到 +0.9 V 之间步进八个值（省略了级间采样保持：输入为直流）。"
+  },
+  "discrete-data-converters/single-slope-adc-integrator-ramp-counter.bsc": {
+    "name": "单斜率 ADC：运放积分器斜坡、比较器和计数器",
+    "description": "-1 V 基准经 10 kΩ 和 100 nF 产生恰好每毫秒 1 V 的线性斜坡。斜坡越过输入时比较器关闭时钟门，因此以 20 kHz 运行的 CD4040 计数器每伏保持 20 个计数。斜坡和计数器每 6 ms 重新开始。输入 1.30、3.70、0.40 和 4.90 V 对应计数 26、74、8 和 98，每个误差都在一个计数以内。精度取决于 R、C 和时钟，双斜率转换器可将其抵消。"
+  },
+  "discrete-data-converters/charge-balance-voltage-to-frequency-converter.bsc": {
+    "name": "电荷平衡电压频率转换器（积分器、比较器和单稳态）",
+    "description": "输入电流 Vin / 100 k 为运放积分器充电。每当其输出下穿零点，比较器触发 74HC123 单稳态，通过开关从 -5 V 抽取固定电荷。平衡时 Iin = f × Iref × tw，因此输出频率与 Vin 严格成正比：该单稳态 21 µs 脉冲下为每伏 9.5 kHz（1、2、3 V 给出 9.5、19.0、28.6 kHz），这种转换器的精度只取决于脉冲宽度和基准。对脉冲计数即得到 ADC。"
+  },
+  "discrete-data-converters/tracking-adc-up-down-counter.bsc": {
+    "name": "跟踪型 ADC：跟随正弦波的上/下计数器、R-2R DAC 和比较器",
+    "description": "完全不搜索：比较器驱动上/下计数器，计数器驱动 R-2R DAC，DAC 输出再与输入比较，因此编码每个时钟（500 kHz）都向输入前进一步，DAC 电压以两个最低有效位以内的误差追随 500 Hz、4 V 峰峰值的正弦波。它对缓慢变化的信号很快，但每时钟最多变化一个 LSB（这里 9.8 V/ms）。"
+  },
+  "discrete-data-converters/sigma-delta-adc-counter-decimator.bsc": {
+    "name": "一阶 Sigma-Delta ADC，用计数器作抽取滤波器",
+    "description": "运放积分器、比较器和 256 kHz 时钟触发器把输入变成 1 位流，其中零的密度为 Vin / 5 V。CD4040 计数器每 256 个时钟（1 ms）清零一次，对零计数，从而把位流平均（抽取）成 8 位字：1.0、2.5 和 4.0 V 大约给出 51、128 和 205。一个窗口的计数就是数字输出。整个转换器只有一个积分器、一个比较器、一个触发器和一个计数器。"
+  },
+  "discrete-data-converters/thermometer-coded-dac-3bit-unary-current-cells.bsc": {
+    "name": "3 位温度计编码（一元）DAC：七个相同电流单元和二进制到温度计译码器",
+    "description": "转换器不用二进制加权电流，而有七个相同的 1 mA 单元。几个门把 3 位编码转成温度计码（编码 N 恰好开启 N 个单元），开关把单元导向输出电阻。每个编码都在前一个基础上增加一个单元，因此 DAC 结构上单调，且从 011 到 100 的大进位只切换一个单元而非三个，毛刺很小。每计数 0.1 V 输出到 100 Ω。"
+  },
+  "discrete-data-converters/sample-and-hold-acquisition-time-error.bsc": {
+    "name": "采样保持：误差与采集时间的关系（1 µs 时间常数）",
+    "description": "1 kΩ 开关和 1 nF 保持电容的时间常数为 1 µs。输入跳变 2 V 后，采样窗口保持打开 1、2 或 5 µs 再断开开关：保持值比输入低 2 V × e^(-t/τ)：0.736 V、0.271 V 和 0.013 V。这就是 ADC 的采样保持需要数个时间常数（12 位约 8 个）才能保持的原因。"
+  }
+}

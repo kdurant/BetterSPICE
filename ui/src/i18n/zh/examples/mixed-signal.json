@@ -1,0 +1,30 @@
+{
+  "mixed-signal/pll-lock.bsc": {
+    "name": "PLL 把 VCO 锁定到基准的 10 倍",
+    "description": "鉴频鉴相器把 10 kHz 基准与十分频后的 VCO 比较，输出 UP 或 DN 脉冲。运放 PI 环路滤波器对 UP − DN 积分得到 V ctrl。V ctrl 过冲到 3.6 V 后振铃，最终稳定在 1 V（约 14 ms 后进入 20 mV 以内），VCO 精确为 100 kHz（f0 = 80 kHz 时 20 kHz/V）。FOUT 约 1 ms 后进入 100 kHz 的 1 % 以内。锁定后 UP、DN 缩成极小的校正脉冲。"
+  },
+  "mixed-signal/sar-adc-dac-round-trip.bsc": {
+    "name": "SAR ADC 到 DAC 的往返（8 位）",
+    "description": "8 位 SAR ADC 在 2 kHz 时钟的每个上升沿采样 50 Hz 正弦，把码字送到 D0–D7（打开逻辑分析仪可看到位计数）。8 位 DAC 把码字还原成电压：V DAC 是输入的 40 级阶梯复制，延迟最多一个时钟周期，160 Hz 的 RF-CF 低通再把它平滑成正弦。"
+  },
+  "mixed-signal/fsm-traffic-light.bsc": {
+    "name": "带行人按钮的状态机交通灯",
+    "description": "FSM 模块循环红（30 ms）→ 绿 → 黄（10 ms）→ 红。绿灯持续 80 ms，除非在 20 ms 最短绿灯之后按下行人按钮（in0）：100 ms 的那次按下会提前结束绿灯，因此第二个绿灯阶段（无人按下）走满 80 ms。在属性面板中编辑状态和转移即可设计自己的时序。"
+  },
+  "mixed-signal/digital-pid-motor-speed.bsc": {
+    "name": "数字 PID 模块稳定电机转速",
+    "description": "无需写代码：PID 模块以 1 kHz 采样 TACH（转速 / 4）和设定值，并设置 PWM 调制器的占空比（0 V 到 5 V 对应 0 到 100 %）。电机为电气建模（RA、LA、反电动势 E1、E2 + RM-CM 给出 0.1 s 的机械时间常数，SPEED 的伏数 = rad/s ÷ 100）。设定值在 0.5 s 从 400 跳到 800 rad/s，1 s 时跳回。注意 SPEED 从静止上升，每级约 0.3 s 内跟上，同时 PID 输出（占空比）稳定下来。"
+  },
+  "mixed-signal/deadtime-half-bridge.bsc": {
+    "name": "死区发生器驱动半桥",
+    "description": "死区模块把一路 100 kHz PWM 拆成互补的 HIN / LIN，中间留 200 ns 间隙。E1（浮地，以 SW 为参考）和 E2 代表高边与低边栅极驱动器。每个间隙内两只 MOSFET 都关断，电感电流经 M2 的体二极管流通，因此 SW 会先跌到约 −0.8 V 然后 M2 才导通：放大看一个边沿。该桥作为 24 V 到约 11.5 V 的同步 Buck 驱动 6 Ω 负载。"
+  },
+  "mixed-signal/softstart-uvlo-sequencing.bsc": {
+    "name": "UVLO 与软启动上电时序",
+    "description": "VIN 在 10 ms 内升到 12 V，30 到 40 ms 又回落。UVLO1 仅在高于 9 V 时使能软启动 SS1，SS1 用 4 ms 把 5 V 轨的基准斜坡拉起（运放 + Q1 跟随器）。UVLO2 监测 RAIL1，其超过 4.5 V 后释放 SS2，因此 3.3 V 轨严格在 5 V 轨之后启动。VIN 在 34 ms 低于 8 V 时 UVLO1 撤销 EN1，RAIL1 崩溃，UVLO2 随之把 3.3 V 轨拉下。"
+  },
+  "mixed-signal/star-ground-return-net-tie.bsc": {
+    "name": "星形地：模拟与数字回流在单个三脚网络连接点汇合",
+    "description": "传感器电路（1 mA）与数字负载（200 mA）共用一个 9 V 电源。各自有 1 m、0.14 mm² 的回流线，两条回流线与电源回线在单个三脚网络连接点（星点）汇合。数字电流在自己的引线上产生约 25 mV 压降，且没有一滴流进模拟引线，因此模拟地在星点约 0.1 mV 以内。"
+  }
+}

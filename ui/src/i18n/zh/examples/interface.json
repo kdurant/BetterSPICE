@@ -1,0 +1,146 @@
+{
+  "interface/rs485-link.bsc": {
+    "name": "RS-485 半双工链路",
+    "description": "U1 拉高 DE 驱动总线，发送 500 kbit/s 测试码型；U2 以 nRE 拉低接收。驱动器经 25 Ω 输出向 54 Ω（这里为两个 60 Ω 端接）注入 2 V，在 A/B 上产生约 ±1.1 V 差分信号，U2 的接收器再将其还原为 RX 逻辑。观察 A−B 围绕 2.5 V 共模对称摆动，而 RX 比 TX 滞后约 0.11 µs（按 50% 点测量；3.3 V 收发器规格为几十 ns）。"
+  },
+  "interface/can-bus-link.bsc": {
+    "name": "两个收发器之间的 CAN 总线",
+    "description": "U1 在 TXD 上发送位序列。隐性位使 CANH 与 CANL 都保持 2.5 V；显性位（TXD 拉低）把 CANH 抬高、CANL 压低，跨两个 120 Ω 端接约相差 1.1 V（收发器 25 Ω 驱动器接 60 Ω）。两个接收器都能看到：RX1 回显本节点自身位（CAN 仲裁即如此工作），RX2 在另一端复制这些位。"
+  },
+  "interface/i2c-level-shifter-txs0102.bsc": {
+    "name": "I2C 电平转换 3.3 V ↔ 5 V（TXS0102）",
+    "description": "3.3 V 主设备（M1 接 SDA、M2 接 SCL，开漏）通过 TXS0102 与 5 V 器件通信。每条线都是双向的：主设备在 A 侧把 SDA 或 SCL 拉低时，B 侧随之降到 0 V；5 V 器件应答时（M3 在 25 µs 把 SDA_5V 拉低），3.3 V 侧也同样跟随。释放的线经转换器内部上拉回到各自电源轨。"
+  },
+  "interface/digital-isolator-ground-shift.bsc": {
+    "name": "跨越 50 V 地移位的数字隔离器",
+    "description": "隔离器第 2 侧的地比第 1 侧高 50 V（VSHIFT），如同电机驱动或电池组中的情形。两路逻辑信号仍能穿越：以各自地 GND2 为参考测量，OUTA 和 OUTB 在 10 ns 后复制 INA 和 INB；若以第 1 侧地为参考，它们则处于 50 至 53.3 V。隔离栅无电流流过。"
+  },
+  "interface/analog-switch-4066-gate.bsc": {
+    "name": "4066 模拟开关对信号进行门控",
+    "description": "CD4066 的一个开关在控制端 C0 为高时把 1 kHz 正弦（2.5 V ± 2 V）从 Y0 传到 Z0，C0 为低时断开，从而把信号切成 200 Hz、2.5 ms 的突发。导通时约 100 Ω 的开关与 10 kΩ 负载构成分压，因此 V out 比 V in 约小 1%。其余三个开关关断（控制端接地）。"
+  },
+  "interface/i2c-bus-pull-ups-rise-time.bsc": {
+    "name": "I2C 总线：开漏线、上拉与上升时间",
+    "description": "I2C 线为开漏：器件只把线拉低，4.7 kΩ 上拉将其拉高，因此上升沿是由总线电容决定的缓慢 RC 曲线（此处 100 pF：10%–90% 上升约 1 µs）。从机在第 9 个时钟把 SDA 拉低以示应答。两个驱动器的线与结果可见。SCL 运行在 100 kHz。"
+  },
+  "interface/i2c-master-write-byte.bsc": {
+    "name": "I2C 主机写一个字节（位操作）",
+    "description": "控制器以位操作方式完成一次 I2C 写：START（SCL 为高时 SDA 下降）、地址字节 0x90（器件 0x48，写）、数据字节 0x5A、STOP，每个字节后跟第 9 个时钟，从机在该时钟把 SDA 拉低应答。两条线均经开漏驱动器与 4.7 kΩ 上拉。逻辑分析仪显示帧结构。"
+  },
+  "interface/spi-master-mode0-byte.bsc": {
+    "name": "SPI 主机在模式 0 下发送一个字节",
+    "description": "控制器以 SPI 模式 0 发送 0xA5：片选拉低，MOSI 在 SCK 为低时变化，从机在每个 SCK 上升沿采样，高位在前。74HC164 移位寄存器充当从机：八个时钟后其并行输出为 10100101。"
+  },
+  "interface/uart-transmit-8n1-ctrl.bsc": {
+    "name": "UART 发送器（9600 baud，8N1，字母 A）",
+    "description": "控制器把 ASCII 字母“A”（0x41）作为 UART 帧移出：空闲为高、低电平起始位、8 个数据位（LSB 在前：1、0、0、0、0、0、1、0）以及高电平停止位，9600 baud 下每位 104 µs。该帧循环发送。逻辑分析仪将其解码为 0x41。"
+  },
+  "interface/rs232-level-shifter-max3232.bsc": {
+    "name": "使用 MAX3232 的 RS-232 电平转换",
+    "description": "RS-232 使用 ±3 至 ±15 V 的反相逻辑。MAX3232 借助四个 100 nF 泵电容从 3.3 V 产生负电源和升压正电源（观察 V+ 与 V− 稳定在约 ±5.5 V），驱动器把 3.3 V 逻辑反相为 ±5 V。同一封装内的接收器经回环电缆再将其反相：R1OUT 复现 TX。"
+  },
+  "interface/optocoupler-24v-plc-input.bsc": {
+    "name": "光耦 24 V 数字输入（PLC 风格）",
+    "description": "工业输入为 24 V，必须与逻辑隔离。4.7 kΩ 电阻在 24 V 现场信号接通时把光耦 LED 电流限制在约 5 mA。晶体管侧把 5 V 逻辑线拉低，因此逻辑输出是输入的反相隔离副本。1 MΩ 电阻代表隔离栅，并为现场侧提供参考。"
+  },
+  "interface/optocoupler-6n137-high-speed.bsc": {
+    "name": "高速逻辑光耦（6N137）",
+    "description": "6N137 是面向快速串行链路的逻辑输出光耦：330 Ω 电阻提供 11 mA LED 电流，切换其开集输出，1 kΩ 上拉再将其变为逻辑电平。OUT 是 200 kHz 输入的反相隔离副本，但存在延迟：LED 滤波为 25 ns、传播延迟 48 ns 时，OUT 在 IN 上升后 0.74 µs 下降、在 IN 下降后 0.38 µs 上升（该模型的输出级比真实 6N137 慢，其数据手册约为 50 ns；默认 4 µs 的 LED 滤波面向光电晶体管，得到 1.4 µs）。"
+  },
+  "interface/isolated-grounds-transformer-opto.bsc": {
+    "name": "隔离地：变压器与光耦",
+    "description": "一个主地和两个隔离地。T1 把 1 kHz 传到 ISO1 侧，D1 与 C1 相对 ISO1 产生约 4 V 的隔离电源 VISO1（纹波 0.4 V）。U1 把 2 kHz 逻辑信号送到 ISO2 侧，该侧自带 5 V 电源和 RC，在 OUT 得到反相副本。每个隔离地（空心三角）在检查器中都有名称。同名符号属于同一网络，仅通过其隔离栅（1 GΩ 与 10 pF）连到主地。探头以各自地为参考读取。"
+  },
+  "interface/manchester-encoder-xor.bsc": {
+    "name": "用单个 XOR 门实现曼彻斯特编码",
+    "description": "曼彻斯特编码发送的是数据与时钟的异或：每一位中间都有跳变，因此接收方可从数据流本身恢复时钟。10 kHz 时钟与 NRZ 数据经一个 XOR 即完成编码。本电路中 0 在码元中间产生低到高跳变、1 产生高到低跳变（与另一种常见约定相反）。"
+  },
+  "interface/pwm-to-0-10v-converter.bsc": {
+    "name": "PWM 转 0–10 V 模拟输出转换器",
+    "description": "工业控制器期望 0 至 10 V。PWM 信号（此处由慢速 0 至 1 V 斜坡经调制器产生）由两级 RC 滤波取平均，再由增益为 2 的运放级把 0 至 5 V 平均值缩放到 0 至 10 V。输出跟随占空比，滞后几毫秒。"
+  },
+  "interface/one-wire-reset-presence-pulse.bsc": {
+    "name": "1-Wire 总线复位与存在脉冲",
+    "description": "1-Wire 总线是一根带 4.7 kΩ 上拉的开漏数据线。主机把线拉低 480 µs（复位）后释放，从机在 70 µs 后把线拉低约 150 µs 作为应答：存在脉冲。该线是两个驱动器的线与。"
+  },
+  "interface/level-shifter-74lvc1t45.bsc": {
+    "name": "双电源电平转换器（74LVC1T45）",
+    "description": "74LVC1T45 在两个电源域之间转换：A 侧 3.3 V，B 侧 5 V，DIR 为高时 A 侧的 3.3 V 逻辑以完整 5 V 电平出现在 B 侧。每侧各有独立电源引脚，因此该器件适用于 1.65 V 至 5.5 V 的任意电压对。"
+  },
+  "interface/i2c-pull-up-resistor-window-rise-time-and-low-level.bsc": {
+    "name": "I2C 上拉电阻：上升时间与总线电容及低电平的关系",
+    "description": "同一 200 pF 总线，3.3 V 上取三种上拉值，开漏驱动器导通电阻 30 Ω。30% 至 70% 上升时间为 0.85 R C。1 k 上拉给出 170 ns，足以满足 400 kHz 快速模式（300 ns），但驱动器须吸收 3.3 mA，低电平会抬高。4.7 k 约 800 ns，适合 100 kHz 标准模式（1000 ns），对快速模式太慢。33 k 节省电流，但 5.6 µs 不被任何 I2C 模式接受。最大值与最小值之间的窗口很窄。"
+  },
+  "interface/mosfet-level-shifter-missing-pull-up.bsc": {
+    "name": "BSS138 电平转换器：3.3 V 侧缺少上拉使高电平仅有 2 V",
+    "description": "3.3 V 与 5 V 之间的单 MOSFET 双向转换器每侧都需要上拉。两侧都在时，空闲电平为 3.3 V 和 5 V，任一侧都可经晶体管或其体二极管把线拉低。若省去 3.3 V 侧上拉，该侧高电平仅为沟道在栅源电压达到阈值前所能传递的电压：约 2 V，低于 3.3 V 器件的高电平输入门限。此时 5 V 侧发出的高电平，3.3 V 侧看不到。随后依次拉低每一侧，以展示两个方向。"
+  },
+  "interface/rs485-idle-bus-failsafe-bias-resistors.bsc": {
+    "name": "RS-485 空闲总线：无偏置电阻时接收器输出不确定",
+    "description": "没有驱动器工作时，已端接的差分对处于零伏，带 50 mV 迟滞的接收器会因任何噪声而抖动：此处空闲的前 100 µs 内出现 40 个边沿，足以被误认为数据。偏置电阻（A 接 5 V、B 接地的 680 Ω）配合 120 Ω 端接，使空闲差分平均为 0.37 V，接收器输出保持高电平。0.1 ms 的数据突发仍能被接收。干扰为 200 kHz、0.16 V 差分。"
+  },
+  "interface/touch-toggle-lamp-ttp223-npn.bsc": {
+    "name": "触摸开、触摸关：TTP223 在翻转模式下开关 12 V 灯",
+    "description": "TOG 为高时 TTP223 工作在翻转模式：每次触摸都翻转 Q，因此手指离开后灯保持点亮，再次触摸则关闭。Q 经电阻驱动 NPN 晶体管基极，由晶体管开关 12 V、6 W 灯泡。此处从开始就施加一次触摸，因此 Q 在 60 ms 响应时间后变高，灯泡逐渐变热。"
+  },
+  "interface/rnet-bus8-pull-up-network-dip-switch-port.bsc": {
+    "name": "8 位 DIP 开关端口上的上拉网络：一个总线式电阻排完成八路",
+    "description": "8 位地址或配置端口读取八个 DIP 开关。每路都需要上拉到电源，以便开关断开时为高。总线式电阻网络（八个 10 kΩ 电阻共用一个公共引脚）用一个封装和一根电源连线完成八路上拉。闭合开关把该路拉到 0 V，断开则保持 5 V。开关设为 10100101：第 1、3、6、8 路为低。"
+  },
+  "interface/isolated-i2c-temperature-sensor-ground-shift.bsc": {
+    "name": "隔离 I2C 温度传感器：传感器侧比控制器地高 50 V",
+    "description": "微控制器通过 I2C 隔离器读取 TMP102 型温度传感器。传感器侧有独立 3.3 V 电源和独立地，此处比控制器地高 50 V，如同浮地或高压测量点上的情形。隔离器双向传输 SDA 与 SCL，无任何电气通路。微控制器读取温度寄存器（每度 16 个计数），超过 30 度时拉高 HOT，同时传感器点亮自己的告警灯。"
+  },
+  "interface/rs232-max232-5v-uart-loopback-with-handshake-line.bsc": {
+    "name": "5 V 板上的 MAX232：UART 与握手线经 RS-232 电平回环",
+    "description": "MAX232 用四个 1 µF 泵电容从单一 5 V 电源产生 RS-232 所需的 ±10 V。微控制器在 TX 上发送一个字节、在握手输出上给出一个电平，二者经两个驱动器进入 RS-232 侧，再直接接回两个接收器，经两次反相后，微控制器读到的正是它发送的内容。当字节和握手电平均正确返回时，指示灯点亮。"
+  },
+  "interface/rs232-max3232-pc-link-with-rts-cts-flow-control.bsc": {
+    "name": "3.3 V 微控制器与 PC 之间的 MAX3232：仅在 CTS 允许时回显",
+    "description": "3.3 V 微控制器通过 MAX3232 与 PC 通信。PC 侧以其信号电平建模：TXD 在 ±8 V 之间摆动，CTS 为普通电平，PC 输入以 3 kΩ 加载线路。微控制器回显每个收到的字节，但仅在 PC 保持 CTS 有效时；因此在 CTS 之前到达的第一个字节被忽略，第二个字节被回送。其自身的 RTS 输出经第二个驱动器从一开始就有效。"
+  },
+  "interface/can-bus-silent-mode-switch-listen-only-node.bsc": {
+    "name": "带静默模式开关的 CAN 节点：由 S 引脚开关发送器",
+    "description": "两个 CAN 收发器共享一条总线，两端各 120 Ω 端接。节点 1 每 5 µs 在 TXD 上发送一个显性脉冲。其 S 引脚被 10 kΩ 电阻拉低，发送器使能；切换到 5 V 则进入静默模式，发送器关闭、节点只监听。开关断开时总线约有 1 V 差分信号，节点 2 在 RXD 上复制脉冲；开关闭合时总线保持 2.5 V 隐性。"
+  },
+  "interface/rs485-multidrop-three-nodes-termination-and-bias.bsc": {
+    "name": "RS-485 多点总线：一个驱动器、两个监听节点、端接与偏置",
+    "description": "三个 RS-485 收发器共享一对双绞线。节点 1 驱动 500 kbit/s 测试码型，另外两个只监听。总线两端各以 120 Ω 端接，680 Ω 偏置电阻接 5 V 和地，在无人驱动时保持 A 高于 B，使空闲总线读为干净的逻辑 1 而非噪声。每个节点都接在两条总线之间，其 A、B 引脚正确搭接对应线而不交叉。"
+  },
+  "interface/isolated-rs485-transmitter-iso7721-ground-shift.bsc": {
+    "name": "隔离 RS-485 发送器：隔离器跨越 40 V 地移位传输数据和驱动使能",
+    "description": "3.3 V 控制器通过双通道数字隔离器把数据和驱动使能送到自带 5 V 电源和独立地的 RS-485 收发器，该地此处比控制器地高 40 V。收发器驱动已端接的双绞线，连接到同一隔离地上的远端监听节点。隔离器没有电气通路，控制器永远不会接触 40 V，总线信号是数据的干净差分副本。"
+  },
+  "interface/ir-remote-nec-receiver-indicator.bsc": {
+    "name": "红外接收模块把 NEC 遥控的 38 kHz 载波变成脉冲",
+    "description": "TSOP 型红外接收模块内含带通滤波器、解调器和开集输出。无 38 kHz 载波时输出为高，有载波时为低，因此遥控器的突发信号被还原为干净脉冲。此处模块重放一帧 NEC（9 ms 突发、4.5 ms 间隔、32 个位槽，从 10 ms 开始），从电源到输出的 LED 随之闪烁。"
+  },
+  "interface/ir-burst-counter-nec-frame.bsc": {
+    "name": "用 4 位计数器统计 NEC 遥控帧的突发数",
+    "description": "一帧 NEC 由一个引导突发、32 个数据突发和一个结束突发组成：共 34 个突发。红外接收模块把每个突发变成低脉冲，反相器和 4 位计数器逐个数出，每个突发计一次。计数器每 16 回绕，因此整帧结束后读数为 34 mod 16 = 2。解码器本应测量突发之间的间隔，但计数值已足以区分完整帧与偶发闪光。"
+  },
+  "interface/ir-receiver-3v3-level-shifter-5v-lamp.bsc": {
+    "name": "3.3 V 红外接收模块经电平转换驱动 5 V 指示灯",
+    "description": "接收模块工作在 3.3 V，其开集输出只能摆到 3.3 V。一位电平转换器把信号移到指示灯侧的 5 V 电源轨：A 侧接 3.3 V，B 侧接 5 V，DIR 接高使数据从 A 流向 B。收到遥控载波期间，5 V 侧的绿色指示灯经电阻接 5 V 点亮。"
+  },
+  "interface/ir-link-555-38khz-transmitter-receiver.bsc": {
+    "name": "红外链路：555 以 38 kHz 键控红外 LED，接收模块响应",
+    "description": "发送端是 38 kHz 的 555 无稳态电路（10 kΩ、14 kΩ、1 nF），其 RESET 引脚即数据输入：仅当 DATA 为高时载波才运行。NPN 晶体管经 100 Ω 电阻驱动红外 LED。接收模块与该 LED 相连，因此只要有足够的 38 kHz 光到达，其输出就变低，数据线的短突发以反相形式输出。"
+  },
+  "interface/ir-remote-toggle-lamp-tff.bsc": {
+    "name": "红外翻转开关：每次遥控突发经 T 触发器翻转灯的状态",
+    "description": "按一次遥控键发送一段 38 kHz 载波突发。接收模块在 OUT 上把它变成低脉冲，由脉冲结束上升沿触发的翻转触发器翻转输出，因此第一次按键点亮灯、第二次关闭。555 发送器和红外 LED 画在同一张图上，模块与 LED 相连。"
+  },
+  "interface/touch-lamp-ttp223-direct-mode.bsc": {
+    "name": "TTP223 触摸开关：输出跟随手指",
+    "description": "TTP223 是单键电容触摸控制器：它感测焊盘引脚上的手指并驱动 Q。TOG 为低时工作在直接模式，仅当焊盘被触摸时 Q 为高（实时视图中芯片响应约 60 ms），AHLB 为低使输出高有效。Q 上的电阻和 LED 显示状态。焊盘以对地的 5 pF 电容表示。图中焊盘处于被触摸状态。"
+  },
+  "interface/touch-lamp-ttp223-npn-driver.bsc": {
+    "name": "触摸灯：TTP223 经 NPN 晶体管驱动 12 V 灯",
+    "description": "TTP223 只能驱动几毫安，因此 12 V、6 W 灯泡（0.5 A）需要晶体管。Q 经 220 Ω 电阻驱动 NPN 基极：焊盘被触摸时 Q 为高，晶体管饱和，灯点亮。图中焊盘处于被触摸状态。"
+  },
+  "interface/touch-high-side-pmos-active-low.bsc": {
+    "name": "触摸控制负载开关：低有效 TTP223 输出开启 PMOS",
+    "description": "AHLB 接电源时 TTP223 输出低有效：无人触摸焊盘时 Q 为高，触摸时下降。这恰好适合电源高侧的 P 沟道 MOSFET，因此 Q 从同一 5 V 电源轨直接驱动其栅极。焊盘被触摸时 PMOS 导通，100 Ω 负载获得完整 5 V（4.997 V）。无触摸时栅极为 5 V，负载无电压。"
+  }
+}

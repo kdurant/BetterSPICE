@@ -1,0 +1,154 @@
+{
+  "diode-circuits/half-wave-rectifier.bsc": {
+    "name": "带储能电容的半波整流器",
+    "description": "D1 仅在正峰导通并为 C1 补充电荷，峰间由 RL 放电。结果是约 I/(f·C) ≈ 2.7 V 的 50 Hz 锯齿纹波。观察短而高的二极管电流脉冲。"
+  },
+  "diode-circuits/full-wave-center-tap.bsc": {
+    "name": "中心抽头绕组全波整流器",
+    "description": "V1 与 V2 是中心抽头 2 × 12 V 次级的两半，中心接地。D1 与 D2 轮流导通，C1 以 100 Hz 充电，纹波为半波整流的一半。"
+  },
+  "diode-circuits/bridge-rectifier-transformer.bsc": {
+    "name": "市电变压器、桥式整流与储能电容",
+    "description": "230 V 市电经 T1（次级峰值 17 V）进入四二极管桥。两个二极管压降约 1.6 V。C1 在 100 Ω 负载下将 VOUT 保持在约 15 V，纹波 100 Hz。负载置于桥内取电，避免导线交叉。"
+  },
+  "diode-circuits/diode-clipper.bsc": {
+    "name": "二极管削波器（限幅器）",
+    "description": "两个反并联 1N4148 将 5 V 正弦削在约 ±0.7 V。R1 限制二极管电流。在二极管串联直流源可移动削波电平。"
+  },
+  "diode-circuits/diode-clamper.bsc": {
+    "name": "正向钳位器（直流恢复器）",
+    "description": "C1 在负半周经 D1 充电，因此输出正弦被抬升到约 −0.6 V 至 +9.4 V：波形相同，直流电平改变。"
+  },
+  "diode-circuits/zener-shunt-regulator.bsc": {
+    "name": "稳压管并联稳压器",
+    "description": "12 V 电源带 2 Vpp 纹波，经 R1 为 5.1 V 稳压管供电。稳压管电流波动时 VOUT 几乎不变。增大负载（减小 RL）直到稳压管退出稳压。"
+  },
+  "diode-circuits/voltage-doubler.bsc": {
+    "name": "半波倍压器",
+    "description": "C1 与 D1 将输入钳位到 0 至 20 V 摆动。D2 将其峰值检波到 C2。VOUT 在几个周期内升到约 2 × 10 V 减去两个二极管压降。"
+  },
+  "diode-circuits/cockcroft-walton-x4.bsc": {
+    "name": "Cockcroft-Walton 倍压器，×4",
+    "description": "四级二极管-电容级将 10 V 峰值、10 kHz 正弦泵升到约 4 × 10 V 减去二极管压降（实测 37.6 V）。每级增加 2 × V peak。观察各级电压依次建立。"
+  },
+  "diode-circuits/half-wave-rectifier-filtered.bsc": {
+    "name": "带储能电容的半波整流器",
+    "description": "12 V 峰值、50 Hz 经 D1 送入 C1 = 470 µF 与 220 Ω 负载。C1 在峰值充电并在峰间供电：输出约 11 V，纹波约 2 V，每周期一个充电脉冲。"
+  },
+  "diode-circuits/bridge-rectifier-filtered.bsc": {
+    "name": "带储能电容的桥式整流器",
+    "description": "四个 1N4007 将 17 V 峰值、50 Hz 源变为每周期两个充电脉冲。C1 = 1000 µF、330 Ω 负载：约 15 V 直流，纹波为半波电路的一半。源浮地。D3、D4 将负轨接到地。"
+  },
+  "diode-circuits/rectifier-ripple-vs-capacitance.bsc": {
+    "name": "纹波与储能电容的关系",
+    "description": "三个相同的半波整流器（12 V、50 Hz、220 Ω 负载），滤波电容分别为 100 µF、470 µF、2200 µF。纹波 ΔV ≈ I/(f·C)：约 9 V、1.9 V、0.4 V（第一个受 22 ms RC 指数放电限制为 5.8 V）。"
+  },
+  "diode-circuits/center-tap-dual-rail-supply.bsc": {
+    "name": "中心抽头变压器双电源",
+    "description": "中心抽头变压器每轨用两个二极管，在接地抽头两侧产生正、负电源轨（约 ±15.5 V），各经 1000 µF 滤波供 470 Ω 负载。每个极性下两半次级交替导通。"
+  },
+  "diode-circuits/cockcroft-walton-x6.bsc": {
+    "name": "Cockcroft-Walton 倍压器，六级",
+    "description": "经典梯形结构中的六个二极管和六个电容：空载时输出接近 6 × 5 V = 30 V 减去二极管压降（约 26 V），约需 45 个周期（9 ms）升到该值的 90%。20 ms 仿真结束时为 25 V，仍在上升。每增加一级增加 2 Vpeak，也增加输出电阻和纹波。"
+  },
+  "diode-circuits/diode-biased-clipper.bsc": {
+    "name": "偏置二极管削波器（+3 V / −2 V）",
+    "description": "D1 在 3.7 V 以上导通（偏置电池加一个二极管压降），D2 在 −2.7 V 以下导通，因此 10 V 峰值正弦在两个电平上被不对称削平。改变偏置源可移动削波点。"
+  },
+  "diode-circuits/zener-double-clipper.bsc": {
+    "name": "稳压管双向削波器，±5.1 V",
+    "description": "输出端两个背靠背 5.1 V 稳压管：一个作为稳压管导通，另一个作为普通二极管，因此信号被限制在约 ±6 V。12 V 峰值、1 kHz 正弦变为梯形波。"
+  },
+  "diode-circuits/diode-limiter-opamp-input.bsc": {
+    "name": "反并联二极管输入限幅器",
+    "description": "跟随器输入端跨接两个反并联 1N4148，无论源多大都将节点钳在约 ±0.65 V。R1 在 10 V 时将二极管电流限制在约 10 mA。这是运放和 ADC 输入的标准保护。"
+  },
+  "diode-circuits/peak-detector-diode.bsc": {
+    "name": "二极管峰值检波器",
+    "description": "2 V 幅值的 10 kHz 载波叠加在 500 Hz、2 V 正弦上，包络在 0 V 至 4 V 摆动。D1 将 C1 = 100 nF 充到每个新峰值。R1 = 100 kΩ 使其缓慢下降（τ = 10 ms），因此输出跟踪最高峰值减去 0.5 V 二极管压降。"
+  },
+  "diode-circuits/diode-or-gate.bsc": {
+    "name": "二极管或门",
+    "description": "两个二极管接下拉电阻：输出为两个 0/5 V 输入中较高者减去一个二极管压降（约 4.4 V）。输入为 1 kHz 与 2 kHz，因此四种输入组合都会出现。"
+  },
+  "diode-circuits/diode-and-gate.bsc": {
+    "name": "二极管与门",
+    "description": "R1 将输出上拉到 5 V。任一输入为 0 V 时经其二极管将输出拉到约 0.6 V。仅当两个输入都为高时输出升至 5 V。低电平比 0 V 高一个二极管压降，因此逻辑电平逐级恶化。"
+  },
+  "diode-circuits/schottky-vs-silicon-drop.bsc": {
+    "name": "肖特基与硅二极管正向压降对比",
+    "description": "约 10 mA 电流从 5 V 电源经 470 Ω 流过 1N4007、1N4148 和肖特基二极管。肖特基压降约 0.3 V，硅管为 0.65 V 至 0.75 V。因此它用于低压整流和 OR-ing。"
+  },
+  "diode-circuits/led-colors-forward-voltage.bsc": {
+    "name": "LED 颜色：正向电压与电流",
+    "description": "红、绿、蓝 LED 由同一 5 V 电源经 220 Ω 电阻供电。能量更高的颜色压降更大（约 1.9、2.3、3.0 V），因此相同电阻下蓝色 LED 电流最小。"
+  },
+  "diode-circuits/diode-iv-curve.bsc": {
+    "name": "二极管 I-V 曲线（三角波扫描）",
+    "description": "±1 V、100 Hz 三角波经 10 Ω 驱动 1N4148。电流探针相对二极管电压绘出 0.6 V 附近的指数拐点和平坦的反向区。使用 XY 视图，X 轴选 V(D)。"
+  },
+  "diode-circuits/zener-iv-curve.bsc": {
+    "name": "稳压管 I-V 曲线（三角波扫描）",
+    "description": "±10 V、100 Hz 三角波经 100 Ω 驱动 5.1 V 稳压管：正向拐点 +0.7 V，反向击穿 −5.1 V。电流探针显示两拐点之间几乎无电流，之后迅速增长。"
+  },
+  "diode-circuits/zener-regulator-load-step.bsc": {
+    "name": "带负载阶跃的稳压管稳压器",
+    "description": "12 V 电源经 330 Ω 为 5.1 V 稳压管供电。开关每 5 ms 投入第二负载（2 kΩ，总负载 500 Ω）。输出略降（稳压管阻抗）但保持稳定，因为稳压管电流减小以补偿额外负载电流。"
+  },
+  "diode-circuits/dc-restorer-biased.bsc": {
+    "name": "带正偏置的钳位器（直流恢复器）",
+    "description": "C1 与 D1 将 ±3 V 方波移位，使其负峰位于 +2 V 偏置以下一个二极管压降：偏置源 B1 而非地决定钳位电平。完整的 6 V 摆幅位于约 +1.5 V 至 +7.5 V。"
+  },
+  "diode-circuits/diode-reverse-recovery.bsc": {
+    "name": "二极管反向恢复",
+    "description": "±5 V 方波使 tt = 200 ns 的整流二极管从正向导通切换到反偏。存储电荷使反向电流在约 130 ns（量级为 tt）内维持约 11 mA（受 500 Ω 限制），随后关断。肖特基无存储电荷，其反向电流（起初同样约 10 mA，由 500 Ω 决定）只是结电容放电，约 75 ns 消失。"
+  },
+  "diode-circuits/bridge-lc-choke-input-filter.bsc": {
+    "name": "带 LC（电感输入）滤波器的全波整流器",
+    "description": "全波整流的 50 Hz 源送入 L1 = 100 mH 与 C1 = 470 µF。电感平滑电流，使二极管几乎整个周期导通，输出接近平均值（0.64 Vpeak = 12.7 V 理想），纹波很小，不同于电容输入滤波。此处经过约 0.85 V 的两个二极管压降和 L1 的 1 Ω 电阻后稳定在 10.5 V，纹波约 1 V p-p。"
+  },
+  "diode-circuits/polarity-guard-bridge.bsc": {
+    "name": "极性保护二极管桥",
+    "description": "连接器与电路之间的电桥使其无论极性都能工作。电源极性每 10 ms 翻转一次。负载始终得到正电压，比输入低两个二极管压降。"
+  },
+  "diode-circuits/bulk-capacitor-ripple-current-esr-heating.bsc": {
+    "name": "储能电容纹波电流：ESR 将其变为热量",
+    "description": "桥式整流器以短脉冲给 2200 µF 储能电容充电，脉冲电流远大于 0.9 A 平均负载电流。电容的 RMS 电流约为负载电流的两倍并流过其 ESR：普通电解电容的 0.1 Ω 在壳内耗散 0.5 W 热量，低 ESR 型的 0.03 Ω 约为三分之一。这些脉冲也是数据手册纹波额定值所指的对象。"
+  },
+  "diode-circuits/crd-led-constant-current-supply-sweep.bsc": {
+    "name": "宽电源范围内用电流调节二极管驱动 LED 串",
+    "description": "电流调节二极管（10 mA，两端等效电流源）与三只 LED 串联，在电源于 20 ms 内从 8 V 扫到 28 V 时保持 LED 电流几乎恒定。电阻会使电流正比于多余电压，而该二极管仅略有漂移。从亏电到满电，LED 亮度保持一致。"
+  },
+  "diode-circuits/crd-555-linear-sawtooth-generator.bsc": {
+    "name": "由电流调节二极管充电的 555 线性锯齿波发生器",
+    "description": "555 定时器通常经电阻给定时电容充电，产生弯曲的指数斜坡。1 mA 电流调节二极管改为恒流给 100 nF 充电，电压从 15 V 电源的三分之一到三分之二（5 V 到 10 V）线性上升。达到上限时定时器放电。结果是约 1.8 kHz、5 V 峰峰值的锯齿波。"
+  },
+  "diode-circuits/crd-zener-reference-wide-input-range.bsc": {
+    "name": "8 至 30 V 输入范围内用电流调节二极管供电的稳压管基准",
+    "description": "经电阻供电的 5.1 V 稳压管电流随输入电压变化，基准随之移动。用 5 mA 电流调节二极管替代电阻，可无论输入如何都为稳压管和 2 kΩ 负载提供近乎恒定的电流。输入在 20 ms 内从 8 V 升至 30 V，5.1 V 基准仅变化几毫伏。"
+  },
+  "diode-circuits/bav99-series-diode-pair-input-clamp.bsc": {
+    "name": "BAV99 二极管对将传感器输入钳位到电源轨",
+    "description": "BAV99 是一个封装内的两个串联二极管。中点接信号，上端阴极接 5 V，下端阳极接地，因此信号不能高于 5 V 或低于地超过一个二极管压降。1 kΩ 电阻限制钳位电流：1 kHz、12 V 幅值正弦在到达 ADC 输入前被限制在 −0.7 V 至 5.7 V 之间。"
+  },
+  "diode-circuits/bat54c-schottky-or-ing-two-supplies.bsc": {
+    "name": "用 BAT54C 共阴极肖特基对实现双电源 OR-ing",
+    "description": "BAT54C 内含两个共阴极肖特基二极管。接 5 V USB 电源和 4.2 V 电池时，共阴极取较高输入减去约 0.44 V（45 mA 时）的二极管压降，较弱电源被阻断。此处 USB 存在到 10 ms 后移除，负载无中断地切换到电池。"
+  },
+  "diode-circuits/center-tapped-full-wave-rectifier-dual-schottky-bat54c.bsc": {
+    "name": "用一只双肖特基二极管（BAT54C 类）为 6-0-6 V 变压器做全波整流",
+    "description": "6-0-6 V 变压器次级的两半（各 6 V RMS，相差 180°，各 5 Ω 绕组电阻）接到 SOT-23 共阴极双肖特基二极管的两个阳极。为正的一半导通，因此两个半周都给 1000 µF 电容充电，纹波为市电频率两倍的 100 Hz。接 100 Ω 时输出 6.6 V，纹波 0.45 V，每个二极管仅承担自己半周的电流：平均 33 mA，峰值 0.27 A。"
+  },
+  "diode-circuits/relay-coil-flyback-diode-vs-resistor-vs-zener-release-time.bsc": {
+    "name": "继电器线圈续流保护：单二极管、串电阻与串稳压管在释放时间和尖峰上的对比",
+    "description": "三个相同的 12 V、100 Ω、100 mH 继电器线圈由同一逻辑电平 MOSFET 关断。线圈上仅接 1N4007 时尖峰只有 12.8 V，但电流需 1.9 ms 降到 10%。二极管串联 220 Ω 电阻或串联 27 V 稳压管时尖峰为 39 V 与 41 V，释放时间分别为 0.7 ms 与 0.3 ms，这是更快继电器的代价。"
+  },
+  "diode-circuits/tvs-diode-load-dump-surge-clamp-12v-electronics.bsc": {
+    "name": "TVS 二极管抑制 12 V 车载电源轨上的 60 V 负载突降，并与未保护负载对比",
+    "description": "车辆电池电源轨 13.8 V 经 2 Ω 在 10 ms 内跳到 60 V，模拟负载突降。100 Ω 电子负载两端的 24 V TVS（击穿 26.7 V）将其钳在 36 V，期间承载约 12 A；下方未保护的副本承受 58.8 V。用一个器件即可保住 40 V 额定值的转换器和稳压器。"
+  },
+  "diode-circuits/ntc-inrush-current-limiter-bridge-rectifier-bulk-capacitor.bsc": {
+    "name": "桥式整流器与 2200 µF 储能电容前的 NTC 浪涌抑制，与直接短接对比",
+    "description": "17 V RMS 变压器为桥式整流器和 2200 µF 储能电容供电。在最不利时刻上电，直接短接时空电容的充电峰值约 86 A。5 Ω 的浪涌抑制 NTC 在冷态上电时将首个峰值限制在 4.2 A，随后发热降低阻值，因此电源中常用它。"
+  }
+}

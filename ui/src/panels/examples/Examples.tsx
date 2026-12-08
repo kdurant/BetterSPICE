@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { closeDialog } from '@/state/ui';
 import { Icon } from '@/shell/icons';
 import { examples, categories, loadExamples, openExample, type ExampleEntry } from './data';
+import { categoryLabel } from '@/i18n/examples';
 import { exCategory, exQuery } from './state';
 import { Thumb } from './thumbs';
 import { IS_WEB_APP } from '@/web/mode';
@@ -24,7 +25,7 @@ export function Examples() {
   const list = useMemo<ExampleEntry[]>(() => {
     // every word has to be in the name, description or category, in any order ("regulator buck", "op amp filter" found nothing
     // as one phrase while a dozen examples had all the words)
-    if (q) { const words = q.split(/\s+/); return examples.value.filter(e => { const t = `${e.name} ${e.description} ${e.category} ${(e.tags ?? []).join(' ')}`.toLowerCase(); return words.every(w => t.includes(w)); }); }
+    if (q) { const words = q.split(/\s+/); return examples.value.filter(e => { const t = `${e.name} ${e.description} ${e.category} ${categoryLabel(e.category)} ${(e.tags ?? []).join(' ')}`.toLowerCase(); return words.every(w => t.includes(w)); }); }
     return examples.value.filter(e => e.category === cat);
   }, [q, cat, examples.value]);
   useEffect(() => { setSel(0); }, [q, cat]);
@@ -60,7 +61,7 @@ export function Examples() {
           {cats.map(c => (
             <button key={c.name} role="tab" aria-selected={!q && c.name === cat} class={!q && c.name === cat ? 'on' : ''}
               onClick={() => { exCategory.value = c.name; exQuery.value = ''; input.current?.focus(); }}>
-              <span>{c.name}</span><em>{hits ? hits.get(c.name) ?? 0 : c.count}</em>
+              <span>{c.label}</span><em>{hits ? hits.get(c.name) ?? 0 : c.count}</em>
             </button>
           ))}
         </div>

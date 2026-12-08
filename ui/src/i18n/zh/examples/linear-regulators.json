@@ -1,0 +1,82 @@
+{
+  "linear-regulators/zener-bjt-pass.bsc": {
+    "name": "齐纳基准 + BJT 串联调整管",
+    "description": "DZ 将 Q1 基极钳在 5.6 V。发射极跟随低一个 V_BE，因此 100 mA 负载得到约 5 V，而输入在 11–13 V 之间波动。齐纳电流为 7–10 mA（680 Ω 提供约 9 mA，基极只取 0.6 mA）。只有 100 mA 负载电流绕开齐纳管。"
+  },
+  "linear-regulators/opamp-series-regulator.bsc": {
+    "name": "运放串联稳压器（LM317 原理）",
+    "description": "U1 将分压后的输出（FB）与 1.25 V 基准比较，驱动 Q1 直到二者相等：VOUT = 1.25 V × (1 + R1/R2) = 5 V。由于环路增益的抑制，V in 上的纹波几乎传不到输出。"
+  },
+  "linear-regulators/ldo-ripple-and-dropout.bsc": {
+    "name": "LDO 模块：纹波抑制与压差",
+    "description": "AP2112 级 3.3 V LDO（V_DO 250 mV，PSRR 65 dB）由 4.5 V ± 1 V 供电。当 V in 高于 3.55 V 时输出平稳；电压下陷时进入压差状态，输出跟随 V in − 0.25 V。将 V1 的偏置提高到 5 V，下陷即消失。"
+  },
+  "linear-regulators/bridge-7805.bsc": {
+    "name": "桥式整流 + 7805",
+    "description": "12 V 交流源、整流桥和 1000 µF 滤波电容为 7805 型稳压器供电（真实器件需 2 V 压差，模型压差与电流成正比，0.1 A 时 0.13 V）。滤波电容（位于整流桥符号内，底部接地）在 100 Hz 下纹波约 0.9 V（I / (2 f C)，约 90 mA），只要谷值高于输出加压差，5 V 输出就保持平稳（真实器件需 7 V，此处谷值为 14.3 V）。"
+  },
+  "linear-regulators/tl431-shunt.bsc": {
+    "name": "TL431 可调并联稳压器",
+    "description": "TL431 吸收电流使 REF 引脚保持在 2.495 V。当 R2 = R3 时，阴极电压为 2 × 2.495 ≈ 5 V。R1 承担 12 V 输入的其余压降。改变 R2 可设定其他电压：V = 2.495 V × (1 + R2/R3)。"
+  },
+  "linear-regulators/lm317-adjustable-regulator.bsc": {
+    "name": "LM317 可调稳压器：扫描输入下的 5 V 输出",
+    "description": "R1 = 240 Ω、R2 = 720 Ω 设定 Vout = 1.25 V × (1 + R2/R1) = 5 V。输入从 8 V 升到 18 V 再返回：只要输入高于输出一个压差，输出就保持 5 V（线性调整率）。真实 LM317 需 2–3 V 压差；模型压差与负载电流成正比（50 mA 时 0.07 V），因此输入低到约 5.1 V 仍能保持 5.0 V。100 Ω 负载取 50 mA。"
+  },
+  "linear-regulators/lm317-constant-current-source.bsc": {
+    "name": "LM317 用作 10 mA 恒流源",
+    "description": "在 OUT 与 ADJ 之间接 R1 = 125 Ω，负载从 ADJ 接到地：稳压器在 R1 上保持 1.25 V，因此电流恒为 1.25 V / 125 Ω = 10 mA，与负载无关。用扫描电压源（0–8 V）代替负载：整个扫描范围内电流稳定在 10.0 mA。若输入为 12 V，只有负载电压接近输入压差时电流才会下降：模型约为 10.2 V（压差与电流成正比，10 mA 时 0.1 V），真实 LM317 约 8.75 V（2 V 压差），均超出扫描范围。"
+  },
+  "linear-regulators/discrete-two-transistor-regulator.bsc": {
+    "name": "双晶体管串联稳压器（齐纳基准）",
+    "description": "Q2 将输出分压采样与 5.1 V 齐纳电压（加 V_BE）比较，并控制 Q1 的基极电流。Q1 是调整管。输出 = (5.1 + 0.65)·(1 + R3/R4) ≈ 11.7 V，输入在 15–20 V 扫描，负载 220 Ω。"
+  },
+  "linear-regulators/series-regulator-current-limit.bsc": {
+    "name": "带晶体管限流的串联稳压器",
+    "description": "齐纳基准射极跟随器（6.8 V 基准减去基极-发射极压降和 RS 压降后，发射极约 6.1 V，轻载输出 5.8 V）配 4.7 Ω 采样电阻：当负载电流在其上产生 0.7 V（约 150 mA）时，Q2 夺走 Q1 的基极驱动并限制电流。负载在 10 ms 时从 100 Ω 跳到 4 Ω 过载：输出崩溃但电流维持在约 150 mA。"
+  },
+  "linear-regulators/bandgap-reference-brokaw.bsc": {
+    "name": "带隙电压基准（Brokaw 单元）",
+    "description": "两只二极管接法的晶体管发射极面积比为 8:1，由运放强制流过相同电流。其 V_BE 差值（ΔV_BE = V_T·ln 8 ≈ 54 mV）落在 R3 上并决定电流。V_ref = V_BE1 + (RA/R3)·ΔV_BE ≈ 0.65 + 0.54 = 1.19 V。该环路还存在零电流的死锁状态（V ref 约 0.1 V），因此 10 MΩ 启动电阻 RSU 向 Q1 注入几微安，直到环路接管。电源从 4 V 升到 14 V，输出（1.179–1.184 V）仅变化 5 mV，即 0.4 %。"
+  },
+  "linear-regulators/discrete-pnp-ldo.bsc": {
+    "name": "分立低压差稳压器（PNP 调整管）",
+    "description": "运放将输出的一半与 1.65 V 基准比较，驱动 PNP 调整管（集电极接输出，而非射极跟随器）。100 mA 时输出 3.3 V，压差约 50 mV。输入在 3–5.5 V 间扫描：运放由输入供电，因此必须满足其耐压（5 V CMOS 运放上限 5.5 V）。输入低于约 3.35 V 时，输出跟随输入。C1 的 1 Ω ESR 引入零点维持环路稳定（相位裕度约 65°）；用理想 0 Ω 陶瓷电容时裕度仅 1–2°，输出会振铃。U1 需用运放模型，不能用比较器。"
+  },
+  "linear-regulators/negative-regulator-79xx.bsc": {
+    "name": "−12 V 电源供电的负压稳压器（7905 型）",
+    "description": "三端负压稳压器从 −9 V 到 −15 V 波动的输入得到 −5 V 输出。输入和输出均低于地。10 µF 电容是常规稳定措施。"
+  },
+  "linear-regulators/lm317-external-pass-transistor.bsc": {
+    "name": "LM317 配外部 PNP 调整管实现大电流",
+    "description": "R1 检测稳压器电流：当超过约 0.7 V / 10 Ω = 70 mA 时，PNP 导通并承担其余负载电流，因此 LM317 本身只通过一小部分，而输出可供 1 A。输出 5 V，负载在 50 Ω 与 5 Ω 间切换。"
+  },
+  "linear-regulators/ldo-load-transient.bsc": {
+    "name": "LDO 负载瞬态响应",
+    "description": "3.3 V LDO 带 10 µF 输出电容（0.1 Ω ESR），负载每 100 µs 在 20 mA 与 500 mA 间快速跳变。输出瞬间下陷约 10 mV（模型 20 mΩ 输出电阻 × 0.48 A）并保持不变：该 LDO 模型是静态稳压器，没有环路带宽，因此 C2 及其 ESR 不改变下陷（10 nF 到 10 µF 都得到 3.290 V）。真实 LDO 会先下陷 ΔI·Δt / C2，再以环路时间常数恢复。该模型只体现负载调整率。"
+  },
+  "linear-regulators/ldo-output-capacitor-esr-stability.bsc": {
+    "name": "LDO 稳定性：无 ESR 的陶瓷输出电容会振铃，少量 ESR 即可稳定",
+    "description": "分立低压差稳压器：误差放大器（1 MHz 增益带宽）驱动 P-MOSFET 调整管，输出分压后与 1.25 V 基准比较。环路包含放大器主极点和负载与电容构成的输出极点，因此需要输出电容 ESR 提供的零点。5 mΩ 时环路不稳定，负载阶跃后输出振荡；1 Ω ESR 时无过冲稳定。许多 LDO 数据手册给出允许的 ESR 范围正是这个原因。"
+  },
+  "linear-regulators/linear-regulator-heat-dropper-resistor-sizing.bsc": {
+    "name": "线性稳压器散热：串联降压电阻分担功耗，但阻值过大会导致掉压",
+    "description": "5 V 稳压器由 12 V 供电、负载 0.3 A，需在封装内耗散 7 V × 0.3 A 的热量，封装无法承受。前面串 10 Ω 电阻承担 3 V 压降和 2.1 W 中的 0.9 W。若改用 22 Ω，0.3 A 时可用，但负载跳到 0.45 A 时电阻吃掉 9.9 V，稳压器输入低于压差，输出崩溃。电阻值必须按最大负载电流而非典型电流选取。"
+  },
+  "linear-regulators/zener-shunt-regulator-worst-case-sizing.bsc": {
+    "name": "齐纳并联稳压器：电阻按最低输入选，齐纳功率按最高输入定",
+    "description": "5.1 V 齐纳由 10–16 V 电源供电，负载需 20 mA。按典型 12 V 选的电阻（270 Ω）在 10 V 时无法同时提供 20 mA 和齐纳拐点电流，输出失控。按最低输入选的电阻（180 Ω）能维持 5.1 V，但 16 V 空载时齐纳需承受全部 60 mA，功耗 0.3 W，必须按此额定而非典型电流选取。"
+  },
+  "linear-regulators/ldo-foldback-current-limit-short-circuit-dissipation.bsc": {
+    "name": "LDO 折返限流：短路时调整管耗散 3 W 而非 12 W",
+    "description": "两个 12 V 转 5 V、限流 1 A 的稳压器带 10 Ω 负载（0.5 A）。5 ms 时输出被 0.1 Ω 短路。第一个保持 1 A 限流，调整管承受 12 V，耗散 12 W。第二个随输出崩溃将限流折返到 0.25 A，调整管仅耗散 3 W，并在 15 ms 短路移除后自动恢复。"
+  },
+  "linear-regulators/ldo-soft-start-inrush-into-470uf-output-capacitor.bsc": {
+    "name": "LDO 软启动：3.3 V 稳压器给 470 µF 充电（有无 3 ms 软启动斜坡对比）",
+    "description": "两个相同的 3.3 V 稳压器（限流 0.6 A）由 0.1 ms 内建立的 5 V 电源供电，各驱动 470 µF 和 33 Ω。第一个无软启动：以 0.6 A 限流给电容充电 2.8 ms，并从电源抽取 0.6 A 脉冲。第二个用 20 ms 斜坡升高目标电压，充电电流保持在 85 mA 到 170 mA 之间，电源端看不到脉冲。"
+  },
+  "linear-regulators/ldo-power-sequencing-power-good-enables-second-rail.bsc": {
+    "name": "两片 LDO 电源排序：3.3 V 的电源良好输出使能 1.8 V",
+    "description": "两片带使能和电源良好引脚的 LDO 由同一 5 V 输入供电，输入在 5 ms 内上升。3.3 V 稳压器跟随输入，其开漏电源良好引脚上拉到 5 V，当输出超过 92 %（3.15 ms）时释放。该信号作为 1.8 V 稳压器的使能，因此内核电源等待 I/O 电源，随后在 0.1 ms 内建立，而不是在自身使能阈值一到就启动。"
+  }
+}

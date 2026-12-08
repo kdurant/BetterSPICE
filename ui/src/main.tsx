@@ -1,6 +1,8 @@
 // BetterSPICE UI entry. The shell (ui/src/shell) owns layout; the editor (ui/src/editor) owns the canvas.
 // first: in browser mode the page reaches the app through the local server (before any module asks isDesktop())
 import './shell/browserMode';
+// second: the Chinese UI layer observes the DOM before the first render (English stays the default)
+import './i18n';
 import { render } from 'preact';
 import './styles/tokens.css';
 import { App } from './shell/App';

@@ -1,0 +1,114 @@
+{
+  "discrete-switching-regulators/buck-pmos-voltage-mode-regulator.bsc": {
+    "name": "分立 Buck 稳压器：P 沟道开关、运放和比较器",
+    "description": "12 V 到 5 V 的 Buck，整个控制环均为分立件：运放积分器把分压后的输出与软启动的 2.5 V 基准比较，比较器把其输出和 100 kHz 锯齿波变成 P 沟道 MOSFET 的栅极驱动，肖特基二极管和 47 µH / 100 µF 滤波器完成功率级。输出在 5 Ω 负载上稳定于 5.0 V。"
+  },
+  "discrete-switching-regulators/inverting-buck-boost-pmos-regulator.bsc": {
+    "name": "分立反相 Buck-Boost 稳压器，12 V 到 -5 V",
+    "description": "P 沟道开关把 12 V 接到电感，开关断开时二极管把其电流导向负输出。输出为来自正电源的 -5 V。误差放大器把输出（经接 +2.5 V 基准的分压器）与地比较。运放、锯齿波和比较器闭合环路。10 Ω 负载上 -5.00 V。"
+  },
+  "discrete-switching-regulators/cuk-converter-nmos-voltage-mode.bsc": {
+    "name": "分立 Cuk 稳压器，12 V 到 -5 V",
+    "description": "两个电感、一个耦合电容和一个二极管：Cuk 变换器的输入和输出电流都连续，因此两者都很平滑。N 沟道开关把耦合电容左极板拉到地，二极管让 L2 续流，同样的分立运放 / 锯齿波 / 比较器环路维持 -5 V。10 µF 电容承受 Vin + |Vout| = 17 V。"
+  },
+  "discrete-switching-regulators/sepic-nmos-voltage-mode-regulator.bsc": {
+    "name": "分立 SEPIC 稳压器，9 V 到 5 V",
+    "description": "SEPIC 可以升压或降压而不反相：开关导通时耦合电容把能量传给 L2，关断时经二极管送到输出，因此 9 V 电源可保持 5 V 输出（3 V 或 15 V 输入也可以）。运放、锯齿波和比较器闭合环路。5 Ω 负载上 5.0 V。"
+  },
+  "discrete-switching-regulators/zeta-pmos-voltage-mode-regulator.bsc": {
+    "name": "分立 Zeta 稳压器，12 V 到 5 V",
+    "description": "Zeta 变换器是采用高边开关、输出不反相的 Buck-Boost：P 沟道开关导通时 L1 充电，L2 经耦合电容向输出送电流。关断时二极管把右极板钳到地，两个电感续流。环路同样是分立的运放 / 锯齿波 / 比较器。12 V 输入时 5 Ω 负载上 5.0 V。"
+  },
+  "discrete-switching-regulators/flyback-nmos-voltage-mode-regulator.bsc": {
+    "name": "带 RCD 钳位的分立反激稳压器，24 V 到 5 V",
+    "description": "N 沟道开关导通时变压器储能，关断时经 D1 把能量送到次级。漏感尖峰由 RCD 钳位吸收，分立运放 / 锯齿波 / 比较器环路（反馈直接取自输出；真正的隔离反激会在这里加 TL431 和光耦）在 10 Ω 负载上维持 5.0 V。"
+  },
+  "discrete-switching-regulators/forward-converter-voltage-mode-regulator.bsc": {
+    "name": "带复位绕组的分立正激稳压器，48 V 到 5 V",
+    "description": "导通期间变压器经 D1 把功率直接送到输出 LC 滤波器。M1 关断时，第三绕组经 D3 把励磁能量送回 48 V 输入。分立电压模式环路调节占空比（约 21%），使 Vout = D × 0.5 × 48 V 在 5 Ω 负载上维持 5.0 V：1 ms 时 Vout 过冲到 10.1 V，约 6 ms 后进入 5 V 的 1% 以内，约 8 ms 起保持 5.00 V（4.99 到 5.01），因此运行 12 ms。"
+  },
+  "discrete-switching-regulators/push-pull-voltage-mode-regulator.bsc": {
+    "name": "分立推挽稳压器：锯齿波、翻转触发器和 AND 门分配",
+    "description": "比较器在每个锯齿波周期（200 kHz）产生一个 PWM 脉冲。接成翻转形式的 D 触发器经由 PWM 延迟副本馈送的 AND 门把脉冲交替送到两个 N 沟道开关，因此每个开关以 100 kHz 运行、占空比最多 50%，且二者从不重叠。中心抽头的 12 V 初级和次级桥式整流在 10 Ω 负载上给出 5.0 V。"
+  },
+  "discrete-switching-regulators/half-bridge-voltage-mode-regulator.bsc": {
+    "name": "带浮地栅极驱动的分立半桥稳压器，24 V 到 5 V",
+    "description": "两个电容把 24 V 输入分成 12 V 中点。高边和低边 N 沟道开关轮流经隔直电容把初级一端接到上轨或下轨，因此变压器看到 ±12 V。PWM 比较器、翻转触发器和 AND 门分配脉冲，10 V 浮地源驱动栅极，环路在 10 Ω 负载上维持 5.0 V。"
+  },
+  "discrete-switching-regulators/full-bridge-voltage-mode-regulator.bsc": {
+    "name": "分立全桥稳压器，对角开关，48 V 到 5 V",
+    "description": "四个 N 沟道开关双向驱动初级：一个相位 M1 和 M4 导通，另一个相位 M2 和 M3 导通，因此 1 µF 隔直电容和变压器看到 ±48 V 脉冲。PWM、翻转触发器和 AND 门分配使两个对角交替并留有死区，10 V 浮地源代表栅极驱动变压器，环路在 10 Ω 负载上调节 5.0 V。"
+  },
+  "discrete-switching-regulators/buck-synchronous-complementary-switches.bsc": {
+    "name": "互补 P/N MOSFET 对构成的同步 Buck",
+    "description": "P 沟道和 N 沟道 MOSFET 像 CMOS 反相器一样共用一个栅极信号：GATE 为低时 PMOS 导通、SW 接 12 V，为高时 NMOS 导通、SW 接地，因此无需二极管也无需第二个驱动器。阈值（6.5 V，相加超过 12 V 电源轨）留下两者都关断的间隙。阈值为 3 V 时，两者在每个边沿同时导通约 30 ns（峰值 23 A）。同样的运放 / 锯齿波 / 比较器环路在 3.3 Ω 负载上调节 3.3 V。"
+  },
+  "discrete-switching-regulators/buck-hysteretic-comparator-ripple-regulator.bsc": {
+    "name": "单比较器的迟滞（纹波）Buck 稳压器",
+    "description": "没有振荡器也没有误差放大器：带 50 mV 迟滞的比较器把分压后的输出与 2.5 V 比较，输出低时开通 P 沟道开关、高时关断。输出纹波（由 0.1 Ω ESR 决定）就是控制信号，开关频率由 L、C 和带宽决定，对负载阶跃的响应是即时的。"
+  },
+  "discrete-switching-regulators/buck-nmos-synchronous-dead-time-gates.bsc": {
+    "name": "N 沟道开关、由门电路产生死区的同步 Buck",
+    "description": "两个开关都是 N 沟道。比较器输出的 PWM 经 RC 和施密特缓冲器延迟。AND(PWM, 延迟) 驱动高边，NOR(PWM, 延迟) 驱动低边，因此每个开关等待另一个关断约 80 ns。10 V 浮地源代表栅极驱动变压器。12 V 到 5 V，5 Ω 负载。"
+  },
+  "discrete-switching-regulators/buck-cot-monostable-regulator.bsc": {
+    "name": "恒定导通时间 Buck：比较器和 74HC123 单稳态",
+    "description": "分压后的输出低于 2.5 V 时，比较器触发 74HC123 单稳态。其脉冲（约 0.45 × 10 kΩ × 470 pF = 2.1 µs）使 P 沟道开关导通固定时间。没有时钟也没有补偿：关断时间会延长，直到输出再次跌落。当电感电流始终不降到零时，频率由导通时间和电压比决定，Vout / (Vin × ton) = 5 / (12 × 2.1 µs) = 198 kHz，与负载无关（仿真中 1 A 时 200 kHz、2 A 时 204 kHz）。只有断续模式才随负载变化（0.1 A、50 Ω 时 93 kHz），低于约 50 mA（RL 高于 100 Ω）时输出不再保持 5 V。12 V 到 5 V。"
+  },
+  "discrete-switching-regulators/buck-led-hysteretic-current-regulator.bsc": {
+    "name": "用于三个白色 LED 的迟滞 Buck 恒流驱动器",
+    "description": "比较器测量与 LED 串串联的 0.5 Ω 检测电阻上的电压，并斩波 P 沟道开关，使电流保持在 0.36 A 到 0.44 A 之间（0.2 V ± 20 mV）：一个无需振荡器的 400 mA 驱动器，由 24 V 电源经 100 µH 电感调节。"
+  },
+  "discrete-switching-regulators/boost-nmos-voltage-mode-regulator.bsc": {
+    "name": "分立 Boost 稳压器：运放、锯齿波和比较器",
+    "description": "5 V 到 12 V 的 Boost，采用分立电压模式环路：运放积分器、100 kHz 锯齿波和比较器设定逻辑电平 N 沟道开关的占空比（约 58%），47 µH 电感、肖特基二极管和 100 µF 在 24 Ω 负载上给出 12 V。慢速积分器使环路远离 Boost 变换器的右半平面零点。"
+  },
+  "discrete-switching-regulators/boost-pulse-skipping-fixed-peak-current.bsc": {
+    "name": "跳周期 Boost：固定峰值电流，每个周期由一个比较器决定",
+    "description": "每个 100 kHz 时钟脉冲都可能启动一个开关周期，但仅在比较器判断分压后的 12 V 输出低于 2.5 V 时（AND 门）。开关电流达到固定 2 A 峰值时周期结束（0.1 Ω 检测电阻、第二个比较器、NOR 锁存器）。轻载时大多数周期被跳过，因此效率保持较高，输出以较小纹波保持在 12 V。"
+  },
+  "discrete-switching-regulators/boost-peak-current-mode-sr-latch.bsc": {
+    "name": "峰值电流模式 Boost：时钟、SR 锁存器（两个 NOR 门）和比较器",
+    "description": "每个 100 kHz 时钟脉冲置位由两个 NOR 门构成的锁存器并开通开关。0.1 Ω 源极电阻上的电压达到误差放大器给出的阈值（COMP / 10）时，比较器将其复位，因此开关电流逐周期受限。6 V 到 9 V，9 Ω 负载。环路只需积分器。"
+  },
+  "discrete-switching-regulators/boost-synchronous-dead-time-gates.bsc": {
+    "name": "同步 Boost：P 沟道整流开关和由门电路产生的死区",
+    "description": "Boost 二极管由源极接输出的 P 沟道 MOSFET 替代：N 沟道开关关断时它导通。PWM 与其延迟副本经 AND 和 NOR 门产生死区，防止两者同时导通，10 V 浮地源驱动栅极。5 V 到 12 V，24 Ω 负载。"
+  },
+  "discrete-switching-regulators/buck-regulator-line-and-load-step.bsc": {
+    "name": "分立 Buck 稳压器：对电源阶跃和负载阶跃的响应",
+    "description": "第一个示例中的 P 沟道电压模式 Buck，现在加入两种扰动：4 ms 时输入从 12 V 阶跃到 15 V，8 ms 时第二个 5 Ω 负载（开关加电阻）使输出电流从 1 A 翻倍到 2 A。积分环在每次阶跃后把 5 V 输出拉回，但普通电压模式环没有输入前馈：25% 的电源阶跃会使输出瞬间过冲到约 7 V，而负载阶跃只把它拉到 4.45 V。负载阶跃约 1.25 ms 后回到 50 mV 以内，电源阶跃还会下冲到 4.92 V，并需约 3 ms 才稳定到 20 mV 以内。（峰值电流模式环，如本文件夹中的反激，可立即抑制电源阶跃。）"
+  },
+  "discrete-switching-regulators/boost-regulator-load-step.bsc": {
+    "name": "分立 Boost 稳压器：对负载阶跃的响应",
+    "description": "5 V 到 12 V 电压模式 Boost 带 24 Ω 负载（0.5 A），8 ms 时并入第二个 24 Ω 负载（共 1 A）。Boost 变换器的右半平面零点使其对负载阶跃的响应比 Buck 慢：输出下凹 0.72 V（0.2 ms 内从 11.92 V 降到 11.20 V），在 +0.8 ms 时过冲到 12.39 V，慢速积分器在约 4 ms 内把它带回 12.0 V 的 50 mV 以内（阶跃前它仍在 11.92 V 处稳定）。"
+  },
+  "discrete-switching-regulators/interleaved-two-phase-buck-pmos.bsc": {
+    "name": "分立元件两相交错 Buck（锯齿波移相 180°）",
+    "description": "两个 P 沟道 Buck 支路共用一个误差放大器和一个输出电容，但它们的 PWM 比较器看到相差 180° 的锯齿波，因此两个 22 µH 电感电流错开半个周期，纹波在输出处部分抵消：输出纹波大幅降低，频率翻倍。12 V 到 5 V，2.5 Ω（2 A）负载，每相约 1 A。"
+  },
+  "discrete-switching-regulators/buck-undervoltage-lockout-comparator.bsc": {
+    "name": "带欠压锁定比较器的分立 Buck",
+    "description": "分压器和带 0.3 V 迟滞的比较器监测输入：低于约 8 V 时，比较器通过开关把误差放大器输出保持在地，占空比为零，即使基准已在爬升，输出仍保持关闭。输入在 6 ms 内从 0 升到 12 V。稳压器到达 8 V（约 4 ms）后才启动，随后输出升到 5.0 V。"
+  },
+  "discrete-switching-regulators/flyback-peak-current-mode-sr-latch.bsc": {
+    "name": "分立峰值电流模式反激：时钟、NOR 锁存器、检测电阻和比较器",
+    "description": "每个 100 kHz 时钟脉冲置位 NOR 锁存器并开通 N 沟道开关。初级电流经 0.2 Ω 检测电阻上升，直到其电压达到误差放大器设定的阈值（COMP / 10），比较器复位锁存器。因此每周期能量被直接控制，环路只需一个积分器，电源变化可立即被抑制。24 V 到 5.0 V，10 Ω 负载（初级带 RCD 钳位）。"
+  },
+  "discrete-switching-regulators/interleaved-two-phase-boost-nmos.bsc": {
+    "name": "分立元件两相交错 Boost",
+    "description": "两个 Boost 支路（各含 47 µH、逻辑电平 N 沟道开关和肖特基二极管）共用 100 µF 输出电容和一个电压模式环路。它们的锯齿波相差 180°，因此输入电流纹波和输出纹波都比单相小，每个支路只承担 1 A 负载电流的一半。5 V 到 12 V，12 Ω 负载。"
+  },
+  "discrete-switching-regulators/offline-flyback-mcu-12v-24v.bsc": {
+    "name": "市电反激，230 V AC 到 12 V 和 24 V，MCU 经光耦闭合环路",
+    "description": "由分立件构成的市电反激：保险丝、NTC、1N4007 整流桥和 100 µF 大电容，650 V MOSFET 配 RCD 钳位，以及带偏置绕组的 88 : 15 : 11 + 11 匝变压器。输出侧的微控制器读取两路电源轨和负载电流，执行软启动、带占空比钳位的 PI 环、过压锁存和过载打嗝保护，并把它 65 kHz 的 PWM 经光耦和双晶体管栅极驱动跨隔离栅传送。打开时电路已处于稳态：24 W 时 V 12 为 11.86 V、V 24 为 24.27 V，效率 80%。"
+  },
+  "discrete-switching-regulators/buck-voltage-mode-regulator-soft-start-reference-ramp.bsc": {
+    "name": "带软启动基准斜坡的电压模式 Buck 稳压器：电感浪涌与启动时间",
+    "description": "P 沟道电压模式 Buck 稳压器启动时基准在 8 ms 内从 0 升到 2.5 V，输出也随之从 0 升到 5 V。输出电容被温和充电，因此电感电流峰值为 1.40 A，而不是基准在 3 ms 内建立时达到的 1.55 A；输出过冲为 0.13 V 而非 0.33 V。这里不加电源或负载阶跃。"
+  },
+  "discrete-switching-regulators/flyback-peak-current-mode-line-step-rejection.bsc": {
+    "name": "峰值电流模式反激稳压器在 24 V 到 36 V 电源阶跃下：占空比立即从 22% 降到 14%",
+    "description": "带锁存器和电流比较器的 24 V 到 5 V 反激稳压器在 8 ms 时受到 24 V 到 36 V 的输入阶跃。由于每个周期在初级电流达到误差放大器设定值时结束，峰值电流保持 1.06 A，占空比立即从 22% 降到 14%。积分器跟上期间输出升高 0.2 V，约 3 ms 后回到 5.0 V。"
+  }
+}

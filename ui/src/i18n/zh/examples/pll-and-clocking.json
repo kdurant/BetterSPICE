@@ -1,0 +1,38 @@
+{
+  "pll-and-clocking/pll-xor-phase-detector.bsc": {
+    "name": "使用 XOR 鉴相器的 PLL",
+    "description": "最简形式的锁相环：XOR 门将 10 kHz 参考与 VCO 输出比较，其平均值（RC 环路滤波器）控制 VCO。VCO 自由振荡频率为 8 kHz，控制电压每伏增加 1 kHz。环路稳定在 2 V 控制电压，使 VCO 精确锁定到 10 kHz，VCO 相位固定落后参考信号。"
+  },
+  "pll-and-clocking/pll-frequency-multiplier-x4.bsc": {
+    "name": "PLL 四倍频器",
+    "description": "反馈路径中的四分频模块迫使 VCO 以参考频率的四倍运行：XOR 鉴相器将分频后的 VCO 锁定到 10 kHz 参考，因此 VCO 输出稳定在 40 kHz。时钟合成器就是这样由低频参考产生快速而稳定的时钟。"
+  },
+  "pll-and-clocking/phase-detector-xor-vs-pfd.bsc": {
+    "name": "鉴相器对比：XOR 与 PFD",
+    "description": "同样的两路 10 kHz 信号，SIG 滞后 REF 60°，分别送入 XOR 门和鉴频鉴相器（PFD）。XOR 输出在每个周期中有三分之一时间为高（平均 1.67 V = 60/180 × 5 V）。PFD 产生占每周期 60/360 的 UP 脉冲（平均 0.83 V），而且与 XOR 不同，当两信号频率不同时它还能告诉环路哪一路更快。"
+  },
+  "pll-and-clocking/non-overlapping-two-phase-clock.bsc": {
+    "name": "两相不重叠时钟发生器",
+    "description": "开关电容和动态逻辑电路需要两个永不同时为高的时钟。两个交叉耦合的 NOR 门，反馈路径中各带延迟反相器，产生 PHI1 和 PHI2：每一相只能在另一相下降并经过其延迟之后才上升，两相之间留出死区时间。"
+  },
+  "pll-and-clocking/clock-doubler-xor-delay.bsc": {
+    "name": "XOR 加延迟构成的时钟倍频器",
+    "description": "将时钟与延迟四分之一周期的自身做 XOR，会在每个边沿产生一个脉冲，因此输出频率是输入的两倍（输入 10 kHz，输出 20 kHz，占空比 50%）。延迟由一对缓冲器设定为 25 µs。基于延迟的倍频器成本低，但只能在较窄的频率范围内工作。"
+  },
+  "pll-and-clocking/quadrature-clock-generator.bsc": {
+    "name": "由两个触发器产生正交（I/Q）时钟",
+    "description": "扭环形结构中的两个触发器（Q1 取反后送入 Q0）将 40 kHz 主时钟四分频，得到两路相位差正好 90° 的 10 kHz 方波：I 和 Q。正交时钟用于驱动混频器、鉴相器和镜像抑制接收机。"
+  },
+  "pll-and-clocking/duty-cycle-restorer-divide-by-2.bsc": {
+    "name": "占空比校正器（二分频）",
+    "description": "翻转触发器实现二分频，由于它只响应上升沿，输出始终是 50% 占空比的方波，与输入占空比无关：这里 20% 占空比的 20 kHz 时钟变成占空比恰好 50% 的 10 kHz 时钟。凡是需要干净 50% 时钟的场合都会用到。"
+  },
+  "pll-and-clocking/edge-detector-xor-delay.bsc": {
+    "name": "边沿检测器（上升沿、下降沿、双边沿）",
+    "description": "将信号与其略微延迟的副本比较即可找到边沿：与反相后的延迟副本相与，在上升沿产生脉冲；与反相信号和延迟副本相与，在下降沿产生脉冲；XOR 则在双边沿产生脉冲。1 µs 延迟决定脉冲宽度。输入为 5 kHz 方波。"
+  },
+  "pll-and-clocking/pll-clock-multiplier-5khz-to-40khz-phase-frequency-detector.bsc": {
+    "name": "时钟倍频器：PFD 将 VCO 锁定到 5 kHz 参考的 8 倍",
+    "description": "鉴频鉴相器将 5 kHz 参考与八分频后的 VCO 输出比较，输出 UP 或 DN 脉冲。带超前电阻的运放环路滤波器对 UP 减 DN 积分，得到 VCO 控制电压；VCO 自由振荡 30 kHz，控制电压每伏增加 10 kHz。环路锁定时控制线上为 1.0 V，VCO 恰为 40 kHz，是参考的八倍，鉴相器脉冲缩至几乎为零。"
+  }
+}

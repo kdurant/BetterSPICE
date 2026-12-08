@@ -1,0 +1,26 @@
+{
+  "timing/crystal-oscillator-pierce.bsc": {
+    "name": "4 MHz 晶体振荡器（Pierce）与 74HC04 缓冲",
+    "description": "Q1 是经典 Pierce 放大器：RB 自偏置，Y1 与 C1、C2 构成选频 π 网络，电路稳定在晶体 4 MHz 上（Y1 以微小冲激 i0 起振，而非等待毫秒级噪声建立）。C3 与 R1/R2 分压把一个 74HC04 反相器偏置在电源中点，将正弦整形成 CLK。逻辑门按数字方式建模，因此此处反相器本身无法充当线性 Pierce 放大器。"
+  },
+  "timing/555-pwm-dimmer.bsc": {
+    "name": "555 PWM LED 调光器",
+    "description": "555 以约 1.3 kHz 无稳态运行。D1 和 D2 把充电与放电电流分别导向电位器的两半，因此频率保持不变，占空比随滑动端变化：此处 25%（pos = 0.25）。M1 以该占空比开关 LED 串，其平均电流和亮度随电位器变化。将滑动端（pos）在 0 与 1 之间移动。"
+  },
+  "timing/cd4060-rc-oscillator-divider.bsc": {
+    "name": "CD4060 RC 振荡器与纹波分频器",
+    "description": "4060 内置反相器与 RT（10 kΩ）、CT（2.2 nF）、RS（100 kΩ）构成约 1/(2.3·RT·CT) ≈ 20 kHz 的 RC 振荡器。14 级纹波计数器将其分频。Q4 为 f/16，Q5 为 f/32，依此类推：每个输出频率是前一个的一半。若用 32.768 kHz 晶体代替 RC，Q14 给出经典的 2 Hz 时钟节拍。"
+  },
+  "timing/xo-clock-divider-74hc74.bsc": {
+    "name": "振荡器模块经 74HC74 分频",
+    "description": "X1 是 8 MHz 振荡器模块，上电后 10 µs（其启动时间）开始输出方波。74HC74 的两个触发器都接成翻转（D = /Q）：第一个把时钟二分频（Q1 上 4 MHz），第二个四分频（Q2 上 2 MHz）。每个输出在前一个的上升沿后几 ns 变化。"
+  },
+  "timing/crystal-load-capacitors-set-the-frequency.bsc": {
+    "name": "晶体负载电容：取值错误会使 4 MHz 振荡器偏离频率",
+    "description": "三个 Pierce 振荡器使用同一颗 4 MHz 晶体，规定负载电容 16 pF。晶体看到的是 C1 与 C2 串联再加约 3 pF 的板级杂散电容。27 pF 电容给出规定负载，振荡器在晶体频率 7 ppm 以内。10 pF 电容只呈现 8 pF，把频率拉高 74 ppm；100 pF 呈现 53 pF，把频率拉低 141 ppm，远超优质晶体的容差。"
+  },
+  "timing/555-astable-duty-below-50-percent-steering-diode.bsc": {
+    "name": "555 无稳态：教科书电路占空比无法低于 50%，跨接 RB 的二极管可以",
+    "description": "标准无稳态中，电容经 RA 和 RB 充电、仅经 RB 放电，因此输出高电平持续 0.693(RA + RB)C、低电平持续 0.693 RB C：占空比总高于 50%。取 RA = 2.2 k、RB = 10 k、10 nF 时为 55%。在 RB 两端跨接二极管后，电容仅经 RA 充电：高电平约 0.693 RA C，低电平 0.693 RB C，占空比降到 23%（二极管压降延长充电时间，因此高于裸公式的 18%）。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "audio/lm386-audio-amp.bsc": {
+    "name": "LM386 音频放大器驱动 8 Ω 扬声器",
+    "description": "15 mV、1 kHz 信号经 C1 进入 LM386。增益引脚间的 CG（10 µF）把增益从 20 提到 200（8 Ω 扬声器下实测增益约 180），扬声器在 9 V 电源中点附近摆动约 ±2.7 V。COUT 隔断该直流。RZ/CZ（Zobel）保持放大器稳定。去掉 CG 可见增益降到 20。AC 扫描显示增益与 COUT 低频截止。"
+  },
+  "audio/active-buzzer-driver.bsc": {
+    "name": "晶体管开关有源蜂鸣器",
+    "description": "有源蜂鸣器自带振荡器：只需直流。5 V 逻辑引脚无法提供其 30 mA，因此 BEEP 变高时 Q1 从 12 V 电源轨为其开关（三声 100 ms 蜂鸣）。D1 保护 Q1 免受蜂鸣器线圈关断尖峰。观察蜂鸣器电流随 BEEP 通断。"
+  },
+  "audio/jfet-guitar-input-buffer.bsc": {
+    "name": "吉他 JFET 源极跟随输入缓冲",
+    "description": "吉他拾音器需要极高的输入阻抗。JFET 源极跟随器（1 MΩ 栅极电阻、4.7 kΩ 源极电阻）以 1 MΩ 加载拾音器，同时以低阻抗驱动下一级。增益略低于 1（约 0.83），且该级不反相。输入为 440 Hz、0.5 V 信号。"
+  },
+  "audio/class-d-amplifier-half-bridge.bsc": {
+    "name": "D 类音频放大器（比较器 + 半桥 + LC）",
+    "description": "比较器把 1 kHz 音频与 100 kHz 三角波比较，产生占空比随音频变化的 PWM。CMOS 半桥据此开关 12 V 电源（开关损耗几乎为零），LC 低通滤除 100 kHz 载波，在 8 Ω 负载上留下放大的音频副本。输出相对输入反相。"
+  },
+  "audio/audio-mixer-three-inputs.bsc": {
+    "name": "三输入音频混音器（反相求和放大器）",
+    "description": "运放反相输入端的虚地使三个源互不加载：每个 10 kΩ 输入电阻把自身电流注入求和节点，10 kΩ 反馈电阻把和转为电压，等阻值时 OUT = −(IN1 + IN2 + IN3)。改变某一输入电阻只改变该路电平。"
+  },
+  "audio/tremolo-lfo-multiplier.bsc": {
+    "name": "颤音：音频与低频振荡器相乘",
+    "description": "颤音即幅度调制：模拟乘法器（AD633 风格）把 1 kHz 音调与 8 Hz、在 1 V 至 9 V 间摆动的控制电压相乘，输出电平每秒八次在输入的 10% 至 90% 间起伏。LFO 通常来自振荡器，此处是叠加在直流电平上的正弦源。"
+  },
+  "audio/overdrive-diode-clipping-stage.bsc": {
+    "name": "过载：带二极管削波的运放增益级",
+    "description": "Tube Screamer 原理：增益为 22 的同相运放级放大吉他信号，直到反馈电阻两端反并联的两只硅二极管导通并钳位。强音被削平成边缘柔和的近似方波（谐波失真），弱音几乎保持干净。0.3 V、1 kHz 输入已被强烈削波。"
+  },
+  "audio/speaker-crossover-lc-2way.bsc": {
+    "name": "两分频扬声器分频器（3 kHz，12 dB/octave）",
+    "description": "二阶 Butterworth 分频器在 3 kHz 分割功放信号：L-C 低通（串联 0.6 mH、并联 4.7 µF）驱动 8 Ω 低音单元，C-L 高通（串联 4.7 µF、并联 0.6 mH）驱动 8 Ω 高音单元（两者 Q = R/(ω0 L) = 0.707：L = 1.414 R/ω0，C = 1/(ω0² L)）。在分频频率处两者均下降 3 dB，且相对输入各移 90°，彼此相差 180°（12 dB/octave 高音通常反接）。运行 AC 分析可看两条响应交叉。"
+  },
+  "audio/headphone-amplifier-buffer.bsc": {
+    "name": "耳机放大器：带输出电阻的运放缓冲",
+    "description": "单位增益运放缓冲经 47 Ω 串联电阻驱动 32 Ω 耳机，该电阻把运放与线缆电容隔离并限制电流。电阻与耳机分压，故耳机电压为缓冲输出的 32/(47 + 32) = 0.41：1 V 峰值输入给出 0.41 V 峰值，每耳约 5 mW 峰值功率（平均 2.6 mW）。"
+  },
+  "audio/audio-envelope-follower.bsc": {
+    "name": "音频包络跟随器",
+    "description": "包络跟随器把音频信号变为缓慢变化的电压以表示响度，是压缩器、自动哇音和噪声门的控制信号。2 kHz 音调的幅度被 10 Hz 扫描（由模拟乘法器），经带 10 ms RC 的二极管峰值检波器：ENV 跟随音调的幅度而非音调本身。"
+  },
+  "audio/diode-soft-limiter.bsc": {
+    "name": "保护音频输入的二极管限幅器",
+    "description": "1 kΩ 串联电阻后，两只反并联硅二极管接地，把任何信号限制在约 ±0.66 V：低于此几乎不导通，信号原样通过；高于此则把多余部分旁路到地。输入 2 V 音调被削到 ±0.66 V。用 LED 或肖特基二极管做同样处理，可保护 ADC 与麦克风输入。"
+  },
+  "audio/ota-voltage-controlled-amplifier.bsc": {
+    "name": "使用 LM13700 型 OTA 的压控放大器",
+    "description": "跨导运算放大器把输入电压变为电流 Iabc × tanh(Vin/52 mV)，因此增益由 Iabc 引脚的偏置电流决定。5 V 控制电压经 10 kΩ 给出约 1.9 mA，5 mV、1 kHz 输入在 10 kΩ 负载上产生约 1.8 V 峰值。改变控制电压，增益随之变化。"
+  },
+  "audio/ota-voltage-controlled-low-pass-filter.bsc": {
+    "name": "OTA、电容与缓冲构成的压控低通滤波器",
+    "description": "OTA（LM13700 类）以正比于输入与缓冲输出之差的电流给 1 nF 电容充电，构成单极点低通。其跨导由控制电流 Iabc（经 56 kΩ 的 514 µA）设定，故截止频率为 gm/(2π × 101 × C) = 15 kHz。101:1 分压使信号处于 OTA 线性范围。AC 扫描显示 10 kHz 处 -1.5 dB、100 kHz 处 -16 dB。"
+  },
+  "audio/ota-tremolo-amplitude-modulation.bsc": {
+    "name": "颤音效果：1 kHz 音调的幅度随 4 Hz 的 OTA 偏流变化",
+    "description": "OTA 的增益即其跨导，与控制电流 Iabc 成正比。控制电阻上的 4 Hz 正弦使 Iabc 在 103 µA 至 389 µA 间变化，从而改变经 OTA 进入 10 kΩ 负载的 1 kHz 音调幅度。这就是吉他音箱的颤音。输出幅度在 0.19 V 至 0.72 V 间摆动，深度 58%。"
+  },
+  "audio/pot-dual-log-stereo-volume-control.bsc": {
+    "name": "双联对数电位器立体声音量控制",
+    "description": "立体声音量控制必须让左右声道变化相同。双联电位器用一根轴做到：两个滑动端同步移动。对数（音频）型曲线使电平符合人耳对响度的感觉，因此旋到中间约为电平的六分之一，而非一半。左声道为 1 V 幅度、1 kHz 音调，右声道为 0.5 V、1.5 kHz 音调，各接 10 kΩ，控制位于中间。"
+  },
+  "audio/pot-dual-pan-control-mono-to-stereo.bsc": {
+    "name": "把单声道信号置于左右声道之间的声像控制",
+    "description": "声像电位器把单声道源从左扬声器移到右扬声器。双联电位器的两联反向连接：第一联从 a 端把信号馈给左声道，第二联从 b 端馈给右声道。滑动端同步移动时，一个声道升高而另一个降低。1 V、1 kHz 源位于中间位置：各声道获得一半信号。"
+  },
+  "audio/class-d-btl-speaker-amplifier-li-ion-powered.bsc": {
+    "name": "D 类桥接放大器由锂离子电池驱动 8 Ω 扬声器",
+    "description": "D 类桥接负载（BTL）放大器模块用 3.7 V 锂离子电池驱动 8 Ω 扬声器。模块增益 12 V/V（21.6 dB），故 100 mV 峰值的 1 kHz 音调在扬声器上给出 1.2 V 峰值。桥式驱动让扬声器两端反向摆动，因此其两端电压可达同一电池下单端放大器的近两倍。输入 500 mV 时放大器在电源处削波。"
+  },
+  "audio/headphone-amplifier-single-ended-output-coupling-capacitor.bsc": {
+    "name": "带输出耦合电容的单端耳机放大器及其低频转折",
+    "description": "增益为 4 的单端音频放大器模块由 5 V 供电，驱动 32 Ω 耳机。其输出静态在电源中点，220 µF 电容隔断该直流。电容与 32 Ω 负载构成转折 22.6 Hz 的高通，1 µF 输入电容与模块 20 kΩ 输入电阻再添一个 8 Hz 转折。5 Hz 至 100 kHz 的 AC 扫描显示两者，以及其上方 12 dB 的平坦增益。"
+  },
+  "audio/p-channel-jfet-voltage-controlled-attenuator-volume.bsc": {
+    "name": "P 沟道 JFET 作压控电阻：电子音量控制",
+    "description": "源极接地的 P 沟道 JFET 充当信号线到地的电阻，栅极电压设定该电阻，从 0 V 时约 250 Ω 到 2 V 以上开路。配 10 kΩ 串联电阻即成压控衰减器，如音频设备中的音量与压缩电路。100 mV、1 kHz 音调与 100 ms 内 0 至 3 V 的栅极斜坡，使输出从 2.5 mV（低 32 dB）变到栅极 2.1 V 及以上时的完整 100 mV。"
+  },
+  "audio/baxandall-bass-treble-tone-control-op-amp.bsc": {
+    "name": "围绕单个运放的 Baxandall 高低音音调控制",
+    "description": "经典高保真音调控制：反相运放级的输入臂与反馈臂各含一个低音电位器（其两半各并电容）和一个与两只电容串联的高音电位器。两个电位器居中时，20 Hz 至 20 kHz 响应平坦为 0 dB。低音电位器在 20 Hz 给出 +20.1 dB 或 -20.1 dB，高音电位器在 10 kHz 给出 +9.5 dB 或 -9.4 dB，1 kHz 仅变化约 1 dB。"
+  },
+  "audio/twin-t-notch-filter-50-hz-hum-remover.bsc": {
+    "name": "消除音频中 50 Hz 交流声的 Twin-T 陷波滤波器",
+    "description": "Twin-T 网络（两只 31.6 kΩ 电阻配一只 200 nF 接地电容，两只 100 nF 电容配一只 15.8 kΩ 接地电阻）后接单位增益运放，可去除一个很窄的频带。它调谐在 50.4 Hz，在 50 Hz 处给出 -49 dB，而 1 kHz 音调仅衰减 -0.2 dB。源为 0.5 V 1 kHz 音调混入 0.5 V 50 Hz 市电交流声，输出是干净的音调。"
+  },
+  "audio/class-ab-complementary-emitter-follower-diode-bias.bsc": {
+    "name": "带二极管偏置的甲乙类互补射极跟随输出级",
+    "description": "两只互补晶体管分担负载：NPN 跟随信号正半周，PNP 跟随负半周。基极间的两只二极管把偏置保持在两个结压降，使两者始终微导通（此处各约 10 mA），纯乙类的死区消失。1 V、1 kHz 信号在 8 Ω 负载上给出 0.88 V 峰值。用 10 kΩ 偏置电阻时静态电流降到 1.2 mA，各晶体管在过零点附近关断。"
+  },
+  "audio/balanced-line-receiver-difference-amplifier-hum-rejection.bsc": {
+    "name": "平衡线接收器：抵消线缆拾取交流声的差分放大器",
+    "description": "平衡音频线以两个相反电压传输信号（此处 1 kHz 的 +0.5 V 与 -0.5 V），而环境交流声（50 Hz、1 V）等量落在两根线上。四只 10 kΩ 电阻构成的差分放大器把两线相减，信号以增益 1 出现（输出 1 V 峰值），交流声被抵消。电阻精确时残余交流声低于 1 µV；R2 仅高 1% 时则为 5 mV。"
+  },
+  "audio/zobel-network-flattens-loudspeaker-impedance.bsc": {
+    "name": "Zobel 网络平坦化扬声器音圈呈现给放大器的阻抗",
+    "description": "扬声器并非电阻：音圈电感使高频阻抗上升，锥盆谐振在 50 Hz 形成峰。此处音圈为 6.5 Ω 串联 0.5 mH，谐振为并联 RLC，由输出阻抗 4 Ω 的放大器驱动。端子间 6.8 Ω 与 10 µF 的 Zobel 网络把 300 Hz 以上负载保持在约 7 Ω，使扬声器处电平在 300 Hz 至 20 kHz 内保持在 0.25 dB 以内，而非上升 3.7 dB。"
+  },
+  "audio/all-pass-phase-shifter-op-amp-90-degrees.bsc": {
+    "name": "单运放全通移相器：1.59 kHz 处延迟 90 度",
+    "description": "由一只运放和四个元件构成的一阶全通滤波器：反相路径两只 10 kΩ 电阻，同相路径一只 10 kΩ 电阻与一只 10 nF 电容。各频率增益恰为 1，但相位从低频的 0 度经 1.59 kHz 的 -90 度降到高频的 -180 度。相位效果器和移相网络会使用多级这样的电路。"
+  },
+  "audio/guitar-pickup-volume-tone-controls-resonance-sweep.bsc": {
+    "name": "电吉他拾音器及音量、音调控制：谐振峰与音调滚降",
+    "description": "吉他拾音器是 6 kΩ、2.5 H 的线圈，两端并有线缆电容（500 pF），故在约 4 kHz 谐振。音量电位器（500 kΩ）加载该谐振，音调电位器（250 kΩ 串联 22 nF）把高频泄放到地。音调全开时 AC 扫描在 4.2 kHz 显示 +3.9 dB 峰；音调置于 0.1 时从 1 kHz 开始滚降，峰消失。"
+  },
+  "audio/linkwitz-riley-4th-order-active-low-pass-subwoofer-80hz.bsc": {
+    "name": "80 Hz 超低音用 Linkwitz-Riley 四阶有源低通",
+    "description": "两级单位增益 Sallen-Key 串联，每级为 14 kΩ 电阻与 100 nF、200 nF 电容的 Butterworth 二阶低通，构成 80 Hz 的 Linkwitz-Riley 四阶滤波器。单级在 80 Hz 下降 3.0 dB，两级共 5.9 dB（LR4 的 6 dB）。40 Hz 内响应平坦在 0.5 dB 以内，按 24 dB/octave 下降：160 Hz 处 -24.5 dB、320 Hz 处 -48 dB、640 Hz 处 -72 dB。"
+  }
+}

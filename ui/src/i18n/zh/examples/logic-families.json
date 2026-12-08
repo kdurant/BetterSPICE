@@ -1,0 +1,66 @@
+{
+  "logic-families/cmos-inverter-transfer.bsc": {
+    "name": "CMOS 反相器及其传输特性曲线",
+    "description": "PMOS 把输出拉到 VDD，NMOS 把它拉到地，两者绝不会同时导通，因此反相器只在切换时消耗电流。IN 上的慢速三角波让输入从 0 扫到 5 V 再返回：输出在 VDD/2 附近翻转，传输特性曲线陡峭、近乎矩形。"
+  },
+  "logic-families/cmos-nand-gate.bsc": {
+    "name": "CMOS NAND 门（4 个晶体管）",
+    "description": "两个并联的 PMOS 在任一输入为低时把输出上拉。两个串联的 NMOS 仅在两个输入都为高时把输出下拉。A 和 B 遍历全部四种组合，OUT 按 NAND 真值表以完整的满摆幅电平输出。"
+  },
+  "logic-families/cmos-nor-gate.bsc": {
+    "name": "CMOS NOR 门（4 个晶体管）",
+    "description": "NAND 的对偶：两个串联的 PMOS 仅在两个输入都为低时上拉输出，两个并联的 NMOS 在任一输入为高时下拉输出。A 和 B 遍历所有组合时，OUT 仅在 A = B = 0 时为高。"
+  },
+  "logic-families/cmos-transmission-gate.bsc": {
+    "name": "CMOS 传输门",
+    "description": "一个 NMOS 和一个 PMOS 并联构成模拟开关，可传输完整的 0 到 5 V 范围：NMOS 擅长传输低电压，PMOS 擅长传输高电压。EN 每 2.5 ms 把 1 kHz 正弦波切换到负载一次。反相器产生互补的门控驱动。"
+  },
+  "logic-families/cmos-xor-transmission-gates.bsc": {
+    "name": "用传输门构成的 CMOS XOR",
+    "description": "两个传输门在 B 与其反相之间选择：A = 0 时第一个门传输 B，A = 1 时第二个门传输反相的 B，正好是 A XOR B。只需八个晶体管（外加两个反相器），而不是十几个门级晶体管。"
+  },
+  "logic-families/cmos-schmitt-trigger-6t.bsc": {
+    "name": "CMOS 施密特触发器（6 个晶体管）",
+    "description": "通过两个额外晶体管引入正反馈，使翻转阈值发生移动：输出变低之后，NMOS 堆栈需要更高的输入才能翻回；输出变高之后则需要更低的输入。IN 上的慢速三角波显示输出下降时的电压高于上升时的电压：这就是能整理缓慢或嘈杂边沿的迟滞。"
+  },
+  "logic-families/ttl-nand-gate-discrete.bsc": {
+    "name": "用分立元件构成的 TTL NAND 门（7400 风格）",
+    "description": "输入二极管在 4 k 基极电阻上对输入做 AND 运算，分相器 Q2 驱动图腾柱输出（Q3 经二极管上拉，Q4 下拉）。两个输入都为高时 Q2 饱和，OUT 变低。任一输入为低时 OUT 约为 3.6 V（5 V 减去三个结压降）。此处仅有 LED 作为负载，输出摆幅为 0.02 V / 3.64 V。数据手册中的 7400 在额定负载下典型值为 0.2 V / 3.4 V。本次运行使用后向欧拉（Gear）方法：若用梯形法，刚性输出级在边沿处会振铃到 −1.5 V（W_TRAP_RINGING），而真实的图腾柱输出被饱和的下拉晶体管钳位，不会如此。"
+  },
+  "logic-families/rtl-nor-gate.bsc": {
+    "name": "RTL NOR 门",
+    "description": "电阻-晶体管逻辑是最早的集成逻辑门系列：每个输入经电阻驱动一个晶体管基极，各集电极共用一个上拉电阻。任一输入为高时对应晶体管饱和，把 OUT 拉低，因此 OUT = NOT(A OR B)。电路简单，但输出为低时持续耗电。"
+  },
+  "logic-families/dtl-nand-gate.bsc": {
+    "name": "DTL NAND 门",
+    "description": "二极管-晶体管逻辑：两个输入二极管与一个上拉电阻构成输入的 AND，两个电平移位二极管使晶体管在 AND 节点为高之前保持截止，晶体管完成反相。仅当 A 和 B 都为高时 OUT 为低。"
+  },
+  "logic-families/open-collector-wired-and.bsc": {
+    "name": "开集电极输出与线与",
+    "description": "两个开漏 NAND 门共用一个输出线，仅由一个 1 kΩ 电阻上拉。任一门都能把线拉低，但都不能把它拉高，因此该线是两个门输出的 AND：这种线与用于 I²C 等总线和共享中断线。"
+  },
+  "logic-families/cmos-tri-state-inverter.bsc": {
+    "name": "CMOS 三态反相器",
+    "description": "两个额外的串联晶体管把反相器变成三态输出：EN 为高时反相 IN，EN 为低时 PMOS 和 NMOS 堆栈均断开，输出浮空（此处由两个 1 MΩ 电阻保持在电源中点附近，以便看出它既非高也非低）。EN 是初始为高的 500 Hz 方波：前 1 ms OUT 反相 IN，后 1 ms 浮空在约 2.5 V。"
+  },
+  "logic-families/mosfet-level-shifter-3v3-5v.bsc": {
+    "name": "双向 MOSFET 电平转换器（3.3 V / 5 V）",
+    "description": "一个小型 N 沟道 MOSFET（BSS138 类型），栅极接 3.3 V，两侧各有一个上拉电阻，可双向转换逻辑电平。3.3 V 侧被拉低时 MOSFET 导通，把 5 V 侧也拉低。5 V 侧被拉低时，体二极管和沟道把 3.3 V 侧拉低。此处由 3.3 V 侧驱动，5 V 侧跟随。"
+  },
+  "logic-families/cmos-d-latch-transmission-gates.bsc": {
+    "name": "用传输门构成的 CMOS D 锁存器",
+    "description": "这是 CMOS 芯片内部的锁存器结构：EN 为高时一个传输门让 D 进入存储环路，两个反相器保持该值，EN 为低时第二个传输门闭合反馈环路。EN 为高时 Q 跟随 D，EN 下降后冻结。"
+  },
+  "logic-families/cmos-ring-oscillator.bsc": {
+    "name": "CMOS 环形振荡器（3 个反相器）",
+    "description": "环路中奇数个反相器无法稳定，会以由总传播延迟决定的频率振荡：此处每级延迟来自晶体管对 100 pF 负载的充放电。环形振荡器用于测量工艺速度，并作为片上时钟和 VCO 的核心。"
+  },
+  "logic-families/cmos-input-left-floating-supply-current.bsc": {
+    "name": "CMOS 输入处于电源中点：两个晶体管都导通，门电路消耗毫安级电流",
+    "description": "CMOS 反相器输入处于任一电源轨时都不消耗电流，因为有一个晶体管截止。输入悬空时会漂移到电源轨之间的任意电压，在中点附近两个晶体管都导通。第一个反相器的输入从 0 扫到 5 V，其电源电流在翻转阈值处达到峰值。第二个反相器输入由两个 1 M 电阻保持在 2.5 V，代表漂到中点的悬空输入，只要一直保持就持续消耗该峰值电流。第三个反相器输入接低，不消耗电流。"
+  },
+  "logic-families/slow-edge-with-noise-plain-gate-versus-schmitt.bsc": {
+    "name": "带噪声的缓慢边沿：普通门反复抖动，施密特输入只翻转一次",
+    "description": "传感器信号在 4 ms 内上升，并叠加 0.3 V、100 kHz 的噪声。普通门在单一阈值 2.5 V 处切换，因此缓慢区域中每个越过阈值的噪声峰都会产生一个输出边沿：一次真实跳变产生 95 个边沿，足以让计数器多计很多次。具有 0.8 V 迟滞的输入（此处为阈值同为 2.5 V 的比较器）只翻转一次。"
+  }
+}
